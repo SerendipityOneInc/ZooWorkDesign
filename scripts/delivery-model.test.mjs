@@ -22,7 +22,34 @@ test('version inputs reject unsupported channels and invalid numeric identifiers
   for (const patch of [{ runId: '1;echo unsafe' }, { runAttempt: 0 }, { pullRequest: null }, { event: 'pull_request_target' }]) {
     assert.throws(() => deliveryVersions(bases, { ...context, ...patch }));
   }
-  assert.throws(() => deliveryVersions({ ...bases, chat: '0.1.0' }, context));
+  for (const chat of ['1.0.0-rc.1', '1.0.0-alpha', '01.0.0']) {
+    assert.throws(() => deliveryVersions({ ...bases, chat }, context));
+  }
+});
+test('stable Chat keeps PR builds on preview and advances main patch versions on latest', () => {
+  const stable = { design: '3.0.0', chat: '1.0.0' };
+  assert.deepEqual(deliveryVersions(stable, context), {
+    design: '3.0.0-pr.7.123456.1', chat: '1.0.0-pr.7.123456.1', designTag: 'preview', chatTag: 'preview',
+  });
+  const main = { ...context, event: 'push', pullRequest: null };
+  const versions = deliveryVersions(stable, main);
+  assert.deepEqual(versions, { design: '3.0.17', chat: '1.0.17', designTag: 'latest', chatTag: 'latest' });
+  assert.deepEqual(deliveryVersions(stable, { ...main, runAttempt: 2 }), versions);
+  assert.equal(deliveryVersions(stable, { ...main, runNumber: 18 }).chat, '1.0.18');
+  assert.throws(() => deliveryVersions({ ...stable, chat: '1.0.9007199254740991' }, main));
+});
+test('stable Chat delivery must preserve its exact verified version and latest channel', () => {
+  const source = { ...context, event: 'push', pullRequest: null };
+  const delivery = { ...source, sourceCommit: source.headCommit, baseVersions: { design: '3.0.0', chat: '1.0.0' } };
+  delivery.versions = deliveryVersions(delivery.baseVersions, source);
+  const packages = [
+    { name: '@zooclaw/zooworkdesign', version: delivery.versions.design, tag: 'latest' },
+    { name: '@zooclaw/zooworkdesign-chat', version: delivery.versions.chat, tag: 'latest' },
+  ];
+  const page = { version: packages[0].version, chatUiVersion: packages[1].version, sourceCommit: delivery.sourceCommit, delivery };
+  validateDelivery({ delivery, source, packages, page });
+  assert.throws(() => validateDelivery({ delivery, source, packages: [packages[0], { ...packages[1], tag: 'next' }], page }));
+  assert.throws(() => validateDelivery({ delivery, source, packages, page: { ...page, chatUiVersion: '0.1.0-alpha.18' } }));
 });
 test('only successful current internal PRs and current main are publishable', () => {
   const args = { run, pr, workflowId: 42, repository: 'owner/source', mainSha: 'b'.repeat(40) };

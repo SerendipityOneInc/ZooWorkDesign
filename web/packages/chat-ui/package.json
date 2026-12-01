@@ -1,6 +1,6 @@
 {
   "name": "@zooclaw/zooworkdesign-chat",
-  "version": "0.1.0-alpha.1",
+  "version": "1.0.0",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -62,7 +62,7 @@
     "registry": "https://registry.npmjs.org",
     "access": "public",
     "provenance": false,
-    "tag": "next"
+    "tag": "latest"
   },
   "repository": {
     "type": "git",

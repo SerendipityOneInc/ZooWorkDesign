@@ -30,6 +30,7 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
         '提供 Apache 2.0 代码许可、第三方署名及范围明确的 CC BY 4.0 原创素材',
       ],
       changed: [
+        'Chat UI 准备 1.0 稳定版，页面状态跟随构建版本；公开 npm 首发待完成',
         '公开包与预览使用同次构建版本，安装无需组织权限',
       ],
       fixed: [

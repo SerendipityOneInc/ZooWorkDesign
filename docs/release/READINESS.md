@@ -2,7 +2,7 @@
 
 ## 当前状态
 
-公开源码：[SerendipityOneInc/ZooWorkDesign](https://github.com/SerendipityOneInc/ZooWorkDesign)。Chat UI 按与基础组件相同的 Ready 要求验收；本轮是正式版候选，包元数据仍为 Alpha，公开 npm 和稳定版首发尚待完成。源码、npm、官网与 Figma 是配套交付，不能以移除 Alpha 文案代替发布验收。
+公开源码：[SerendipityOneInc/ZooWorkDesign](https://github.com/SerendipityOneInc/ZooWorkDesign)。Chat UI 按与基础组件相同的 Ready 要求验收；功能、工程验收与用户呈现 review 已通过；源码基线转为 1.0.0，公开 npm 首发尚待研发执行。源码、npm、官网与 Figma 是配套交付，不能以移除 Alpha 文案代替发布验收。
 
 公开源码可本地构建及生成配套 tgz，见[接入指南](../CONSUMING.md)。效果预览采用独立的开发版本；它的版本信息不作为本公开候选的发布凭据。
 
@@ -23,23 +23,23 @@
 执行环境：Node 24、pnpm 10.26.2。以下检查以本公开源码分支的实际运行及对应 Verify 为依据；合并后应核对 main 的新运行与产物。
 
 - [x] build、typecheck、lint；第三方声明和原许可证哈希校验通过。
-- [x] 组件/预览 1,099 项测试通过（基础 443、Chat 566、预览 90）；39 项发布检查通过。
+- [x] 组件/预览 1,104 项测试通过（基础 443、Chat 566、预览 95）；41 项发布检查通过。
 - [x] 46 项浅深色主题检查及 Pages 路径导航检查通过。
-- [x] 真实 tgz 的 Vite/Next.js 类型、CSS/资源和 SSR/client 边界通过。
+- [x] 配套真实 tgz（基础 3.0.0、Chat 1.0.0）的 Vite/Next.js 类型、CSS/资源和 SSR/client 边界通过。
 - [x] Chromium、Firefox、WebKit 完整 Chat 流程通过：发送、上传失败/重试/完成、纯附件发送、流式/错误/重试/停止、草稿、模型与 effort 保存/失败、只读、390px 深色布局。
-- [ ] 最终呈现 review：完整会话、输入框、浅深色、窄屏及模型面板符合设计预期。
+- [x] 最终呈现 review：用户已明确认可效果；完整会话、输入框、浅深色、窄屏及模型面板符合设计预期。
 - [ ] 维护者 review 并合并候选 PR。
 
 独立代码 review 已完成：运行时移植一致；浏览器安装前提已补齐，模型列表淡入测试改为等待实际可见状态。47 项排除素材仍不在源码中；包名、依赖、许可与发布工作流未改。
 
 ## 研发发布交接
 
-发布由研发负责。候选源码更新不启用发布工作流，不上传 npm，也不提前调整稳定版标记。
+发布由研发负责。本轮准备稳定版代码与版本规则，不启用公开发布工作流，不上传 npm。页面成熟度根据实际构建版本展示：稳定构建 Ready、PR 构建 Preview、旧 Alpha 构建仍标 Alpha。
 
 1. **包名与配套版本**：当前公开源码使用 `@zooclaw/zooworkdesign`、`@zooclaw/zooworkdesign-chat`。确定正式版本及基础库的精确依赖；不要改变旧包历史的公开范围。
-2. **稳定版约束**：一起调整 `web/packages/chat-ui/package.json`、`scripts/release-utils.mjs`、`scripts/delivery-model.mjs` 及对应测试、`scripts/public-release.test.mjs`。现有校验要求 Chat 为 `alpha.N`、main 为 `next`；只改 package.json 会被阻止。更新 `AGENTS.md` 和发布文档中的渠道约定。
-3. **状态一致**：最终呈现获认可、稳定产物验收后，同步 Chat README、官网导航/标题、支持范围和 Figma 成熟度。保留历史 Alpha 日志；组件内部“Ready”输入状态与库成熟度是不同概念。
-4. **发布与自动化**：在 GitHub Secrets 配置最小必要权限；由发布负责人决定何时启用 `publish-npm.yml`。使用当前候选新的成功 Verify 产物，不复用旧首发失败任务；版本、源码及完整性一致后发布。
+2. **稳定版配置已准备**：`web/packages/chat-ui/package.json` 的源码基线为 `1.0.0` / `latest`；版本生成、打包校验和测试已支持 stable，保留历史 Alpha 兼容。main 的 patch 加既有 Verify run_number（例如 run 5 → `1.0.5`），PR 为 `1.0.0-pr.N.RUN.ATTEMPT` / `preview`。正式版本以成功的 Verify 产物为准，不把本地基线当作已发布版本。
+3. **状态一致**：源码 README、官网导航/标题和支持范围已采用版本驱动的成熟度，不再写死施工中。Figma 的成熟度仍需随正式对外交付核对。保留历史 Alpha 日志；组件内部“Ready”输入状态与库成熟度是不同概念。
+4. **发布与自动化**：先合并本次稳定版配置，再使用 main 新的成功 Verify 产物；交付流程读取可信默认分支脚本，旧 main 仍会拒绝稳定版 Chat，不能提前启用来发布这次 PR 产物。在 GitHub Secrets 配置最小必要权限，由发布负责人决定何时启用 `publish-npm.yml`。不复用旧首发失败任务；版本、源码及完整性一致后发布。
 5. **外部交付**：用未登录 npm 的干净消费者安装两个正式包，跑通完整 Chat；部署官网后核对 `preview-version.json`，补齐 README 的真实安装命令和正式入口，创建对应源码 tag/Release。
 
 ## 后续公开源码维护
@@ -49,3 +49,7 @@
 - 组件改动同时更新包内 Changelog、共享更新记录和中英文预览文案；更新原作者署名或依赖时运行 `pnpm licenses:check`。
 - 继续排除 `removed-assets.json` 列出的素材，不引入内部任务记录、凭据或内部 Git 历史。公开发布必须能由对应公开源码重新构建。
 - CI 的成功只说明候选通过工程检查；公开 npm、正式网页与 Figma 发布分别记录实际结果。
+
+## 1.0 切换记录
+
+用户已明确要求 Chat Ready，并认可最终效果。本次准备解除遗留 Alpha 版本限制，不修改既有交互 API；新增稳定版本、重试和渠道验证，以及首页/目录状态回归。公开发布由研发执行。原工作预览站仍对应旧开发包，它的 Alpha 版本不会被这份公开源码修改自动替换；以本候选构建和未来正式站点为准。

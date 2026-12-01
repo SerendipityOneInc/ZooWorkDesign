@@ -16,10 +16,10 @@ test('public releases only accept the two newly approved package names', () => {
   }
 });
 
-test('public release rejects restricted access, alternate registries and stable Chat', () => {
+test('public release retains access and registry boundaries while accepting stable Chat', () => {
   assert.throws(() => validatePackage({ ...manifest(), publishConfig: { registry, access: 'restricted', provenance: false } }));
   assert.throws(() => validatePackage({ ...manifest(), publishConfig: { registry: 'https://example.com', access: 'public', provenance: false } }));
-  assert.throws(() => validatePackage(manifest('@zooclaw/zooworkdesign-chat', '1.0.0')));
+  validatePackage(manifest('@zooclaw/zooworkdesign-chat', '1.0.0'));
 });
 
 test('shipped license inventories identify their actual public package', () => {

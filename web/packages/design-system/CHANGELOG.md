@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Chat 页面成熟度跟随实际构建版本：稳定版 Ready、候选版 Preview；移除固定施工中标记，首页提供首发前可用的源码打包入口。
+
 - 预览更新记录补充 Chat UI 上传、只读和模型选择器修复，以及正式版候选的接入与验收范围。
 
 - First public source snapshot, distributed as `@zooclaw/zooworkdesign`. Public npm packages and the component preview use matching verified build versions. Installation does not require access to the earlier private packages.

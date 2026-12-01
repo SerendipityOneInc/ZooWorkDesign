@@ -2,6 +2,7 @@ import { patternMessages } from './pattern-messages'
 
 /** English and Simplified Chinese copy for the Design System preview. */
 export const previewMessages: Record<string, readonly [string, string]> = {
+  'Chat UI 准备 1.0 稳定版，页面状态跟随构建版本；公开 npm 首发待完成': ['Prepare Chat UI 1.0 with build-aware maturity labels; public npm launch remains pending', 'Chat UI 准备 1.0 稳定版，页面状态跟随构建版本；公开 npm 首发待完成'],
   '修复模型说明退场期间第一次 Esc 无法关闭选择器的问题': ['Fix the first Escape key failing to dismiss the model picker while a detail tooltip exits', '修复模型说明退场期间第一次 Esc 无法关闭选择器的问题'],
   '修复 Chat UI 上传中发送、禁用附件绕过及只读编辑器修改事件，补齐正式版候选回归': ['Fix Chat UI submission during uploads, disabled attachment bypasses and read-only editor mutations, with release-candidate regression coverage', '修复 Chat UI 上传中发送、禁用附件绕过及只读编辑器修改事件，补齐正式版候选回归'],
   'Chat UI 包内补齐完整会话接入说明，并增加真实安装包的会话与选择器验收；稳定版发布仍待完成': ['Ship complete conversation integration guidance and test sessions and pickers against installed packages; stable release remains pending', 'Chat UI 包内补齐完整会话接入说明，并增加真实安装包的会话与选择器验收；稳定版发布仍待完成'],

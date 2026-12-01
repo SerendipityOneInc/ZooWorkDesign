@@ -6,11 +6,11 @@
 
 ![ZooWorkDesign 组件与主题](docs/assets/readme-hero.png)
 
-包含基础规范、表单、导航、数据展示、反馈、布局及独立的 Chat Alpha。浅深色主题、类型声明、键盘交互和实际组件示例一起提供；预览与安装包使用同一份实现。
+包含基础规范、表单、导航、数据展示、反馈、布局及独立的 Chat UI。浅深色主题、类型声明、键盘交互和实际组件示例一起提供；预览与安装包使用同一份实现。
 
 ## 安装
 
-**2026-12-01 状态：源码已公开，公开 npm 首发待完成。** Chat 正在正式版候选验收，包元数据仍为 Alpha。效果预览使用独立的开发版本，其包名和版本不能作为本仓库的安装依据。见[首发状态与验收](docs/release/READINESS.md)。
+**2026-12-01 状态：源码已公开，公开 npm 首发待完成。** Chat 已通过功能和设计 review，源码基线已转为 1.0.0；公开 npm 正式版仍待发布。效果预览使用独立的开发版本，其包名和版本不能作为本仓库的安装依据。见[首发状态与验收](docs/release/READINESS.md)。
 
 基础包适用 React 19 / Tailwind CSS 4；Chat UI 要求 React 与 React DOM >=19.2.7。当前可从源码生成两个配套 tgz：
 
@@ -22,7 +22,7 @@ pnpm build
 pnpm pack:release
 ```
 
-包文件及准确名称在仓库根目录 `artifacts/release.json` 中。按[源码打包接入](docs/CONSUMING.md#源码打包接入当前可用)安装到自己的项目。拟公开包名为 `@zooclaw/zooworkdesign` 和 `@zooclaw/zooworkdesign-chat`；正式公告前不要假设 `latest` / `next` 已可安装。
+包文件及准确名称在仓库根目录 `artifacts/release.json` 中。按[源码打包接入](docs/CONSUMING.md#源码打包接入当前可用)安装到自己的项目。拟公开包名为 `@zooclaw/zooworkdesign` 和 `@zooclaw/zooworkdesign-chat`；正式公告前不要假设 `latest` 已可安装。
 
 在全局 CSS 导入 Tailwind、基础库 `tailwind.css` 和 `brand.css`，在 HTML 根节点设置 `data-brand-theme="paper-focus"`；深色增加 `dark` 类。完整配置、Vite、Next.js 和可运行代码见[接入指南](docs/CONSUMING.md)。
 
@@ -39,7 +39,7 @@ pnpm pack:release
 如果是已有项目，保留现有路由、数据接入与功能。
 ```
 
-组件提供界面，业务接口、鉴权、路由、上传和持久化由接入项目负责。Chat UI 保持 Alpha；目前没有 iOS / macOS 原生组件库，也不能直接在 Vue 中运行 React 组件。
+组件提供界面，业务接口、鉴权、路由、上传和持久化由接入项目负责。Chat UI 已按正式版标准验收；目前没有 iOS / macOS 原生组件库，也不能直接在 Vue 中运行 React 组件。
 
 ## 本地开发
 

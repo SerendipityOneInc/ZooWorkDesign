@@ -31,7 +31,7 @@
 
 - 源码已公开，公开 npm 首发待完成；当前从源码生成配套 tgz 即可使用，不需要 npm 发布 Token。
 - 让 AI 检查项目环境并处理依赖和样式接入；依赖配置不足时按它指出的具体权限完成授权，不分享发布 Token。
-- 这是 React Web 组件库。AI 应先检查兼容性；真实接口、鉴权和部署按业务需求接入。Chat UI 处于正式版候选验收，包元数据仍为 Alpha；尚未作为稳定版发布。
+- 这是 React Web 组件库。AI 应先检查兼容性；真实接口、鉴权和部署按业务需求接入。Chat UI 已按正式版标准验收，源码基线为 1.0.0；公开 npm 首发仍待完成。
 
 无需安装额外 Skill。[组件预览](https://lynn-srp.github.io/zoowork-design-system-preview/)可帮助选样式：将组件名称、链接或截图附到需求即可。
 
@@ -41,6 +41,6 @@ Open your project in Codex or Claude Code and send the repository URL with your 
 
 > Use https://github.com/SerendipityOneInc/ZooWorkDesign to build a team task board with navigation, search, statistics, task cards, status filters and a create-task dialog. Read the repository README and docs/CONSUMING.md first, install and import the actual component packages, inspect their APIs, use clearly labelled sample data, validate the build and interactions, and run a local preview. For an existing project, inspect its stack and routes and follow its configuration.
 
-Source is public; the public npm launch is pending. Build the paired tgz files using docs/CONSUMING.md until a release is announced. This is a React Web library, and Chat UI is a release candidate with Alpha metadata. No additional Skill is required.
+Source is public; the public npm launch is pending. Build the paired tgz files using docs/CONSUMING.md until a release is announced. This is a React Web library, and Chat UI has a reviewed 1.0 stable source baseline; public npm publication is pending. No additional Skill is required.
 
 效果预览使用独立开发版本，只用于查看界面；安装请遵循本仓库当前发布状态和接入文档。

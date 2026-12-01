@@ -1,6 +1,7 @@
+import { chatReleaseCopy } from '../chat-release'
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowDownIcon, ArrowRightIcon, ArrowUpRightIcon, CheckIcon, CodeBracketIcon, Square2StackIcon } from '@heroicons/react/24/outline'
-import { Badge, Button, Checkbox, DESIGN_SYSTEM_VERSION, FocusModalityProvider, Input, Label, Switch, Tabs, TabsContent, TabsList, TabsTrigger } from '@zooclaw/zooworkdesign'
+import { Badge, Button, Checkbox, FocusModalityProvider, Input, Label, Switch, Tabs, TabsContent, TabsList, TabsTrigger } from '@zooclaw/zooworkdesign'
 import { PreviewLocaleProvider, type PreviewLocale } from '../locale'
 import { useChatCopy } from '../chat-ui/shared'
 import { HomeAgentDemo } from './HomeAgentDemo'
@@ -79,7 +80,7 @@ function HomeContent() {
       <HomeReveal>
       <section className="home-showcase home-container" id="examples" aria-label={c('Built with ZooWorkDesign', '使用 ZooWorkDesign 搭建')}>
         <div className="home-showcase-heading"><div><p className="home-eyebrow">{c('A HEAD START FOR YOUR NEXT AGENT', '让下一个 Agent，快一点成形')}</p><h2>{c('More than a chat bubble.', '不止一个聊天气泡。')}</h2></div><p>{c('Messages, tools and a composer that feels right. Try a conversation, then build your own.', '消息、工具，以及顺手的输入框。先试一段会话，再搭建属于你的体验。')}</p></div>
-        <div className="home-demo-stage"><div className="home-showcase-caption"><span>{c('YOUR NEXT WORKSPACE, TAKING SHAPE', '让下一个工作台，开始成形')}</span><span>Chat UI <Badge variant="outline">Alpha</Badge></span></div>
+        <div className="home-demo-stage"><div className="home-showcase-caption"><span>{c('YOUR NEXT WORKSPACE, TAKING SHAPE', '让下一个工作台，开始成形')}</span><span>Chat UI <Badge variant={chatReleaseCopy(locale).variant}>{chatReleaseCopy(locale).label}</Badge></span></div>
         <HomeAgentDemo /></div>
         <div className="home-showcase-footer"><span>{c('Real components. A conversation you can try.', '真实组件，亲手试试这段会话。')}</span><a href={catalog('chat-session')}>{c('Explore Chat UI', '查看 Chat UI')}<ArrowUpRightIcon /></a></div>
       </section>
@@ -106,12 +107,12 @@ function HomeContent() {
       <HomeReveal>
       <section className="home-start home-container" id="get-started" aria-labelledby="home-start-title">
         <div className="home-section-copy"><p className="home-eyebrow">{c('YOUR NEXT IDEA STARTS HERE', '从这里开始，下一个想法。')}</p><h2 id="home-start-title">{c('Bring your idea.', '带上你的想法。')}<br />{c('We’ll bring the pieces.', '组件，已经准备好了。')}</h2><p>{c('Use ZooWorkDesign in a React 19 project with Tailwind CSS 4. Start with one component, then compose the rest of your interface.', '在 React 19 和 Tailwind CSS 4 项目中使用 ZooWorkDesign。从一个组件开始，逐步搭建自己的界面。')}</p>
-          <div className="home-support"><span><CheckIcon />React Web</span><span>Vite · Next.js</span><span>Chat UI · Alpha</span></div>
+          <div className="home-support"><span><CheckIcon />React Web</span><span>Vite · Next.js</span><span>Chat UI · {chatReleaseCopy(locale).label}</span></div>
           <p className="home-scope-note">{c('Native iOS and macOS component libraries are not available yet.', '目前尚未提供 iOS 与 macOS 原生组件库。')}</p>
           <a className="home-text-link" href={`${repository}/blob/main/docs/CONSUMING.md`} target="_blank" rel="noopener noreferrer">{c('Read the integration guide', '阅读完整接入指南')}<ArrowUpRightIcon /></a>
         </div>
-        <div className="home-start-code"><p className="home-access-note"><span>{c('Open source', '开源许可')}</span>{c('Apache 2.0 code. Public npm packages. Chat UI remains Alpha.', '代码采用 Apache 2.0，使用公开 npm 包。Chat UI 保持 Alpha。')}</p>
-          <CopyCode label={c('Install', '安装')} code={`pnpm add @zooclaw/zooworkdesign@${DESIGN_SYSTEM_VERSION}`} />
+        <div className="home-start-code"><p className="home-access-note"><span>{c('Open source', '开源许可')}</span>{c('Apache 2.0 code. Build the packages from source while the public npm launch is being prepared.', '代码采用 Apache 2.0。公开 npm 首发准备中，当前可从源码打包接入。')}</p>
+          <CopyCode label={c('Build packages', '源码打包')} code={`git clone ${repository}.git\ncd ZooWorkDesign/web\npnpm install --frozen-lockfile\npnpm build\npnpm pack:release`} />
           <Tabs defaultValue="react"><TabsList aria-label={c('Integration examples', '接入示例')}><TabsTrigger value="react">React</TabsTrigger><TabsTrigger value="css">CSS</TabsTrigger></TabsList><TabsContent value="react"><CopyCode label="MyTool.tsx" code={example} /></TabsContent><TabsContent value="css"><CopyCode label="globals.css" code={css} /><p className="home-code-help">{c('Configure the Tailwind 4 Vite or PostCSS plugin, and set data-brand-theme="paper-focus" on your html element. See the guide for the full setup.', '配置 Tailwind 4 的 Vite 或 PostCSS 插件，并在 html 元素设置 data-brand-theme="paper-focus"；完整配置见接入指南。')}</p></TabsContent></Tabs>
         </div>
       </section>

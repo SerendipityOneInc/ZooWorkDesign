@@ -11,7 +11,7 @@ English · [简体中文](README-zh_CN.md)
 ![React 19](https://img.shields.io/badge/React-19-34322d?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-typed-34322d?style=flat-square)
 ![Apache 2.0](https://img.shields.io/badge/code-Apache_2.0-5b50ce?style=flat-square)
-![Chat Alpha](https://img.shields.io/badge/Chat_UI-alpha-f0b44d?style=flat-square)
+![Chat UI Ready](https://img.shields.io/badge/Chat_UI-Ready-34322d?style=flat-square)
 
 </div>
 
@@ -21,13 +21,13 @@ ZooWorkDesign combines foundations, forms, navigation, data display, feedback, l
 
 - Paper Focus light/dark themes, typography, spacing, icons and original illustrations.
 - Typed components, keyboard interactions and reusable workspace patterns.
-- A separate Chat Alpha package for composers, messages, attachments, pickers and sessions.
+- A separate Chat UI package for composers, messages, attachments, pickers and sessions.
 - English/Chinese examples, 20 component guides, Vite and Next.js integration.
 - Source, notices and exact artwork licensing scope included with each package.
 
 ## Release status and installation
 
-**2026-12-01: source is public; the public npm launch is pending.** Chat is a release candidate with Alpha package metadata, not a published stable release. The UI review site uses a separate development delivery; its package names and versions are not install instructions for this repository. See [release readiness](docs/release/READINESS.md).
+**2026-12-01: source is public; the public npm launch is pending.** Chat has passed functional and design review and uses a 1.0.0 stable source baseline. This does not mean a stable npm version has already been published. The UI review site uses a separate development delivery; its package names and versions are not install instructions for this repository. See [release readiness](docs/release/READINESS.md).
 
 Use React 19 with matching React DOM and Tailwind CSS 4. Chat requires React and React DOM >=19.2.7. Until registry publication is verified, build the source and use the generated package pair:
 
@@ -39,7 +39,7 @@ pnpm build
 pnpm pack:release
 ```
 
-The two tgz files and their exact names are recorded in `artifacts/release.json` at the repository root. Follow [local package installation](docs/CONSUMING.md#源码打包接入当前可用) to install them in your app. The intended public package names are `@zooclaw/zooworkdesign` and `@zooclaw/zooworkdesign-chat`; do not assume `latest` or `next` exists before the release announcement.
+The two tgz files and their exact names are recorded in `artifacts/release.json` at the repository root. Follow [local package installation](docs/CONSUMING.md#源码打包接入当前可用) to install them in your app. The intended public package names are `@zooclaw/zooworkdesign` and `@zooclaw/zooworkdesign-chat`; do not assume `latest` exists before the release announcement.
 
 ```css
 @import 'tailwindcss';
@@ -85,7 +85,7 @@ The library provides UI. Authentication, business permissions, APIs, routing, up
 | Package | Current source status | Content |
 | --- | --- | --- |
 | `@zooclaw/zooworkdesign` | Public npm launch pending | Foundations, components, layouts and themes |
-| `@zooclaw/zooworkdesign-chat` | Stable release pending | Chat UI Alpha; APIs may change |
+| `@zooclaw/zooworkdesign-chat` | 1.0 stable source; public npm pending | Composers, messages, pickers and complete sessions |
 
 After the public launch, use the paired versions recorded in the Release and its matching preview metadata. PR artifacts are candidates, not stable releases. Update and commit your application's lockfile deliberately. [Complete Chat integration and state contract](web/packages/chat-ui/README.md).
 

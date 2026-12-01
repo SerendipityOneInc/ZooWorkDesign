@@ -1,3 +1,4 @@
+import { chatReleaseCopy } from '../chat-release'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRightIcon, ArrowUpRightIcon, Bars3Icon, ChatBubbleLeftRightIcon, MoonIcon, Squares2X2Icon, SunIcon, SwatchIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import { Button, NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@zooclaw/zooworkdesign'
@@ -47,7 +48,7 @@ export function HomeHeader() {
             <p className="home-nav-caption">{group.title}</p>
             {group.items.map(item => <NavigationMenuLink asChild key={item.title}><a className="home-nav-card" href={item.href}>
               <span className={`home-nav-icon home-tint-${item.tone}`}><item.icon /></span>
-              <span><strong>{item.title}{item.title === 'Chat UI' && <small>Alpha</small>}</strong><span>{item.detail}</span></span><ArrowUpRightIcon />
+              <span><strong>{item.title}{item.title === 'Chat UI' && <small>{chatReleaseCopy(locale).label}</small>}</strong><span>{item.detail}</span></span><ArrowUpRightIcon />
             </a></NavigationMenuLink>)}
           </NavigationMenuContent>
         </NavigationMenuItem>)}<NavigationMenuItem><NavigationMenuLink asChild><a className="home-nav-example" href="#examples">{c('Playground', '交互体验')}</a></NavigationMenuLink></NavigationMenuItem></NavigationMenuList>

@@ -18,4 +18,4 @@
 
 法务状态：已盘点范围的许可证核查已认可，项目原创代码使用 Apache 2.0。`@napi-rs/lzma-linux-x64-gnu@1.5.1`、`stackback@0.0.2` 的 MIT 声明已纳入本次确认，缺少独立 LICENSE 原文的情况继续如实记录；GFS Didot 历史内嵌文字和版本对应限制也保留为技术档案，不再要求法务逐项复核。新增不明许可/来源时再提出具体问题。
 
-授权边界见 [许可范围](../LICENSING.md) 与 [视觉素材清单](release/visual-assets.md)。使用独立公开包名；Chat UI 继续 Alpha。
+授权边界见 [许可范围](../LICENSING.md) 与 [视觉素材清单](release/visual-assets.md)。使用独立公开包名；Chat 的版本与发布状态见[首发验收](release/READINESS.md)。
