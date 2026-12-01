@@ -34,9 +34,12 @@ export interface ChatComposerProps {
   /** Accessible name for the rich-text editor. Defaults to labels.inputPlaceholder. */
   inputAriaLabel?: string
   disabled?: boolean
+  /** Controls content eligibility (including attachment-only messages), without overriding upload/generation locks. */
   submitDisabled?: boolean
+  /** Disables file selection, paste and drop; text editing stays available. */
   attachDisabled?: boolean
   isGenerating?: boolean
+  /** Blocks sending and adding files while host-managed inline uploads are pending. */
   isUploading?: boolean
   attachments?: ChatUiAttachment[]
   /** App-supplied file-type icon for attachments without an image preview. */
@@ -169,8 +172,10 @@ export function ChatComposer({
   const mergedLabels = mergeLabels(labels)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const normalizedValue = normalizeComposerValue(value)
+  const uploading = isUploading || attachments.some(attachment => attachment.status === 'uploading')
+  const attachmentDisabled = disabled || attachDisabled || uploading
   const blockedByContent = submitDisabled === undefined ? normalizedValue.length === 0 : submitDisabled
-  const canSubmit = !disabled && !isGenerating && !blockedByContent
+  const canSubmit = !disabled && !isGenerating && !uploading && !blockedByContent
   const variantClassNames = VARIANT_CLASS_NAMES[variant]
 
   const submit = () => {
@@ -181,7 +186,7 @@ export function ChatComposer({
   const editorProps: RichTextInputProps = {
     value, onChange, placeholder: mergedLabels.inputPlaceholder,
     ariaLabel: inputAriaLabel ?? mergedLabels.inputPlaceholder, disabled,
-    onFileDrop: onAttachFiles, acceptFileTypes, maxInlinePasteCharacters,
+    onFileDrop: attachmentDisabled ? undefined : onAttachFiles, acceptFileTypes, maxInlinePasteCharacters,
     uploadingAttachmentLabel: mergedLabels.uploadingAttachment,
     removeAttachmentLabel: mergedLabels.removeAttachment,
     createFileReferenceIcon, getUploadPreview,
@@ -205,7 +210,7 @@ export function ChatComposer({
       <div className={cx('pointer-events-auto', variantClassNames.content, classNames?.content)}>
         <ComposerNotices banner={banner} status={status} testIds={testIds} variant={variant} />
         {beforeCard}
-        <ComposerQuote quote={quote} variant={variant} onClearQuote={onClearQuote} testIds={testIds} />
+        <ComposerQuote quote={quote} variant={variant} onClearQuote={disabled ? undefined : onClearQuote} testIds={testIds} />
 
         <div
           className={cx(chatComposerSurfaceClassName, variantClassNames.card, classNames?.card)}
@@ -224,8 +229,8 @@ export function ChatComposer({
             testIds={testIds}
             renderAttachmentTypeIcon={renderAttachmentTypeIcon}
             onOpenAttachment={onOpenAttachment}
-            onRemoveAttachment={onRemoveAttachment}
-            onRetryAttachment={onRetryAttachment}
+            onRemoveAttachment={disabled ? undefined : onRemoveAttachment}
+            onRetryAttachment={disabled ? undefined : onRetryAttachment}
           />
 
           {renderEditor ? renderEditor(editorProps) : <RichTextInput {...editorProps} />}
@@ -233,12 +238,12 @@ export function ChatComposer({
           <ComposerToolbar
             acceptFileTypes={acceptFileTypes}
             attachmentAction={attachmentAction}
-            attachDisabled={disabled || attachDisabled}
+            attachDisabled={attachmentDisabled}
             canSubmit={canSubmit}
             classNames={classNames}
             fileInputRef={fileInputRef}
             isGenerating={isGenerating}
-            isUploading={isUploading}
+            isUploading={uploading}
             labels={labels}
             onAttachFiles={onAttachFiles}
             onStop={onStop}

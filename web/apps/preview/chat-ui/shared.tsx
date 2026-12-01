@@ -3,7 +3,7 @@ import { sourceAssets } from '@zooclaw/zooworkdesign'
 import { ChatUiProvider, type ChatUiLabels } from './source'
 import { usePreviewLocale } from '../locale'
 import { chatMessages } from './messages'
-import { ConstructionHeading } from '../ConstructionBadge'
+import { ChatReleaseHeading } from '../ChatReleaseStatus'
 import { previewAsset } from '../preview-assets'
 
 export function useChatCopy() {
@@ -30,7 +30,7 @@ export function ChatSection({ id, title, description, components, children }: {
 }) {
   const { c } = useChatCopy()
   return <section id={id} className="pv-section pv-platform-section pv-chat-ui-section">
-    <ConstructionHeading title={title} /><p className="pv-sd">{description}</p>
+    <ChatReleaseHeading title={title} /><p className="pv-sd">{description}</p>
     <ChatPreviewProvider><div className="pv-chat-ui-content">{children}</div></ChatPreviewProvider>
     {components.length > 0 && <details className="pv-chat-ui-source"><summary>{title} · {components.length} {c('components', '个组件')}</summary><p><code>@zooclaw/zooworkdesign-chat</code> · {components.join(' · ')}</p></details>}
   </section>

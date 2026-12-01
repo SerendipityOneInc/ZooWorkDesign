@@ -2,6 +2,10 @@
 
 This repository publishes only `@zooclaw/zooworkdesign` and `@zooclaw/zooworkdesign-chat` to npmjs.org with `access: public`. It never changes the visibility or contents of the separate legacy private packages.
 
+## Current ownership and status · 2026-12-01
+
+The publishing maintainer owns public npm permissions, stable version/channel selection and automatic publication. The delivery workflow is currently disabled; code review and Verify do not publish npm packages. Keep it disabled until the release owner completes [the stable-release handoff](release/READINESS.md#研发发布交接). Do not retry the old launch artifacts as the new release.
+
 ## Maintainer setup
 
 1. Enable GitHub Pages for this repository, with **GitHub Actions** as the build source and the `github-pages` environment.
@@ -19,7 +23,7 @@ The delivery workflow runs trusted default-branch scripts. Forks, failed runs, c
 3. Deploy the verified static artifact to GitHub Pages and read its live version metadata.
 4. Only after the two package identities, versions and verified source match, promote channels and report success.
 
-Stable foundations use `latest`; Chat remains Alpha on `next`; same-repository PRs use `preview` / `pr-N`. The base version plus the Verify workflow sequence determines the published version. Do not reset the workflow counter. Public preview: https://serendipityoneinc.github.io/ZooWorkDesign/.
+Both stable foundations and Chat use `latest`; same-repository PRs use `preview` / `pr-N`. Legacy Alpha source bases remain supported on `next`. Chat now has a `1.0.0` source baseline; main adds the existing Verify run_number to its patch (for example, run 5 yields `1.0.5`), while PRs yield `1.0.0-pr.N.RUN.ATTEMPT`. Retrying a main run keeps the same package version. The first public version is the one recorded by its successful Verify, not necessarily the local baseline `1.0.0`. Do not reset the workflow counter. Planned public preview after deployment: https://serendipityoneinc.github.io/ZooWorkDesign/. This URL is not a live release until deployment is verified.
 
 ## Recovery
 

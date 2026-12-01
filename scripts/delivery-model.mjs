@@ -7,21 +7,26 @@ function positive(value) {
 }
 export function deliveryVersions(bases, context) {
   const design = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(bases.design);
-  const chat = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)-alpha\.(0|[1-9]\d*)$/.exec(bases.chat);
-  assert.ok(design && chat, 'Source versions must be stable design-system and alpha.N chat-ui');
+  const chat = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-alpha\.(0|[1-9]\d*))?$/.exec(bases.chat);
+  assert.ok(design && chat, 'Source versions must be stable design-system and stable or alpha.N chat-ui');
+  const chatIsAlpha = chat[4] !== undefined;
   const id = positive(context.runId);
   const sequence = positive(context.runNumber);
   const attempt = positive(context.runAttempt);
   if (context.event === 'pull_request') {
     const suffix = `pr.${positive(context.pullRequest)}.${id}.${attempt}`;
-    return { design: `${bases.design}-${suffix}`, chat: `${bases.chat}.${suffix}`, designTag: 'preview', chatTag: 'preview' };
+    return { design: `${bases.design}-${suffix}`, chat: `${bases.chat}${chatIsAlpha ? '.' : '-'}${suffix}`, designTag: 'preview', chatTag: 'preview' };
   }
   assert.equal(context.event, 'push');
   assert.ok(!context.pullRequest);
   const patch = Number(design[3]) + sequence;
-  const alpha = Number(chat[4]) + sequence;
-  assert.ok(Number.isSafeInteger(patch) && Number.isSafeInteger(alpha));
-  return { design: `${design[1]}.${design[2]}.${patch}`, chat: `${chat[1]}.${chat[2]}.${chat[3]}-alpha.${alpha}`, designTag: 'latest', chatTag: 'next' };
+  const chatSequence = Number(chatIsAlpha ? chat[4] : chat[3]) + sequence;
+  assert.ok(Number.isSafeInteger(patch) && Number.isSafeInteger(chatSequence));
+  return {
+    design: `${design[1]}.${design[2]}.${patch}`,
+    chat: chatIsAlpha ? `${chat[1]}.${chat[2]}.${chat[3]}-alpha.${chatSequence}` : `${chat[1]}.${chat[2]}.${chatSequence}`,
+    designTag: 'latest', chatTag: chatIsAlpha ? 'next' : 'latest',
+  };
 }
 
 export function currentSource({ run, pr, workflowId, repository, mainSha }) {

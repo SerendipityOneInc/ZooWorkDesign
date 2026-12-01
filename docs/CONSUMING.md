@@ -6,19 +6,41 @@
 
 React Web 组件库，支持 React 19（Chat UI 要求 React/React DOM >=19.2.7）和 Tailwind CSS 4。Vue、原生 iOS 不能直接运行这些 React 组件，可以参考 token 和视觉规范。没有 Tailwind 的项目需先配置 Tailwind 4，CSS 中包含需要编译的 `@theme` 和 `@utility`。
 
-## 安装
+## 安装状态
 
-两个组件包使用 npmjs.org 公开分发，消费者无需 npm 登录、组织权限或读取 Token。
+2026-12-01：源码已公开；公开 npm 首发待发布负责人完成，Chat 稳定版尚未发布。当前使用下面的源码打包方式。公开包的预定名称是 `@zooclaw/zooworkdesign` 与 `@zooclaw/zooworkdesign-chat`，以正式 Release 的版本和渠道为准。
+
+## 源码打包接入（当前可用）
+
+使用 Node 24 / pnpm 10.26.2，从公开源码生成配套包：
 
 ```bash
-pnpm add @zooclaw/zooworkdesign@latest
-# 仅需要聊天 UI 时添加，alpha API 仍会调整
-pnpm add @zooclaw/zooworkdesign-chat@next
+git clone https://github.com/SerendipityOneInc/ZooWorkDesign.git
+cd ZooWorkDesign/web
+pnpm install --frozen-lockfile
+pnpm build
+pnpm pack:release
 ```
 
-PR 交付成功后，可安装两个 `@preview` 包，或读取固定预览的 `preview-version.json` 安装其中记录的准确版本。Chat UI 精确依赖同次发布的基础库。要复现指定 PR，可使用 `@pr-N` 标签；要复现某次构建，应固定版本号而非移动标签。升级已有项目后提交自己的 lockfile。
+仓库根目录 `artifacts/release.json` 记录两个 tgz 的准确文件名、版本与完整性。将两个 tgz 复制到消费项目的 `vendor/`。在消费项目 `package.json` 合并下面配置，将占位符替换成这次生成的真实文件名，不覆盖项目已有配置：
 
-本地开发也可下载 CI 的 `npm-packages` artifact，或 `pnpm pack:release` 生成 tgz；将两个 tgz 放入消费项目的 vendor 目录后用 `pnpm add ./vendor/…tgz` 安装。配套基础库尚未发布时，需在消费者 `pnpm.overrides` 中将 `@zooclaw/zooworkdesign` 指向对应 tgz。切回 registry 时去掉此覆盖。
+```json
+{
+  "dependencies": {
+    "@zooclaw/zooworkdesign": "file:./vendor/<foundation-file>.tgz",
+    "@zooclaw/zooworkdesign-chat": "file:./vendor/<chat-file>.tgz"
+  },
+  "pnpm": {
+    "overrides": {
+      "@zooclaw/zooworkdesign": "file:./vendor/<foundation-file>.tgz"
+    }
+  }
+}
+```
+
+再运行 `pnpm install`。Chat 精确依赖配套基础库；上述 override 让它也使用同一个本地 tgz，避免去 registry 找尚未公开的版本。只使用基础库时可省略 Chat 和该 override。
+
+公开首发后，按 Release 记录的两个准确版本从 npmjs.org 安装，并移除本地 file/override 配置。公开安装不需要发布 Token。不要把效果预览的开发包名、版本或 PR 候选标签当作正式版本；升级后提交自己项目的 lockfile。
 
 ## 样式与主题
 
@@ -70,13 +92,26 @@ export default function Example() {
 
 ## 组件、业务逻辑与聊天配置
 
+[Chat 包内 README](../web/packages/chat-ui/README.md)提供可直接复用的完整会话示例、模型/思考强度接入和输入/上传/停止/只读约定。
+
 组件提供视觉和交互。请求接口、鉴权、文件上传、消息发送、路由和持久化由消费项目接入。聊天渲染使用 `ChatUiProvider` 注入翻译、Markdown 等宿主能力；生产用法与类型定义在组件预览和包的 `.d.ts` 中可查。
 
 ## 可运行的最小示例
 
-仓库的 [`web/fixtures/consumer`](../web/fixtures/consumer) 是同时覆盖 Vite 与 Next.js App Router 的实际消费示例，包括 Button 点击、Tabs、主题/CSS、品牌资源及 `ChatUiProvider` / `ChatComposer` 的发送回调。查看 [`app/demo.tsx`](../web/fixtures/consumer/app/demo.tsx)、[`app/globals.css`](../web/fixtures/consumer/app/globals.css) 和两个框架配置即可复用接入方式。
+仓库的 [`web/fixtures/consumer`](../web/fixtures/consumer) 是同时覆盖 Vite 与 Next.js App Router 的实际消费示例，包括 20 个基础示例及完整 Chat 会话、发送/停止、附件重试、模型/思考强度保存、只读和窄屏深色状态。查看 [`app/chat-session-example.tsx`](../web/fixtures/consumer/app/chat-session-example.tsx)、[`app/demo.tsx`](../web/fixtures/consumer/app/demo.tsx)、[`app/globals.css`](../web/fixtures/consumer/app/globals.css) 和两个框架配置即可复用接入方式。
 
-该目录是验证模板，包版本由验证脚本注入，不要直接在模板里安装或把它作为新的 workspace 应用。要运行完整示例，从仓库 `web/` 执行 `pnpm build && pnpm pack:release && pnpm verify:consumer`；脚本在临时项目中安装本次两个 tgz，并验证真实交互、样式与 SSR。临时测试中用覆盖指向配套基础包，避免意外连接另一个 registry 版本。
+该目录是验证模板，包版本由验证脚本注入，不要直接在模板里安装或把它作为新的 workspace 应用。首次运行前，在仓库 `web/` 安装浏览器：
+
+```bash
+pnpm exec playwright install --with-deps chromium firefox webkit
+pnpm build
+pnpm pack:release
+pnpm verify:consumer
+```
+
+本地消费者脚本默认使用已安装的 Google Chrome 作为 Chromium 验收浏览器；无 Chrome 时可用 `CI=1 pnpm verify:consumer` 使用上面安装的 Playwright Chromium。Firefox/WebKit 使用 Playwright 管理的浏览器。Linux 的系统依赖安装可能需要管理员权限。
+
+脚本在临时项目中安装本次两个 tgz，并验证真实交互、样式与 SSR。临时测试中用覆盖指向配套基础包，避免意外连接另一个 registry 版本。
 
 ## 升级与兼容性
 

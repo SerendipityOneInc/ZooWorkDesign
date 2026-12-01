@@ -23,6 +23,8 @@ if (process.env.GITHUB_ACTIONS !== 'true' || !['pull_request', 'push'].includes(
   delivery.versions = deliveryVersions(delivery.baseVersions, delivery);
   design.version = delivery.versions.design;
   chat.version = delivery.versions.chat;
+  design.publishConfig.tag = delivery.versions.designTag;
+  chat.publishConfig.tag = delivery.versions.chatTag;
   [design, chat].forEach((pkg, index) => writeFileSync(manifests[index], JSON.stringify(pkg, null, 2) + '\n'));
   writeFileSync(resolve(root, 'web/packages/design-system/src/version.ts'), `export const DESIGN_SYSTEM_VERSION = '${design.version}' as const\n`);
   mkdirSync(resolve(root, 'artifacts'), { recursive: true });

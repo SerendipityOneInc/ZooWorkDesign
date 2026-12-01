@@ -13,7 +13,7 @@ import { MarketingLayoutExamples, WorkspaceLayoutExamples } from './LayoutExampl
 import { AlertExamples, GlobalAlertExamples } from './AlertExamples'
 import { CATALOG as NAV, CatalogContent } from './catalog'
 import { CatalogSearch } from './CatalogSearch'
-import { ConstructionBadge } from './ConstructionBadge'
+import { ChatReleaseBadge } from './ChatReleaseStatus'
 import { useCatalogNavigation } from './useCatalogNavigation'
 import { SelectionExamples } from './SelectionExamples'
 import { ChatComposerExamples } from './ChatComposerExamples'
@@ -701,7 +701,7 @@ function PreviewApp() {
                       {t(label)}
                       {activeSection === id && <RoughNavMarker />}
                     </span>
-                    {g.group === 'Chat UI' && <ConstructionBadge compact />}
+                    {g.group === 'Chat UI' && <ChatReleaseBadge compact />}
                   </a>
                   </Fragment>
                 ))}

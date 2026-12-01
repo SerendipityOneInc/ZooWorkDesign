@@ -12,13 +12,16 @@ test('partial release retries only skip an identical published artifact', () => 
   assert.equal(classifyVersionLookup({ status: 0, stdout: '{"dist":{"integrity":"sha512-abc"}}' }, 'sha512-abc'), 'identical');
   assert.throws(() => classifyVersionLookup({ status: 0, stdout: '{"dist":{"integrity":"sha512-old"}}' }, 'sha512-new'));
 });
-test('public access, portable dependencies, and prerelease chat versions are enforced', () => {
+test('public access and portable dependencies apply to stable and prerelease Chat', () => {
   validatePackage(packageFixture());
   assert.throws(() => validatePackage({ ...packageFixture(), private: true }));
   assert.throws(() => validatePackage({ ...packageFixture(), publishConfig: { registry, access: 'restricted', provenance: false } }));
   assert.throws(() => validatePackage({ ...packageFixture(), dependencies: { chat: 'workspace:*' } }));
-  assert.throws(() => validatePackage({ ...packageFixture(), name: '@zooclaw/zooworkdesign-chat' }));
+  validatePackage({ ...packageFixture(), name: '@zooclaw/zooworkdesign-chat', version: '1.0.0' });
+  validatePackage({ ...packageFixture(), name: '@zooclaw/zooworkdesign-chat', version: '1.0.0-pr.7.123456.1' });
   validatePackage({ ...packageFixture(), name: '@zooclaw/zooworkdesign-chat', version: '0.1.0-alpha.0' });
   assert.equal(releaseTag('0.1.0-alpha.0'), 'next');
   assert.equal(releaseTag('2.1.0'), 'latest');
+  assert.equal(releaseTag('1.0.0'), 'latest');
+  assert.equal(releaseTag('1.0.0-pr.7.123456.1'), 'preview');
 });

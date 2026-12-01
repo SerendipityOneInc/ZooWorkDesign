@@ -1,6 +1,6 @@
 # @zooclaw/zooworkdesign
 
-ZooWork React Web 设计系统。公开 npm 包，提供编译后的 ESM、TypeScript 类型、主题和品牌资源。安装 `@latest` 获取合并后的发布版本；`@preview` 为配套公开预览的 PR 版本。
+ZooWork React Web 设计系统，提供编译后的 ESM、TypeScript 类型、主题和品牌资源。2026-12-01 状态：源码已公开，公开 npm 首发尚待完成；当前按[接入指南](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/CONSUMING.md)从源码生成并安装配套 tgz。正式 registry 版本与安装命令以 Release 为准。
 
 安装后在 Tailwind CSS 4 全局入口导入：
 

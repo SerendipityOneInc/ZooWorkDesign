@@ -3,7 +3,7 @@ import { AtSymbolIcon, CpuChipIcon, UserIcon } from '@heroicons/react/24/outline
 import { Button, ProductSendIcon, MentionText, getMentionRecipients, Segmented,
   type MentionOption, type MentionsLabels, type MentionsValue } from '@zooclaw/zooworkdesign'
 import { usePreviewLocale } from './locale'
-import { ConstructionHeading } from './ConstructionBadge'
+import { ChatReleaseHeading } from './ChatReleaseStatus'
 import { ComposerModelExample } from './ChatComposerExamples'
 import { ComposerAddMenuExample } from './chat-ui/ComposerAddMenuExample'
 import { ChatComposer, ChatMentionsInput, getProductComposerPresentation, type ChatUiAttachment, type RichTextInputHandle } from './chat-ui/source'
@@ -60,7 +60,7 @@ export function MentionsExamples() {
     input.current?.focus()
   }
   return <section id="mentions" className="pv-section pv-platform-section">
-    <ConstructionHeading title={t('Mentions')} />
+    <ChatReleaseHeading title={t('Mentions')} />
     <p className="pv-sd">{c('Mentions belong to the chat composer. Type @ to find agents and teammates. Suggestions follow the caret; selected names become purple pills. Mention several recipients in the same message.',
       'Mention 是聊天输入框的能力。输入 @ 搜索智能体和同事，候选菜单跟随光标，选中的名称显示为紫色胶囊。一条消息可连续提及多个对象。')}</p>
     <div className="pv-mentions-toolbar">

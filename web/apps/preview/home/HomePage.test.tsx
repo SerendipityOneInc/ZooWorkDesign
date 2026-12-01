@@ -33,6 +33,16 @@ describe('builder homepage', () => {
     expect(screen.getByText('Figma · 公开发布准备中')).toBeInTheDocument()
   })
 
+  it('offers source installation before public npm publication and removes fixed Alpha labels', () => {
+    const { container } = render(<HomePage initialLocale="en" />)
+    expect(screen.getByLabelText('Build packages')).toHaveTextContent('pnpm pack:release')
+    expect(container).not.toHaveTextContent(/Chat UI · Alpha|Under construction|施工中/)
+    expect(screen.queryByText('Alpha', { exact: true })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'EN — English. Switch to Chinese (Simplified).' }))
+    expect(screen.getByLabelText('源码打包')).toHaveTextContent('pnpm pack:release')
+    expect(container).not.toHaveTextContent('Chat UI 保持 Alpha')
+  })
+
   it('runs a local reply, cancels pending replies, and resets the selected conversation', () => {
     vi.useFakeTimers()
     render(<HomePage initialLocale="en" />)

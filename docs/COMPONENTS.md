@@ -463,4 +463,4 @@ export function SeparatorExample() {
 
 ## Chat UI
 
-Chat UI 继续 Alpha，当前完整接入示例见 [demo.tsx](../web/fixtures/consumer/app/demo.tsx)。使用 `ChatUiProvider` 包裹 `ChatComposer`，传入 `value`、`onChange` 和 `onSubmit`；接口请求、流式状态、取消、重试、上传及鉴权由宿主负责。不要把这些 20 个基础组件文档误读为全量 Chat API 已稳定。
+Chat UI 已通过功能和设计 review，源码基线为 1.0.0，公开 npm 首发待研发完成。完整会话示例见 [chat-session-example.tsx](../web/fixtures/consumer/app/chat-session-example.tsx)，API 与状态约定见 [Chat README](../web/packages/chat-ui/README.md)。使用 `ChatUiProvider` 包裹 `ChatComposer`，传入 `value`、`onChange` 和 `onSubmit`；接口请求、流式状态、取消、重试、上传及鉴权由宿主负责。这份文档聚焦 20 个基础组件；Chat 的正式版本以[首发状态](release/READINESS.md)和 Release 为准。

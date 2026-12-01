@@ -1,5 +1,5 @@
 import { CHAT_PREVIEW_COMPONENTS } from './chat-ui/registry'
-import { ConstructionBadge } from './ConstructionBadge'
+import { ChatReleaseBadge } from './ChatReleaseStatus'
 import { useEffect, useRef, useState } from 'react'
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
 import { Button, Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList,
@@ -53,7 +53,7 @@ export function CatalogSearch({ onNavigate }: { onNavigate: (id: CatalogId) => v
                   ...(id === 'card' ? ['Connector', 'Agent', 'Skill', '连接卡片'] : [])]}
                 onSelect={() => { setOpen(false); onNavigate(id) }}>
                 <span className="min-w-0 flex-1">{t(name)}</span>
-                {group.group === 'Chat UI' && <ConstructionBadge compact />}
+                {group.group === 'Chat UI' && <ChatReleaseBadge compact />}
               </CommandItem>)}
             </CommandGroup>)}
           </CommandList>

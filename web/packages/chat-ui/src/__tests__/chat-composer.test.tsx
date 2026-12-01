@@ -27,6 +27,50 @@ const TEST_IDS = {
 }
 
 describe('ChatComposer controlled presentation contract', () => {
+  it('keeps quote and attachment changes unavailable while read only, but permits preview and stop', () => {
+    const onOpen = vi.fn()
+    const onStop = vi.fn()
+    render(<ChatComposer value="draft" onChange={vi.fn()} onSubmit={vi.fn()} disabled isGenerating onStop={onStop}
+      attachments={[{ id: 'failed', name: 'report.pdf', status: 'error', canRetry: true, canOpen: true }]}
+      onRemoveAttachment={vi.fn()} onRetryAttachment={vi.fn()} onOpenAttachment={onOpen}
+      quote={{ text: 'Original message' }} onClearQuote={vi.fn()} testIds={TEST_IDS} />)
+    expect(screen.queryByRole('button', { name: 'Remove attachment' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Retry attachment' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Clear reply' })).toBeNull()
+    fireEvent.click(screen.getByTestId(TEST_IDS.stopButton))
+    expect(onStop).toHaveBeenCalledOnce()
+    fireEvent.click(screen.getByRole('button', { name: 'Preview report.pdf' }))
+    expect(onOpen).toHaveBeenCalledWith('failed')
+  })
+
+  it.each([
+    { isUploading: true },
+    { attachments: [{ id: 'upload', name: 'report.pdf', status: 'uploading' as const }] },
+  ])('blocks every submit path during uploads, even with an explicit content override (%j)', pending => {
+    const onSubmit = vi.fn()
+    const props = { value: 'Review this file', onChange: vi.fn(), onSubmit, submitDisabled: false, testIds: TEST_IDS }
+    const { rerender } = render(<ChatComposer {...props} {...pending} />)
+    expect(screen.getByTestId(TEST_IDS.submitButton)).toBeDisabled()
+    fireEvent.click(screen.getByTestId(TEST_IDS.submitButton))
+    fireEvent.keyDown(screen.getByTestId(TEST_IDS.editor), { key: 'Enter' })
+    fireEvent.submit(screen.getByTestId(TEST_IDS.root))
+    expect(onSubmit).not.toHaveBeenCalled()
+    rerender(<ChatComposer {...props} />)
+    fireEvent.keyDown(screen.getByTestId(TEST_IDS.editor), { key: 'Enter' })
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ value: 'Review this file' })
+  })
+
+  it.each(['attachDisabled', 'isUploading', 'disabled'] as const)('blocks file paste, drop and delayed picker events with %s', flag => {
+    const onAttachFiles = vi.fn()
+    render(<ChatComposer value="draft" onChange={vi.fn()} onSubmit={vi.fn()} onAttachFiles={onAttachFiles} {...{ [flag]: true }} testIds={TEST_IDS} />)
+    const editor = screen.getByTestId(TEST_IDS.editor)
+    const files = [new File(['image'], 'sample.png', { type: 'image/png' })]
+    fireEvent.paste(editor, { clipboardData: { files, getData: () => '' } })
+    fireEvent.drop(editor, { dataTransfer: { files } })
+    fireEvent.change(screen.getByTestId(TEST_IDS.fileInput), { target: { files } })
+    expect(onAttachFiles).not.toHaveBeenCalled()
+  })
+
   it('renders application actions in stable toolbar groups without replacing send', () => {
     render(
       <ChatComposer

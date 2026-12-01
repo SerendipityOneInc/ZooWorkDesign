@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { createRequire } from 'node:module';
 import { resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { verifyChatConsumer } from './verify-chat-consumer.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const temp = mkdtempSync(join(tmpdir(), 'zoowork-consumer-'));
@@ -41,7 +42,7 @@ assert.match(builtCss, /shimmer-claw-sweep/);
 assert.match(builtCss, /--brand-composer-radius/);
 
 const require = createRequire(resolve(root, 'web/package.json'));
-const { chromium } = require('@playwright/test');
+const { chromium, firefox, webkit, expect } = require('@playwright/test');
 const { preview } = await import(pathToFileURL(installedRequire.resolve('vite')).href);
 const server = await preview({ root: cwd, configFile: false, preview: { host: '127.0.0.1', port: 0 } });
 const address = server.httpServer.address();
@@ -86,8 +87,21 @@ try {
   await examples.getByText('Example duplicated', { exact: true }).waitFor();
   await examples.getByRole('tab', { name: 'API', exact: true }).click();
   await examples.getByText('API guidance', { exact: true }).waitFor();
+  await verifyChatConsumer(page, expect);
   assert.deepEqual(errors, []);
-  console.log('Packed consumer passed: 20 documentation examples, Vite interaction, keyboard/focus, CSS/assets, type declarations, Next.js SSR/client boundaries.');
+  await browser.close();
+  browser = undefined;
+  for (const browserType of [firefox, webkit]) {
+    browser = await browserType.launch();
+    const chatPage = await browser.newPage();
+    chatPage.on('pageerror', error => errors.push(error.message));
+    await chatPage.goto(`http://127.0.0.1:${address.port}`);
+    await verifyChatConsumer(chatPage, expect);
+    assert.deepEqual(errors, []);
+    await browser.close();
+    browser = undefined;
+  }
+  console.log('Packed consumer passed: 20 documentation examples; complete Chat session, upload/retry/stop, model/effort, read-only and narrow dark layout in Chromium/Firefox/WebKit; CSS/assets, types and Next.js SSR/client boundaries.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.httpServer.close(resolve));

@@ -10,7 +10,6 @@ export function validatePackage(pkg) {
   for (const version of Object.values(pkg.dependencies ?? {})) {
     if (/^(workspace:|file:|link:)/.test(version)) throw new Error('Non-portable dependency in packed manifest');
   }
-  if (pkg.name === '@zooclaw/zooworkdesign-chat' && !['next', 'preview'].includes(releaseTag(pkg.version))) throw new Error('Chat UI is under construction: publish a prerelease to next/preview');
 }
 export function classifyVersionLookup(result, expectedIntegrity) {
   let data;

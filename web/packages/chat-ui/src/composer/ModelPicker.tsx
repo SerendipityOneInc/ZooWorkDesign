@@ -262,6 +262,17 @@ export function ModelPicker({
   const contentRef = React.useRef<HTMLDivElement>(null)
   const previousPanel = React.useRef<string | null>(null)
   const menuSession = React.useRef(0)
+  function changeMenuOpen(open: boolean) {
+    menuSession.current += 1
+    setMenuOpen(open)
+    // Preserve the outgoing view until its exit animation finishes.
+    if (open) {
+      setSearch('')
+      setRevealedCount(0)
+      setPanelModelId(null)
+    }
+    setDetailModelId(null)
+  }
   const panelModel = options.find((option) => option.id === panelModelId)
   const settingsPanel =
     panelModel && modelSettings?.available(panelModel.id)
@@ -343,18 +354,7 @@ export function ModelPicker({
   return (
     <DropdownMenu
       open={menuOpen}
-      onOpenChange={(open) => {
-        menuSession.current += 1
-        setMenuOpen(open)
-        // Keep the current view through Radix's exit animation. Resetting it on
-        // close remounts/focuses model rows and can flash their detail cards.
-        if (open) {
-          setSearch('')
-          setRevealedCount(0)
-          setPanelModelId(null)
-        }
-        setDetailModelId(null)
-      }}
+      onOpenChange={changeMenuOpen}
     >
       {managed ? (
         <Tooltip>
@@ -559,6 +559,12 @@ export function ModelPicker({
           aria-label={`${option.label} details`}
           data-model-picker-details={option.id}
           data-testid="model-picker-details"
+          onEscapeKeyDown={(event) => {
+            // A closing detail portal remains Radix's top dismissal layer until
+            // its animation ends. Escape must still dismiss the entire picker.
+            event.preventDefault()
+            changeMenuOpen(false)
+          }}
         >
           <DropdownMenuModelDetailTitle>{option.label}</DropdownMenuModelDetailTitle>
           <DropdownMenuModelDetailDescription>{option.description}</DropdownMenuModelDetailDescription>

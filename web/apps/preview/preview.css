@@ -207,7 +207,7 @@ body {
 .pv-section:last-child { border-bottom: 0; }
 .pv-section:not(.pv-platform-section) h2,
 .pv-platform-section > h2,
-.pv-platform-section > .pv-construction-heading > h2 {
+.pv-platform-section > .pv-release-heading > h2 {
   margin: 0;
   color: var(--foreground);
   font-family: var(--font-sans);
@@ -1113,12 +1113,12 @@ body {
 .pv-composer-result p { margin-top: 8px; color: var(--foreground); white-space: pre-wrap; }
 
 /* Only catalog framing lives here; chat internals come from chat-ui source. */
-.pv-construction-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.pv-construction-heading > h2 { margin: 0; }
-.pv-construction-badge[data-compact] { height: 18px; padding-inline: 5px; font-size: 10px; }
+.pv-release-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.pv-release-heading > h2 { margin: 0; }
+.pv-release-badge[data-compact] { height: 18px; padding-inline: 5px; font-size: 10px; }
 .pv-na-construction { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .pv-na-construction .pv-na-label { min-width: 0; }
-.pv-construction-note { margin: 8px 0; color: var(--muted-foreground); font-size: 12px; line-height: 1.6; }
+.pv-release-note { margin: 8px 0; color: var(--muted-foreground); font-size: 12px; line-height: 1.6; }
 .pv-chat-ui-content { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
 .pv-chat-ui-source { margin-top: 24px; color: var(--muted-foreground); font-size: 12px; overflow-wrap: anywhere; }
 .pv-chat-ui-grid, .pv-chat-ui-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; align-items: start; }
