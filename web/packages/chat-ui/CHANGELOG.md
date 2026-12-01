@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- 修复上传中仍可发送、禁用附件后的粘贴/拖放绕过、只读编辑器及附件修改入口；保留只读链接访问和停止生成。
+- 修复模型说明浮层退场时第一次 Esc 无法关闭选择器的问题。
+- 随包提供完整会话接入示例和宿主状态约定；真实安装包覆盖会话、上传重试、停止及模型/思考强度的三浏览器验收。稳定版发布仍待完成。
+
 - First public source snapshot, distributed as `@zooclaw/zooworkdesign-chat`. Public npm packages and the component preview use matching verified build versions. Installation does not require access to the earlier private packages.
 - Original code uses Apache 2.0. Preserve third-party notices, font licenses and the separate CC BY 4.0 grant for explicitly listed artwork.
 - Chat Alpha includes composers, messages, attachments, pickers and sessions. It stays on next and depends on the companion foundation version; APIs may change.

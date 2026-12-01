@@ -202,14 +202,27 @@ export function RichTextInput({
       data-testid={testId}
       onInput={handleInput}
       onKeyDown={(event) => {
+        if (disabled) {
+          if (event.key === 'Enter' && event.target instanceof Element && event.target.closest('a[href]')) return
+          if (['Enter', 'Backspace', 'Delete'].includes(event.key)) event.preventDefault()
+          return
+        }
         onBeforeKeyDown?.(event)
         if (!event.defaultPrevented) handleKeyDown(event)
       }}
       onKeyUp={onSelectionChange}
       onClick={onSelectionChange}
-      onPaste={handlePaste}
+      onPaste={(event) => {
+        if (disabled) event.preventDefault()
+        else handlePaste(event)
+      }}
       onDragOver={handleDragOver}
-      onDrop={handleDrop}
+      onDrop={(event) => {
+        if (disabled) {
+          event.preventDefault()
+          event.stopPropagation()
+        } else handleDrop(event)
+      }}
       onFocus={() => {
         handleFocus()
         onSelectionChange?.()

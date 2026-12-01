@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { BRAND_ASSETS, Button, Tabs, TabsList, TabsTrigger, TabsContent, FocusModalityProvider } from '@zooclaw/zooworkdesign'
 import { ChatComposer, ChatUiProvider } from '@zooclaw/zooworkdesign-chat'
 import { ComponentExamples } from './component-examples'
+import { ChatSessionExample } from './chat-session-example'
 
 export default function Demo() {
   const [count, setCount] = useState(0)
@@ -19,5 +20,6 @@ export default function Demo() {
     <ChatComposer value={message} onChange={setMessage} inputAriaLabel="Message" onSubmit={({ value }) => { setSent(value); setMessage('') }} />
     <p role="status">{sent}</p>
     <ComponentExamples />
+    <ChatSessionExample />
   </ChatUiProvider></FocusModalityProvider>
 }

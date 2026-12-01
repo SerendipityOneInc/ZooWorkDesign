@@ -123,6 +123,31 @@ function selectText(editor: HTMLElement, text: string): void {
 
 // --- tests ------------------------------------------------------------------
 
+it('keeps a disabled editor unchanged on paste, drop, chip deletion and submit', () => {
+  const { editor, onChange, onFileDrop, onSubmit } = renderInput({
+    value: '![Image](https://example.com/sample.png)', disabled: true,
+  })
+  const before = editor.innerHTML
+  placeCursorAtEnd(editor)
+  firePaste(editor, { plainText: 'https://example.com/new' })
+  firePaste(editor, { files: [new File(['image'], 'sample.png', { type: 'image/png' })] })
+  fireDrop(editor, [new File(['image'], 'sample.png', { type: 'image/png' })])
+  fireEvent.keyDown(editor, { key: 'Backspace' })
+  fireEvent.keyDown(editor, { key: 'Enter' })
+  expect(editor.innerHTML).toBe(before)
+  expect(onChange).not.toHaveBeenCalled()
+  expect(onFileDrop).not.toHaveBeenCalled()
+  expect(onSubmit).not.toHaveBeenCalled()
+})
+
+it('allows keyboard activation of links in a disabled editor without submitting', () => {
+  const { editor, onSubmit, onChange } = renderInput({ value: '[Report](https://example.com/report)', disabled: true })
+  const link = within(editor).getByRole('link', { name: 'Report' })
+  expect(fireEvent.keyDown(link, { key: 'Enter' })).toBe(true)
+  expect(onSubmit).not.toHaveBeenCalled()
+  expect(onChange).not.toHaveBeenCalled()
+})
+
 describe('RichTextInput — render basics', () => {
   it('restores a saved selection for command insertion and focuses the editor', () => {
     const commandRef = createRef<RichTextInputHandle>()

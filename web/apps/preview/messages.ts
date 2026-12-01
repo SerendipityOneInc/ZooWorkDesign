@@ -2,6 +2,9 @@ import { patternMessages } from './pattern-messages'
 
 /** English and Simplified Chinese copy for the Design System preview. */
 export const previewMessages: Record<string, readonly [string, string]> = {
+  '修复模型说明退场期间第一次 Esc 无法关闭选择器的问题': ['Fix the first Escape key failing to dismiss the model picker while a detail tooltip exits', '修复模型说明退场期间第一次 Esc 无法关闭选择器的问题'],
+  '修复 Chat UI 上传中发送、禁用附件绕过及只读编辑器修改事件，补齐正式版候选回归': ['Fix Chat UI submission during uploads, disabled attachment bypasses and read-only editor mutations, with release-candidate regression coverage', '修复 Chat UI 上传中发送、禁用附件绕过及只读编辑器修改事件，补齐正式版候选回归'],
+  'Chat UI 包内补齐完整会话接入说明，并增加真实安装包的会话与选择器验收；稳定版发布仍待完成': ['Ship complete conversation integration guidance and test sessions and pickers against installed packages; stable release remains pending', 'Chat UI 包内补齐完整会话接入说明，并增加真实安装包的会话与选择器验收；稳定版发布仍待完成'],
   '公开发布 ZooWorkDesign 基础组件与 Chat Alpha，采用独立公开包名': ['Introduce ZooWorkDesign foundations and Chat Alpha under distinct public package names', '公开发布 ZooWorkDesign 基础组件与 Chat Alpha，采用独立公开包名'],
   '提供 20 个常用组件示例、主题指南与可交互组件组合': ['Provide 20 component examples, theming guidance and interactive composition patterns', '提供 20 个常用组件示例、主题指南与可交互组件组合'],
   '提供 Apache 2.0 代码许可、第三方署名及范围明确的 CC BY 4.0 原创素材': ['Include Apache 2.0 code licensing, third-party attribution and explicitly scoped CC BY 4.0 original artwork', '提供 Apache 2.0 代码许可、第三方署名及范围明确的 CC BY 4.0 原创素材'],

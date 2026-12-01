@@ -21,7 +21,7 @@ describe('ModelPicker dismissal during its exit animation', () => {
     const computedStyle = window.getComputedStyle.bind(window)
     vi.spyOn(window, 'getComputedStyle').mockImplementation((element, pseudoElement) => {
       const styles = computedStyle(element, pseudoElement)
-      if (element.getAttribute('data-testid') === 'model-picker-menu') {
+      if (['model-picker-menu', 'model-picker-details'].includes(element.getAttribute('data-testid') ?? '')) {
         Object.defineProperty(styles, 'animationName', {
           get: () => computedStyle(element, pseudoElement).animationName,
         })
@@ -38,6 +38,25 @@ describe('ModelPicker dismissal during its exit animation', () => {
   function openPicker() {
     fireEvent.keyDown(screen.getByTestId('model-picker-trigger'), { key: 'ArrowDown', code: 'ArrowDown' })
   }
+
+  it('closes the picker with one Escape while an old model detail is still exiting', async () => {
+    animationStyles.textContent += `
+      [data-testid="model-picker-details"][data-state="open"] { animation-name: detail-enter; }
+      [data-testid="model-picker-details"][data-state="closed"] { animation-name: detail-exit; }
+    `
+    render(<ModelPicker options={[option]} value={option.id} onValueChange={async () => true}
+      modelSettings={{ available: () => true, render: () => <div>Effort settings</div> }} />)
+    openPicker()
+    const row = await screen.findByTestId('model-picker-option-reasoning')
+    fireEvent.focus(row)
+    const detail = await screen.findByTestId('model-picker-details')
+    fireEvent.click(row)
+    await screen.findByText('Effort settings')
+    await waitFor(() => expect(detail).toHaveAttribute('data-state', 'closed'))
+    expect(detail).toBeInTheDocument()
+    fireEvent.keyDown(document.body, { key: 'Escape', code: 'Escape' })
+    await waitFor(() => expect(screen.getByTestId('model-picker-menu')).toHaveAttribute('data-state', 'closed'))
+  })
 
   it.each(['outside pointer', 'Escape'])('dismisses settings with %s without switching back to models', async method => {
     render(<ModelPicker options={[option]} value={option.id} onValueChange={async () => true}
@@ -60,7 +79,8 @@ describe('ModelPicker dismissal during its exit animation', () => {
     expect(screen.queryByTestId('model-picker-details')).not.toBeInTheDocument()
 
     openPicker()
-    expect(await screen.findByTestId('model-picker-option-reasoning')).toBeVisible()
+    // The new models panel mounts at opacity 0 before its first animation frame.
+    await waitFor(() => expect(screen.getByTestId('model-picker-option-reasoning')).toBeVisible())
     await waitFor(() => expect(screen.queryByText('Effort settings')).not.toBeInTheDocument())
   })
 

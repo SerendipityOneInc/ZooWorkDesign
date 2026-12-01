@@ -1,0 +1,51 @@
+# 首发状态与验收 · 2026-12-01
+
+## 当前状态
+
+公开源码：[SerendipityOneInc/ZooWorkDesign](https://github.com/SerendipityOneInc/ZooWorkDesign)。Chat UI 按与基础组件相同的 Ready 要求验收；本轮是正式版候选，包元数据仍为 Alpha，公开 npm 和稳定版首发尚待完成。源码、npm、官网与 Figma 是配套交付，不能以移除 Alpha 文案代替发布验收。
+
+公开源码可本地构建及生成配套 tgz，见[接入指南](../CONSUMING.md)。效果预览采用独立的开发版本；它的版本信息不作为本公开候选的发布凭据。
+
+## Chat 修复与接入
+
+| 场景 | 候选行为 |
+| --- | --- |
+| 上传中 | `isUploading` 或 uploading 附件共同限制发送和添加文件；`submitDisabled={false}` 不能绕过。 |
+| 禁用附件 | 统一限制文件选择、粘贴、拖放和已经打开的文件选择器返回结果。 |
+| 只读 | 禁止编辑器和附件修改；保留已有链接、内容查看及停止生成。 |
+| 模型选择器 | 说明浮层退场时第一次 Esc 即关闭整个选择器；忽略关闭后迟到的选择结果。 |
+| 接入 | 随包 README 提供完整会话示例及发送、流式、上传、重试、停止、模型/思考强度的宿主职责。 |
+
+真实 tgz 消费示例位于 `web/fixtures/consumer/app/chat-session-example.tsx`。它在独立 Vite/Next.js 项目中安装两个打包产物，不通过 workspace 源码 alias 绕过打包检查。
+
+## 本候选验收
+
+执行环境：Node 24、pnpm 10.26.2。以下检查以本公开源码分支的实际运行及对应 Verify 为依据；合并后应核对 main 的新运行与产物。
+
+- [x] build、typecheck、lint；第三方声明和原许可证哈希校验通过。
+- [x] 组件/预览 1,099 项测试通过（基础 443、Chat 566、预览 90）；39 项发布检查通过。
+- [x] 46 项浅深色主题检查及 Pages 路径导航检查通过。
+- [x] 真实 tgz 的 Vite/Next.js 类型、CSS/资源和 SSR/client 边界通过。
+- [x] Chromium、Firefox、WebKit 完整 Chat 流程通过：发送、上传失败/重试/完成、纯附件发送、流式/错误/重试/停止、草稿、模型与 effort 保存/失败、只读、390px 深色布局。
+- [ ] 最终呈现 review：完整会话、输入框、浅深色、窄屏及模型面板符合设计预期。
+- [ ] 维护者 review 并合并候选 PR。
+
+独立代码 review 已完成：运行时移植一致；浏览器安装前提已补齐，模型列表淡入测试改为等待实际可见状态。47 项排除素材仍不在源码中；包名、依赖、许可与发布工作流未改。
+
+## 研发发布交接
+
+发布由研发负责。候选源码更新不启用发布工作流，不上传 npm，也不提前调整稳定版标记。
+
+1. **包名与配套版本**：当前公开源码使用 `@zooclaw/zooworkdesign`、`@zooclaw/zooworkdesign-chat`。确定正式版本及基础库的精确依赖；不要改变旧包历史的公开范围。
+2. **稳定版约束**：一起调整 `web/packages/chat-ui/package.json`、`scripts/release-utils.mjs`、`scripts/delivery-model.mjs` 及对应测试、`scripts/public-release.test.mjs`。现有校验要求 Chat 为 `alpha.N`、main 为 `next`；只改 package.json 会被阻止。更新 `AGENTS.md` 和发布文档中的渠道约定。
+3. **状态一致**：最终呈现获认可、稳定产物验收后，同步 Chat README、官网导航/标题、支持范围和 Figma 成熟度。保留历史 Alpha 日志；组件内部“Ready”输入状态与库成熟度是不同概念。
+4. **发布与自动化**：在 GitHub Secrets 配置最小必要权限；由发布负责人决定何时启用 `publish-npm.yml`。使用当前候选新的成功 Verify 产物，不复用旧首发失败任务；版本、源码及完整性一致后发布。
+5. **外部交付**：用未登录 npm 的干净消费者安装两个正式包，跑通完整 Chat；部署官网后核对 `preview-version.json`，补齐 README 的真实安装命令和正式入口，创建对应源码 tag/Release。
+
+## 后续公开源码维护
+
+- 外部使用者以此公开仓库的 main、Release 和包内类型为准；新改动通过本仓库 PR review 与 Verify。
+- 同步其他开发目录的改动时，只移植经过 review 的具体文件差异；保留本仓库的包名、许可、发布配置和公开历史，不覆盖整个工作目录。
+- 组件改动同时更新包内 Changelog、共享更新记录和中英文预览文案；更新原作者署名或依赖时运行 `pnpm licenses:check`。
+- 继续排除 `removed-assets.json` 列出的素材，不引入内部任务记录、凭据或内部 Git 历史。公开发布必须能由对应公开源码重新构建。
+- CI 的成功只说明候选通过工程检查；公开 npm、正式网页与 Figma 发布分别记录实际结果。

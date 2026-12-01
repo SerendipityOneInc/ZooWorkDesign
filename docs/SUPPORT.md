@@ -7,7 +7,7 @@
 | 真实安装验证 | Vite 7.3.7、Next.js 15.5.29 App Router；测试实际 tgz 和独立依赖树 |
 | 浏览器验证 | 核心预览流程已在 Chrome、Firefox 和 WebKit 验证；窄视口不等于真实 iOS 设备验证 |
 | 基础组件 | 3.0 候选版；素材及营销链接兼容性变化见 [迁移指南](MIGRATING_TO_V3.md) |
-| Chat UI | Alpha，API 和视觉仍可能调整；请固定版本并核对 Changelog |
+| Chat UI | 正式版候选验收中，包元数据仍为 Alpha；稳定版未发布。状态与发布条件见[首发验收](release/READINESS.md)，使用时固定版本并核对 Changelog。 |
 | Figma | 对应视觉、变量与组件属性；浏览器行为以 React 实现为准 |
 | 暂不支持 | 在 Vue 或原生 iOS/Android 中直接运行 React 组件；可复用适用的设计规范和 tokens |
 

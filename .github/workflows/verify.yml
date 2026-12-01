@@ -41,7 +41,7 @@ jobs:
       - run: pnpm test:release
       - run: pnpm build:preview
       - run: pnpm pack:release
-      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
       - name: Verify component colors in light and dark themes
         run: pnpm verify:theme
       - run: pnpm verify:consumer

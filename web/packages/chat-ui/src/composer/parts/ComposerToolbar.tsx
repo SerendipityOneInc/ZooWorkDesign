@@ -83,7 +83,7 @@ export function ComposerToolbar({
           disabled={isAttachmentDisabled}
           onChange={(event) => {
             const files = Array.from(event.currentTarget.files ?? [])
-            if (files.length > 0) onAttachFiles(files)
+            if (!isAttachmentDisabled && files.length > 0) onAttachFiles(files)
             event.currentTarget.value = ''
           }}
         />
