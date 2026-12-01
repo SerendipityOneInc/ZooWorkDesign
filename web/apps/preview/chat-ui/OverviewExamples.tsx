@@ -6,7 +6,7 @@ export function ChatOverviewExamples() {
   const { c } = useChatCopy()
   const { t } = usePreviewLocale()
   return <ChatSection id="chat-overview" title={c('Chat UI overview', '聊天组件总览')}
-    description={c('Find a component by what it does, then try the complete conversation to see how the pieces work together.', '按用途查找组件，再通过完整会话查看它们如何配合。')} components={[]}>
+    description={c('Explore messages, composers and conversation states. Your app supplies the APIs, uploads and persistence.', '查看消息、输入框与会话状态。业务接口、文件上传和数据保存由你的应用接入。')} components={[]}>
     <div className="pv-chat-guide">
       {CHAT_UI_GROUPS.map(group => <nav key={group.title} aria-label={t(group.title)}>
         <h3>{t(group.title)}</h3><p>{t(group.description)}</p>

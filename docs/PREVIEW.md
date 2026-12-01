@@ -4,7 +4,7 @@
 
 As of 2026-12-01, the new repository Pages site and public npm launch are pending. The UI review link above uses a separate development delivery: its package names and versions do not describe this public source candidate. For exact-source review, build this checkout locally or use its Verify artifact.
 
-The homepage, catalog and composition examples render the actual packages. They support English/Chinese, light/dark themes, keyboard interaction and narrow screens. Chat maturity follows the built package version: stable builds show Ready, PR candidates show Preview, and older Alpha builds remain identified as Alpha. Demonstrations use local sample data.
+The homepage, catalog and composition examples render the actual packages. They support English/Chinese, light/dark themes, keyboard interaction and narrow screens. Stable Chat builds use ordinary component headings and links without repeated readiness badges or acceptance notes. PR candidates show Preview, and older Alpha builds remain identified as Alpha. Demonstrations use local sample data.
 
 ```bash
 git clone https://github.com/SerendipityOneInc/ZooWorkDesign.git

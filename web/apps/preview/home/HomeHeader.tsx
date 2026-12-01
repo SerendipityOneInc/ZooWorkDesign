@@ -9,6 +9,7 @@ import { useChatCopy } from '../chat-ui/shared'
 
 export function HomeHeader() {
   const { locale, c } = useChatCopy()
+  const release = chatReleaseCopy(locale)
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
   const [mobileOpen, setMobileOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
@@ -48,7 +49,7 @@ export function HomeHeader() {
             <p className="home-nav-caption">{group.title}</p>
             {group.items.map(item => <NavigationMenuLink asChild key={item.title}><a className="home-nav-card" href={item.href}>
               <span className={`home-nav-icon home-tint-${item.tone}`}><item.icon /></span>
-              <span><strong>{item.title}{item.title === 'Chat UI' && <small>{chatReleaseCopy(locale).label}</small>}</strong><span>{item.detail}</span></span><ArrowUpRightIcon />
+              <span><strong>{item.title}{item.title === 'Chat UI' && release.label && <small>{release.label}</small>}</strong><span>{item.detail}</span></span><ArrowUpRightIcon />
             </a></NavigationMenuLink>)}
           </NavigationMenuContent>
         </NavigationMenuItem>)}<NavigationMenuItem><NavigationMenuLink asChild><a className="home-nav-example" href="#examples">{c('Playground', '交互体验')}</a></NavigationMenuLink></NavigationMenuItem></NavigationMenuList>
