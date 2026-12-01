@@ -29,7 +29,7 @@ it('opens the session composer model menu above the input and reaches its effort
   fireEvent.keyDown(slider, { key: 'End' })
   await waitFor(() => expect(slider).toHaveAttribute('aria-valuetext', 'Max'))
   fireEvent.click(screen.getByRole('button', { name: 'Select model' }))
-  expect(await screen.findByTestId('model-picker-option-terra')).toBeVisible()
+  await waitFor(() => expect(screen.getByTestId('model-picker-option-terra')).toBeVisible())
 })
 
 it('disables model changes when the composer preview is read only', () => {
@@ -55,7 +55,7 @@ it('previews model selection, effort changes and back navigation', async () => {
   fireEvent.keyDown(slider, { key: 'End' })
   await waitFor(() => expect(screen.getByText('Saved GPT-5.6 Terra · Max.')).toBeVisible())
   fireEvent.click(screen.getByRole('button', { name: 'Select model' }))
-  expect(await screen.findByTestId('model-picker-option-terra')).toBeVisible()
+  await waitFor(() => expect(screen.getByTestId('model-picker-option-terra')).toBeVisible())
 })
 
 it('restores the saved effort when the preview simulates a failed save', async () => {
