@@ -6,9 +6,7 @@ export const CHAT_UI_VERSION = version
 export function chatReleaseCopy(locale: string, buildVersion = CHAT_UI_VERSION) {
   const zh = locale === 'zh'
   if (/^\d+\.\d+\.\d+$/.test(buildVersion)) {
-    return { stage: 'ready', label: zh ? '已就绪' : 'Ready', variant: 'secondary', note: zh
-      ? '完整会话、输入框和交互状态已完成验收。业务接口、上传与持久化由接入方提供。'
-      : 'Conversation, composer and interaction states have passed acceptance. Your app supplies APIs, uploads and persistence.' } as const
+    return { stage: 'ready', label: null, variant: 'secondary', note: null } as const
   }
   if (/-alpha(?:\.|$)/.test(buildVersion)) {
     return { stage: 'alpha', label: 'Alpha', variant: 'warning', note: zh

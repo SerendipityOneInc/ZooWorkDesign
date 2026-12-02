@@ -56,6 +56,7 @@ export function HomePage({ initialLocale }: { initialLocale?: PreviewLocale } = 
 
 function HomeContent() {
   const { locale, c } = useChatCopy()
+  const release = chatReleaseCopy(locale)
   const catalog = (section = 'button') => `${import.meta.env.BASE_URL}?view=components&lang=${locale}#${section}`
   const css = "@import 'tailwindcss';\n@import '@zooclaw/zooworkdesign/tailwind.css';\n@import '@zooclaw/zooworkdesign/brand.css';"
   const example = `'use client'\n\nimport { useState } from 'react'\nimport { Button } from '@zooclaw/zooworkdesign'\n\nexport function MyTool() {\n  const [count, setCount] = useState(0)\n\n  return (\n    <Button onClick={() => setCount(count + 1)}>\n      ${c('Ideas created', '已创建想法')} · {count}\n    </Button>\n  )\n}`
@@ -80,7 +81,7 @@ function HomeContent() {
       <HomeReveal>
       <section className="home-showcase home-container" id="examples" aria-label={c('Built with ZooWorkDesign', '使用 ZooWorkDesign 搭建')}>
         <div className="home-showcase-heading"><div><p className="home-eyebrow">{c('A HEAD START FOR YOUR NEXT AGENT', '让下一个 Agent，快一点成形')}</p><h2>{c('More than a chat bubble.', '不止一个聊天气泡。')}</h2></div><p>{c('Messages, tools and a composer that feels right. Try a conversation, then build your own.', '消息、工具，以及顺手的输入框。先试一段会话，再搭建属于你的体验。')}</p></div>
-        <div className="home-demo-stage"><div className="home-showcase-caption"><span>{c('YOUR NEXT WORKSPACE, TAKING SHAPE', '让下一个工作台，开始成形')}</span><span>Chat UI <Badge variant={chatReleaseCopy(locale).variant}>{chatReleaseCopy(locale).label}</Badge></span></div>
+        <div className="home-demo-stage"><div className="home-showcase-caption"><span>{c('YOUR NEXT WORKSPACE, TAKING SHAPE', '让下一个工作台，开始成形')}</span><span>Chat UI{release.label && <> <Badge variant={release.variant}>{release.label}</Badge></>}</span></div>
         <HomeAgentDemo /></div>
         <div className="home-showcase-footer"><span>{c('Real components. A conversation you can try.', '真实组件，亲手试试这段会话。')}</span><a href={catalog('chat-session')}>{c('Explore Chat UI', '查看 Chat UI')}<ArrowUpRightIcon /></a></div>
       </section>
@@ -107,7 +108,7 @@ function HomeContent() {
       <HomeReveal>
       <section className="home-start home-container" id="get-started" aria-labelledby="home-start-title">
         <div className="home-section-copy"><p className="home-eyebrow">{c('YOUR NEXT IDEA STARTS HERE', '从这里开始，下一个想法。')}</p><h2 id="home-start-title">{c('Bring your idea.', '带上你的想法。')}<br />{c('We’ll bring the pieces.', '组件，已经准备好了。')}</h2><p>{c('Use ZooWorkDesign in a React 19 project with Tailwind CSS 4. Start with one component, then compose the rest of your interface.', '在 React 19 和 Tailwind CSS 4 项目中使用 ZooWorkDesign。从一个组件开始，逐步搭建自己的界面。')}</p>
-          <div className="home-support"><span><CheckIcon />React Web</span><span>Vite · Next.js</span><span>Chat UI · {chatReleaseCopy(locale).label}</span></div>
+          <div className="home-support"><span><CheckIcon />React Web</span><span>Vite · Next.js</span><span>Chat UI{release.label && <> · {release.label}</>}</span></div>
           <p className="home-scope-note">{c('Native iOS and macOS component libraries are not available yet.', '目前尚未提供 iOS 与 macOS 原生组件库。')}</p>
           <a className="home-text-link" href={`${repository}/blob/main/docs/CONSUMING.md`} target="_blank" rel="noopener noreferrer">{c('Read the integration guide', '阅读完整接入指南')}<ArrowUpRightIcon /></a>
         </div>

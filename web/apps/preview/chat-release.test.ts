@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { chatReleaseCopy } from './chat-release'
 
 describe('Chat build maturity', () => {
-  it('labels stable builds Ready without claiming registry publication', () => {
-    expect(chatReleaseCopy('en', '1.0.0').label).toBe('Ready')
-    expect(chatReleaseCopy('zh', '1.0.17').label).toBe('已就绪')
-    expect(chatReleaseCopy('en', '1.0.17').note).not.toMatch(/published|npm|install/i)
+  it('treats stable builds as the default without status labels or acceptance notes', () => {
+    expect(chatReleaseCopy('en', '1.0.0').stage).toBe('ready')
+    expect(chatReleaseCopy('en', '1.0.0').label).toBeNull()
+    expect(chatReleaseCopy('zh', '1.0.17').label).toBeNull()
+    expect(chatReleaseCopy('en', '1.0.17').note).toBeNull()
   })
   it('keeps PR candidates distinct from both stable and legacy Alpha builds', () => {
     expect(chatReleaseCopy('en', '1.0.0-pr.1.123.1').label).toBe('Preview')
