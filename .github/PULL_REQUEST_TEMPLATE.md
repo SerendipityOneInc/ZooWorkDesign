@@ -15,6 +15,8 @@
 - [ ] `pnpm check:changelog --base origin/main` 与相关验证通过。
 - [ ] npm 与固定预览发布状态已核对；如未成功，写明实际状态。
 
-固定预览：https://serendipityoneinc.github.io/ZooWorkDesign/
+当前效果预览：https://lynn-srp.github.io/zoowork-design-system-preview/
+
+与本 PR 精确对应的源码/版本以 Verify 产物或本地构建为准；公开仓库 Pages 正式入口见 docs/PREVIEW.md。
 
 不自动合并。

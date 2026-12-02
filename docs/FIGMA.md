@@ -1,9 +1,16 @@
-# Figma resources
+# Figma resources / Figma 设计资源
 
-ZooWorkDesign's Figma candidate includes foundations, light/dark variables, component variants, reusable patterns and Chat Alpha examples. The Community publication and external-copy verification are still pending; the official link will be added here after both succeed.
+The kit includes foundations, light/dark variables, reusable components, patterns and Chat UI examples aligned with the 1.0 stable source baseline. The current candidate is being reviewed; Community publication and external-copy verification remain pending. A verified Community link will be added here after publication.
 
-Design files describe appearance and reusable properties. React defines runtime keyboard/focus behavior, browser controls, data integration and message sending. Native iOS/macOS implementation is not included.
+## Using the kit
 
-Original general-purpose artwork explicitly listed in the asset manifest uses CC BY 4.0, credited to **ZooWork Design System · Design by Lynn Zhuang**. Brand marks are excluded. Fonts and adapted third-party material retain their original terms. See [licensing](../LICENSING.md) and [asset scope](../DESIGN_ASSETS.md).
+1. Start with the category index and open the component guide you need.
+2. Insert an instance. Change variants, text and slots; keep the main-component and variable links intact.
+3. Use Paper Focus Light / Dark modes. Compare the full conversation and composer at desktop and 390 px widths.
+4. Use the matching React component and its documented props. Figma composition names are not additional React API props.
 
-中文：Community 文件尚待正式发布及外部复制验收，完成后补充正式链接。Figma 规范与 React 实现配套，浏览器行为以代码为准；组件实例应保留主件及变量关联。
+Figma describes visual states; React implements keyboard/focus behavior, menus and browser controls. Your app supplies APIs, uploads, persistence, streaming and error recovery. Native iOS/macOS implementation is not included.
+
+Original general-purpose artwork explicitly listed in the asset manifest uses CC BY 4.0, credited to **ZooWork Design System · Design by Lynn Zhuang**. Brand marks are excluded. Fonts and adapted third-party material retain their terms. See [licensing](../LICENSING.md) and [asset scope](../DESIGN_ASSETS.md).
+
+中文：本候选配套 React Web 与 Chat UI 的稳定源码。通过分类目录查找组件，使用关联实例、属性与浅深色变量；完整会话和输入框同时提供桌面与窄屏示例。设计文件待最终 review、Community 发布和外部复制验收，完成后提供正式链接。业务数据、上传、保存和流式接口由接入方实现。

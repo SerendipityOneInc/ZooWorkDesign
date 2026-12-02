@@ -1,10 +1,10 @@
-# 首发状态与验收 · 2026-12-01
+# 首发状态与验收 · 2026-12-02
 
 ## 当前状态
 
 公开源码：[SerendipityOneInc/ZooWorkDesign](https://github.com/SerendipityOneInc/ZooWorkDesign)。Chat UI 按与基础组件相同的 Ready 要求验收；功能、工程验收与用户呈现 review 已通过；源码基线转为 1.0.0，公开 npm 首发尚待研发执行。源码、npm、官网与 Figma 是配套交付，不能以移除 Alpha 文案代替发布验收。
 
-公开源码可本地构建及生成配套 tgz，见[接入指南](../CONSUMING.md)。效果预览采用独立的开发版本；它的版本信息不作为本公开候选的发布凭据。
+公开源码可本地构建及生成配套 tgz，见[接入指南](../CONSUMING.md)。效果预览已采用本公开仓库源码构建；实际提交见 preview-version.json，页面版本不等于 npm 已发布。
 
 ## Chat 修复与接入
 
@@ -28,7 +28,7 @@
 - [x] 配套真实 tgz（基础 3.0.0、Chat 1.0.0）的 Vite/Next.js 类型、CSS/资源和 SSR/client 边界通过。
 - [x] Chromium、Firefox、WebKit 完整 Chat 流程通过：发送、上传失败/重试/完成、纯附件发送、流式/错误/重试/停止、草稿、模型与 effort 保存/失败、只读、390px 深色布局。
 - [x] 最终呈现 review：用户已明确认可效果；完整会话、输入框、浅深色、窄屏及模型面板符合设计预期。
-- [ ] 维护者 review 并合并候选 PR。
+- [x] 维护者 review 并合并候选 PR #1、#2；main `f326857` 的 Verify `46834203397` 已通过。
 
 独立代码 review 已完成：运行时移植一致；浏览器安装前提已补齐，模型列表淡入测试改为等待实际可见状态。47 项排除素材仍不在源码中；包名、依赖、许可与发布工作流未改。
 
@@ -39,7 +39,7 @@
 1. **包名与配套版本**：当前公开源码使用 `@zooclaw/zooworkdesign`、`@zooclaw/zooworkdesign-chat`。确定正式版本及基础库的精确依赖；不要改变旧包历史的公开范围。
 2. **稳定版配置已准备**：`web/packages/chat-ui/package.json` 的源码基线为 `1.0.0` / `latest`；版本生成、打包校验和测试已支持 stable，保留历史 Alpha 兼容。main 的 patch 加既有 Verify run_number（例如 run 5 → `1.0.5`），PR 为 `1.0.0-pr.N.RUN.ATTEMPT` / `preview`。正式版本以成功的 Verify 产物为准，不把本地基线当作已发布版本。
 3. **状态一致**：源码 README、官网导航/标题和支持范围已采用版本驱动的成熟度，不再写死施工中。Figma 的成熟度仍需随正式对外交付核对。保留历史 Alpha 日志；组件内部“Ready”输入状态与库成熟度是不同概念。
-4. **发布与自动化**：先合并本次稳定版配置，再使用 main 新的成功 Verify 产物；交付流程读取可信默认分支脚本，旧 main 仍会拒绝稳定版 Chat，不能提前启用来发布这次 PR 产物。在 GitHub Secrets 配置最小必要权限，由发布负责人决定何时启用 `publish-npm.yml`。不复用旧首发失败任务；版本、源码及完整性一致后发布。
+4. **发布与自动化**：稳定版配置已合并。沿用已迁移的自动流程，使用当前 main 最新成功 Verify 产物；旧仓库可用的组织 NPM_TOKEN 尚未授权新仓库，先由管理员核对仓库可用范围和新包写权限，再由研发启用 `publish-npm.yml`。无需另建流程或复制本地登录凭据，详见 [npm 交接清单](NPM-HANDOFF.md)。
 5. **外部交付**：用未登录 npm 的干净消费者安装两个正式包，跑通完整 Chat；部署官网后核对 `preview-version.json`，补齐 README 的真实安装命令和正式入口，创建对应源码 tag/Release。
 
 ## 后续公开源码维护

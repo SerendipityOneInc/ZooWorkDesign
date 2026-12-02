@@ -2,7 +2,9 @@
 
 [UI review preview](https://lynn-srp.github.io/zoowork-design-system-preview/) · [Release status](release/READINESS.md)
 
-As of 2026-12-01, the new repository Pages site and public npm launch are pending. The UI review link above uses a separate development delivery: its package names and versions do not describe this public source candidate. For exact-source review, build this checkout locally or use its Verify artifact.
+As of 2026-12-02, the UI review link above serves a build of this public repository. Check its `preview-version.json` for the actual source commit; it may precede the latest main. Preview deployment does not imply npm publication. For exact-source review, build this checkout or use its matching Verify artifact.
+
+The future release URL is `https://serendipityoneinc.github.io/ZooWorkDesign/`. It is not yet serving the site. Keep user-facing links on the working UI preview until the publishing maintainer verifies the new deployment, then update the README, PR template and Figma links together. The public release workflow uses only public repository artifacts; it does not need the legacy preview repository token.
 
 The homepage, catalog and composition examples render the actual packages. They support English/Chinese, light/dark themes, keyboard interaction and narrow screens. Stable Chat builds use ordinary component headings and links without repeated readiness badges or acceptance notes. PR candidates show Preview, and older Alpha builds remain identified as Alpha. Demonstrations use local sample data.
 
