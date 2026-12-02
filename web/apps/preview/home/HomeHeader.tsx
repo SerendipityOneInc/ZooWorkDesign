@@ -35,7 +35,7 @@ export function HomeHeader() {
     ] },
     { title: c('Resources', '资源'), items: [
       { title: c('Get started', '接入指南'), detail: c('From install to your first component.', '从安装到第一个组件。'), href: '#get-started', icon: ArrowRightIcon, tone: 'violet' },
-      { title: c('Design resources', '设计资源'), detail: c('Explore tokens and the Figma roadmap.', '了解变量与 Figma 发布进度。'), href: '#design-resources', icon: SwatchIcon, tone: 'lime' },
+      { title: c('Design resources', '设计资源'), detail: c('Shared foundations and Figma resources.', '基础规范与 Figma 设计资源。'), href: '#design-resources', icon: SwatchIcon, tone: 'lime' },
       { title: c('Changelog', '更新记录'), detail: c('See what’s new in the library.', '查看组件库的最新变化。'), href: catalog('changelog'), icon: Squares2X2Icon, tone: 'peach' },
     ] },
   ]

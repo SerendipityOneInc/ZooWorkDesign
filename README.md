@@ -27,7 +27,7 @@ ZooWorkDesign combines foundations, forms, navigation, data display, feedback, l
 
 ## Release status and installation
 
-**2026-12-01: source is public; the public npm launch is pending.** Chat has passed functional and design review and uses a 1.0.0 stable source baseline. This does not mean a stable npm version has already been published. The UI review site uses a separate development delivery; its package names and versions are not install instructions for this repository. See [release readiness](docs/release/READINESS.md).
+**2026-12-02: source is public; the public npm launch is pending.** Chat has passed functional and design review and uses a 1.0.0 stable source baseline. This does not mean a stable npm version has already been published. The UI review site is built from this public source. Its version metadata describes the preview build, not an npm publication. See [release readiness](docs/release/READINESS.md).
 
 Use React 19 with matching React DOM and Tailwind CSS 4. Chat requires React and React DOM >=19.2.7. Until registry publication is verified, build the source and use the generated package pair:
 

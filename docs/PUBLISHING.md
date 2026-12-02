@@ -2,14 +2,16 @@
 
 This repository publishes only `@zooclaw/zooworkdesign` and `@zooclaw/zooworkdesign-chat` to npmjs.org with `access: public`. It never changes the visibility or contents of the separate legacy private packages.
 
-## Current ownership and status · 2026-12-01
+## Current ownership and status · 2026-12-02
 
 The publishing maintainer owns public npm permissions, stable version/channel selection and automatic publication. The delivery workflow is currently disabled; code review and Verify do not publish npm packages. Keep it disabled until the release owner completes [the stable-release handoff](release/READINESS.md#研发发布交接). Do not retry the old launch artifacts as the new release.
+
+The automatic Verify → paired packages → preview → channel promotion flow is already implemented, based on the working legacy pipeline. The remaining setup is access for this new repository and the new public package names. See the [short maintainer handoff](release/NPM-HANDOFF.md).
 
 ## Maintainer setup
 
 1. Enable GitHub Pages for this repository, with **GitHub Actions** as the build source and the `github-pages` environment.
-2. Configure a least-privilege `NPM_TOKEN` through GitHub Secrets with write access to these two new package names. Account/organization policy must permit automated publishing. Do not copy local session credentials into CI or messages.
+2. Reuse the existing organization `NPM_TOKEN` if its npm permissions cover these two new package names. An organization administrator must make it available to this repository explicitly; access inherited by the legacy private repository does not prove availability here. If its npm scope is insufficient, the publishing maintainer adjusts that scope. Do not copy local session credentials into CI or messages.
 3. The workflow has Pages/OIDC deployment permissions and uses official `upload-pages-artifact` / `deploy-pages` actions. No separate preview repository token is required. See [GitHub's workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ## Verification and delivery
