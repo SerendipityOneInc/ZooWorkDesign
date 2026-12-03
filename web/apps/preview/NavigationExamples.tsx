@@ -87,15 +87,15 @@ export function PreviewAccount({ collapsed, onSettings }: { collapsed: boolean; 
               onClick={onSettings}
             >
               <span className="from-ecap-success-border to-ecap-success-text flex size-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-white">
-                {t('L')}
+                {t('A')}
               </span>
             </button>
           </TooltipTrigger>
-          <TooltipContent side="right">{t('Lynn Z · 12,000 credits')}</TooltipContent>
+          <TooltipContent side="right">{t('Alex Morgan · 12,000 credits')}</TooltipContent>
         </Tooltip>
       ) : (
         <PrimaryNavAccountMenu
-          displayName="Lynn Z"
+          displayName="Alex Morgan"
           label={t('Account menu')}
           profileLabel={t('Open account menu')}
           menuLabel={t('Open account actions')}
@@ -111,10 +111,10 @@ export function PreviewAccount({ collapsed, onSettings }: { collapsed: boolean; 
         >
           <button type="button" className="hover:bg-accent flex w-full items-center gap-3 rounded-t-xl p-4 text-left" onClick={showSettings}>
             <div className="from-ecap-success-border to-ecap-success-text flex size-10 items-center justify-center rounded-full bg-gradient-to-br text-white">
-              {t('L')}
+              {t('A')}
             </div>
             <div>
-              <div className="text-sm font-semibold">{t('Lynn Z')}</div>
+              <div className="text-sm font-semibold">{t('Alex Morgan')}</div>
               <div className="text-muted-foreground text-xs">{t('Local preview account')}</div>
             </div>
           </button>

@@ -24,4 +24,4 @@ The original reusable component designs and original artwork in the [Open Source
 
 ## 适用范围
 
-本次负责人于 2026-11-09 确认原创设计资源采用 CC BY 4.0。具体素材以清单为准；代码仍采用 Apache 2.0，第三方代码/图标与字体保留各自许可，品牌标志单独保留。安装包和预览一并携带本说明与完整许可原文。
+清单内原创设计资源采用 CC BY 4.0。具体素材以清单为准；代码仍采用 Apache 2.0，第三方代码/图标与字体保留各自许可，品牌标志单独保留。安装包和预览一并携带本说明与完整许可原文。

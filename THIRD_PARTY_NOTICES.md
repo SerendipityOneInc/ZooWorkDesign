@@ -86,7 +86,7 @@ Source adaptations and original MIT copyright statements: [shadcn/ui and Heroico
 | [@jridgewell/resolve-uri](https://www.npmjs.com/package/@jridgewell/resolve-uri/v/3.1.2) | 3.1.2 | MIT | Justin Ridgewell | [LICENSE](third-party/licenses/npm/_jridgewell_resolve-uri_3.1.2/LICENSE) |
 | [@jridgewell/sourcemap-codec](https://www.npmjs.com/package/@jridgewell/sourcemap-codec/v/1.6.0) | 1.6.0 | MIT | Justin Ridgewell | [LICENSE](third-party/licenses/npm/_jridgewell_sourcemap-codec_1.6.0/LICENSE) |
 | [@jridgewell/trace-mapping](https://www.npmjs.com/package/@jridgewell/trace-mapping/v/0.3.31) | 0.3.31 | MIT | Justin Ridgewell | [LICENSE](third-party/licenses/npm/_jridgewell_trace-mapping_0.3.31/LICENSE) |
-| [@napi-rs/lzma-linux-x64-gnu](https://www.npmjs.com/package/@napi-rs/lzma-linux-x64-gnu/v/1.5.1) | 1.5.1 | MIT | See original notices | MIT declared in version metadata; standalone upstream LICENSE not located. Declaration accepted in the completed legal review; evidence limitation retained. |
+| [@napi-rs/lzma-linux-x64-gnu](https://www.npmjs.com/package/@napi-rs/lzma-linux-x64-gnu/v/1.5.1) | 1.5.1 | MIT | See original notices | MIT declared in version metadata; standalone upstream LICENSE not located. Evidence limitation retained. |
 | [@playwright/test](https://www.npmjs.com/package/@playwright/test/v/1.63.0) | 1.63.0 | Apache-2.0 | Microsoft Corporation | [LICENSE](third-party/licenses/npm/_playwright_test_1.63.0/LICENSE); [NOTICE](third-party/licenses/npm/_playwright_test_1.63.0/NOTICE) |
 | [@radix-ui/number](https://www.npmjs.com/package/@radix-ui/number/v/1.1.3) | 1.1.3 | MIT | See original notices | [LICENSE](third-party/licenses/npm/_radix-ui_number_1.1.3/LICENSE) |
 | [@radix-ui/primitive](https://www.npmjs.com/package/@radix-ui/primitive/v/1.1.7) | 1.1.7 | MIT | See original notices | [LICENSE](third-party/licenses/npm/_radix-ui_primitive_1.1.7/LICENSE) |
@@ -395,7 +395,7 @@ Source adaptations and original MIT copyright statements: [shadcn/ui and Heroico
 | [siginfo](https://www.npmjs.com/package/siginfo/v/2.0.0) | 2.0.0 | ISC | Emil Bay | [LICENSE](third-party/licenses/npm/siginfo_2.0.0/LICENSE) |
 | [sonner](https://www.npmjs.com/package/sonner/v/2.0.8) | 2.0.8 | MIT | Emil Kowalski | [LICENSE.md](third-party/licenses/npm/sonner_2.0.8/LICENSE.md) |
 | [source-map-js](https://www.npmjs.com/package/source-map-js/v/1.2.2) | 1.2.2 | BSD-3-Clause | Valentin 7rulnik Semirulnik | [LICENSE](third-party/licenses/npm/source-map-js_1.2.2/LICENSE) |
-| [stackback](https://www.npmjs.com/package/stackback/v/0.0.2) | 0.0.2 | MIT | Roman Shtylman | MIT declared in version metadata; standalone upstream LICENSE not located. Declaration accepted in the completed legal review; evidence limitation retained. |
+| [stackback](https://www.npmjs.com/package/stackback/v/0.0.2) | 0.0.2 | MIT | Roman Shtylman | MIT declared in version metadata; standalone upstream LICENSE not located. Evidence limitation retained. |
 | [std-env](https://www.npmjs.com/package/std-env/v/4.3.0) | 4.3.0 | MIT | See original notices | [LICENCE](third-party/licenses/npm/std-env_4.3.0/LICENCE) |
 | [strip-indent](https://www.npmjs.com/package/strip-indent/v/3.0.0) | 3.0.0 | MIT | Sindre Sorhus | [license](third-party/licenses/npm/strip-indent_3.0.0/license) |
 | [strip-json-comments](https://www.npmjs.com/package/strip-json-comments/v/3.1.1) | 3.1.1 | MIT | Sindre Sorhus | [license](third-party/licenses/npm/strip-json-comments_3.1.1/license) |
@@ -457,6 +457,6 @@ caniuse-lite 1.0.30001814, by Ben Briggs and the caniuse-lite contributors, is a
 
 ## Evidence limitations
 
-- @napi-rs/lzma-linux-x64-gnu 1.5.1 and stackback 0.0.2 explicitly declare MIT; no standalone original LICENSE was located. They are development dependencies, excluded from both component-package inventories. Legal review of the inventoried scope is complete; these evidence limitations remain technical records.
+- @napi-rs/lzma-linux-x64-gnu 1.5.1 and stackback 0.0.2 explicitly declare MIT; no standalone original LICENSE was located. They are development dependencies, excluded from both component-package inventories. These evidence limitations remain documented.
 - react-remove-scroll-bar 2.3.8: original license text is linked through identical code in 2.3.7 and its immediate license-adding commit; the published 2.3.8 gitHead is unresolved. The original evidence limitation is retained in inventory.json.
 - Some optional platform packages use corresponding upstream license texts rather than a LICENSE inside the platform tarball. Evidence provenance is recorded per entry. This is not a complete audit of embedded Rust dependencies or all Git history.

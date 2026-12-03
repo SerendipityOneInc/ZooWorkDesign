@@ -53,7 +53,7 @@ it('shows an unavailable balance without exposing a billing action', () => {
 it.each(['Open account menu', 'Open account actions'])('returns Escape focus to %s', async (label) => {
   function Account() {
     const [open, setOpen] = useState(false)
-    return <PrimaryNavAccountMenu displayName="Lynn" open={open} onOpenChange={setOpen}><a href="/profile">Profile</a></PrimaryNavAccountMenu>
+    return <PrimaryNavAccountMenu displayName="Alex" open={open} onOpenChange={setOpen}><a href="/profile">Profile</a></PrimaryNavAccountMenu>
   }
   render(<Account />)
   const trigger = screen.getByRole('button', { name: label })
@@ -69,7 +69,7 @@ it.each(['Open account menu', 'Open account actions'])('returns Escape focus to 
 it('dismisses when focus moves outside and leaves focus on the new target', async () => {
   function Account() {
     const [open, setOpen] = useState(false)
-    return <><PrimaryNavAccountMenu displayName="Lynn" open={open} onOpenChange={setOpen}>
+    return <><PrimaryNavAccountMenu displayName="Alex" open={open} onOpenChange={setOpen}>
       <button>Settings</button>
     </PrimaryNavAccountMenu><button>Outside</button></>
   }
@@ -87,7 +87,7 @@ it.each(['Open account menu', 'Open account actions'])('allows a focus handoff a
   const handedOff = vi.fn()
   function Account() {
     const [open, setOpen] = useState(false)
-    return <><PrimaryNavAccountMenu displayName="Lynn" open={open} onOpenChange={setOpen}
+    return <><PrimaryNavAccountMenu displayName="Alex" open={open} onOpenChange={setOpen}
       onCloseAutoFocus={(event, trigger) => {
         event.preventDefault()
         handedOff(trigger)

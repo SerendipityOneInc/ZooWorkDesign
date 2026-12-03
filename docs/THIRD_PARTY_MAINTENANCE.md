@@ -16,6 +16,6 @@
 4. 运行 `pnpm verify:consumer`，验证两个 tgz 的独立安装、类型、交互、CSS、资源和 SSR。
 5. 预览的 Vite 构建/开发启动会根据预览运行依赖生成 `public/assets/licenses/`，随网站交付署名页与原文，并由浏览器检查真实链接。静态目录检查在验证阶段复用发布器的既有边界，保持与可信 main 发布器兼容。Figma 及其他分发内容仍需按实际内容携带声明，参考 [Figma 发布清单](FIGMA.md)。
 
-法务状态：已盘点范围的许可证核查已认可，项目原创代码使用 Apache 2.0。`@napi-rs/lzma-linux-x64-gnu@1.5.1`、`stackback@0.0.2` 的 MIT 声明已纳入本次确认，缺少独立 LICENSE 原文的情况继续如实记录；GFS Didot 历史内嵌文字和版本对应限制也保留为技术档案，不再要求法务逐项复核。新增不明许可/来源时再提出具体问题。
+项目原创代码使用 Apache 2.0。`@napi-rs/lzma-linux-x64-gnu@1.5.1`、`stackback@0.0.2` 的版本元数据声明 MIT，但未找到独立 LICENSE 原文；清单如实保留这项证据限制。GFS Didot 历史内嵌文字和版本对应限制也继续记录。新增依赖或素材时，应核对其实际来源和许可，不能以既有盘点替代新版本检查。
 
 授权边界见 [许可范围](../LICENSING.md) 与 [视觉素材清单](release/visual-assets.md)。使用独立公开包名；Chat 的版本与发布状态见[首发验收](release/READINESS.md)。

@@ -12,3 +12,4 @@
 - GitHub Pages uses the official Pages artifact/deployment actions. npm write credentials stay in GitHub Secrets. Never copy local login tokens into source, logs or CI.
 - Preserve Apache-2.0, third-party notices, upstream license bytes, fonts and scoped CC BY 4.0 attribution. Brand marks are excluded from the general artwork grant.
 - New work uses isolated Git worktrees. Keep screenshots in ignored `.screenshots/`. Do not automatically merge PRs.
+- Before public commits, verify the author's GitHub noreply email is configured for the public branch/worktree. Do not use work email addresses in commit metadata. Use fictional demo identities and example.com/test domains; keep internal approval and credential-access records outside the public repository.
