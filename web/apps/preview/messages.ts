@@ -2,6 +2,7 @@ import { patternMessages } from './pattern-messages'
 
 /** English and Simplified Chinese copy for the Design System preview. */
 export const previewMessages: Record<string, readonly [string, string]> = {
+  '账户与提及演示改用虚构身份，公开说明保留通用接入与发布信息': ['Use fictional identities in account and mention examples, and keep public guidance focused on integration and publishing', '账户与提及演示改用虚构身份，公开说明保留通用接入与发布信息'],
   '补齐官网 Figma 资源与接入文档入口，统一预览和自动发布交接说明': ['Add Figma resources and integration links, and align preview and automated publishing guidance', '补齐官网 Figma 资源与接入文档入口，统一预览和自动发布交接说明'],
   '精简稳定版 Chat 的重复状态标识与验收说明，统一目录和首页表达': ['Remove repeated stable Chat status badges and acceptance notes from the catalog and homepage', '精简稳定版 Chat 的重复状态标识与验收说明，统一目录和首页表达'],
   'Chat UI 准备 1.0 稳定版，页面状态跟随构建版本；公开 npm 首发待完成': ['Prepare Chat UI 1.0 with build-aware maturity labels; public npm launch remains pending', 'Chat UI 准备 1.0 稳定版，页面状态跟随构建版本；公开 npm 首发待完成'],
@@ -1038,7 +1039,7 @@ export const previewMessages: Record<string, readonly [string, string]> = {
   'Get mobile app': ['Get mobile app', '获取移动应用'],
   'Log out': ['Log out', '退出登录'],
   'Open profile': ['Open profile', '打开个人资料'],
-  'Lynn Z · 12,000 credits': ['Lynn Z · 12,000 credits', 'Lynn Z · 12,000 积分'],
+  'Alex Morgan · 12,000 credits': ['Alex Morgan · 12,000 credits', 'Alex Morgan · 12,000 积分'],
   'Agent workspace navigation': ['Agent workspace navigation', '智能体工作区导航'],
   'Back to workspace': ['Back to workspace', '返回工作空间'],
   Recents: ['Recents', '最近会话'],

@@ -30,6 +30,7 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
         '提供 Apache 2.0 代码许可、第三方署名及范围明确的 CC BY 4.0 原创素材',
       ],
       changed: [
+        '账户与提及演示改用虚构身份，公开说明保留通用接入与发布信息',
         '补齐官网 Figma 资源与接入文档入口，统一预览和自动发布交接说明',
         '精简稳定版 Chat 的重复状态标识与验收说明，统一目录和首页表达',
         'Chat UI 准备 1.0 稳定版，页面状态跟随构建版本；公开 npm 首发待完成',

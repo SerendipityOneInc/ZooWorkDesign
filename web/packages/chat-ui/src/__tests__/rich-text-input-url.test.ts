@@ -26,7 +26,7 @@ describe('RichTextInput — URL chip markdown format', () => {
   })
 
   it('keeps the complete long URL in both display text and target', () => {
-    const url = 'https://uimg2.iminsp.com/user_upload/20260225/2e3936b7-very-long-path.png'
+    const url = 'https://example.com/sample-assets/images/a-long-nested-path/very-long-sample-image-name.png'
     const markdown = convertUrlsToLinkMarkdown(url)
     expect(markdown).toBe(`[${url}](${url})`)
   })

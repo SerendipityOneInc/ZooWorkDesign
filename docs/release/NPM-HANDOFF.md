@@ -1,33 +1,32 @@
-# npm 首发：复用现有自动流程
+# npm 首发检查清单
 
-不需要从零搭建发布流程。旧仓库已跑通自动发包；本公开仓库已有对应的 Verify → 配套打包 → npm → Pages → 通道提升流程。
+公开包为 `@zooclaw/zooworkdesign` 与 `@zooclaw/zooworkdesign-chat`。由发布维护者确认权限，并使用 Verify → 配套打包 → npm → Pages → 通道提升流程。
 
-## 2026-12-02 已核对
+## 发布前
 
-| 项目 | 当前结果 |
-| --- | --- |
-| 旧仓库可用的组织 Secret | 包含 `NPM_TOKEN`，仅核对名称，未读取密钥 |
-| 本公开仓库可用的 Secret | 组织级和仓库级列表均未包含 `NPM_TOKEN` |
-| 发布工作流 | `publish-npm.yml` 已实现，当前停用 |
-| Pages | 已配置 GitHub Actions 构建源；新网址尚未完成部署 |
-| 稳定源码 | PR #1、#2 已合并；main `f326857` 的 Verify `46834203397` 通过 |
-| 公开安装 | 两个新包的匿名 registry 查询均为 404，尚不能作为可安装包宣传 |
+1. 确认候选提交已经合并到 main，并通过最新的 Verify；包名、版本、许可证、资源范围和构建来源一致。
+2. 确认 `NPM_TOKEN` 已通过 GitHub Actions Secrets 提供给本仓库，且可发布两个目标包。Secret 名称可见不代表 npm 写权限；不要将凭据写入源码、日志或文档。
+3. 按 [PUBLISHING.md](../PUBLISHING.md) 配置 Pages 和发布权限。具体账号、权限配置状态及内部审批记录在私有渠道维护。
 
-## 研发执行的 3 步
+## 执行首发
 
-1. **授权现有 Token**：在组织 Settings → Secrets and variables → Actions 中，允许 `NPM_TOKEN` 用于 `ZooWorkDesign`。同时确认该 Token 有权创建/发布 `@zooclaw/zooworkdesign` 和 `@zooclaw/zooworkdesign-chat`。仅 Secret 名称可见不能证明 npm 写权限。不要改变旧私有包的公开范围。
-2. **首发并启用自动化**：准备好权限后启用 `Publish packages and preview`。手动选择当前 main 最新成功的 Verify run ID，先 `dry_run=true` 核对产物，再 `dry_run=false` 执行。后续成功 Verify 会触发同一套流程；不复用已过期的 run。dry-run 不验证 npm Token。
-3. **确认对外交付**：查看 `Delivery / npm + preview` 成功状态；匿名安装两个包并跑完整 Chat。确认新 Pages 的 `preview-version.json` 与包、源码一致后，统一 README、Figma 和官网入口，创建对应 tag/Release。
+1. 维护者完成检查后启用 `Publish packages and preview`，选择当前 main 最新成功的 Verify run ID。
+2. 先以 `dry_run=true` 核对产物，再以 `dry_run=false` 执行。dry-run 不验证 npm Token；不要使用已过期或被新提交替代的产物。
+3. 查看 `Delivery / npm + preview` 成功状态。后续成功 Verify 使用同一套自动流程；版本规则及失败恢复见 [PUBLISHING.md](../PUBLISHING.md)。
 
-源码基线为基础库 `3.0.0`、Chat `1.0.0`。正式版本由 Verify run_number 生成并写入产物，不手动重置计数，也不把基线版本当作已发布版本。
+## 发布后
 
-无需单独的跨仓库预览 Token：公开仓库使用官方 GitHub Pages actions。现有演示网址保留到新入口验收完成；后续更新从公开仓库产生，避免旧内部 Alpha 构建覆盖。
+- 不带 npm 登录凭据安装两个正式包，并跑通完整 Chat 示例。
+- 核对官网 `preview-version.json`、源码与两个包的版本对应关系。
+- 更新正式安装命令、官网与 Figma 入口，并创建对应源码 tag/Release。
 
-执行前后可使用匿名查询确认安装入口：
+源码基线为基础库 `3.0.0`、Chat `1.0.0`。正式版本以成功 Verify 和发布记录为准，不把源码基线当作已发布版本，也不重置工作流计数。
+
+可使用匿名查询确认安装入口：
 
 ```sh
 curl -fsS https://registry.npmjs.org/@zooclaw%2fzooworkdesign/latest
 curl -fsS https://registry.npmjs.org/@zooclaw%2fzooworkdesign-chat/latest
 ```
 
-本清单不包含密钥。授权、启用工作流和 npm 正式发布由发布负责人完成；详细顺序和失败恢复见 [PUBLISHING.md](../PUBLISHING.md)。
+只有实际发布并通过匿名安装验收后，才将入口标为可用。源码或 CI 检查通过本身不代表 npm 已发布。

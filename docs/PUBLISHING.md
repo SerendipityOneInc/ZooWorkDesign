@@ -2,16 +2,16 @@
 
 This repository publishes only `@zooclaw/zooworkdesign` and `@zooclaw/zooworkdesign-chat` to npmjs.org with `access: public`. It never changes the visibility or contents of the separate legacy private packages.
 
-## Current ownership and status · 2026-12-02
+## Publication responsibility
 
-The publishing maintainer owns public npm permissions, stable version/channel selection and automatic publication. The delivery workflow is currently disabled; code review and Verify do not publish npm packages. Keep it disabled until the release owner completes [the stable-release handoff](release/READINESS.md#研发发布交接). Do not retry the old launch artifacts as the new release.
+The publishing maintainer owns public npm permissions, stable version/channel selection and automatic publication. Code review and Verify do not publish npm packages. Enable delivery only after completing [the release checklist](release/NPM-HANDOFF.md); use current verified artifacts.
 
-The automatic Verify → paired packages → preview → channel promotion flow is already implemented, based on the working legacy pipeline. The remaining setup is access for this new repository and the new public package names. See the [short maintainer handoff](release/NPM-HANDOFF.md).
+The automatic Verify → paired packages → preview → channel promotion flow is implemented in this repository. See the [maintainer checklist](release/NPM-HANDOFF.md) for setup and first-publication checks.
 
 ## Maintainer setup
 
 1. Enable GitHub Pages for this repository, with **GitHub Actions** as the build source and the `github-pages` environment.
-2. Reuse the existing organization `NPM_TOKEN` if its npm permissions cover these two new package names. An organization administrator must make it available to this repository explicitly; access inherited by the legacy private repository does not prove availability here. If its npm scope is insufficient, the publishing maintainer adjusts that scope. Do not copy local session credentials into CI or messages.
+2. Provide `NPM_TOKEN` through repository or organization GitHub Actions Secrets, with permission to publish both target packages. If using an organization secret, make it available to this repository. Keep account-specific access and approval records in private maintainer channels. Do not copy local session credentials into source, logs or messages.
 3. The workflow has Pages/OIDC deployment permissions and uses official `upload-pages-artifact` / `deploy-pages` actions. No separate preview repository token is required. See [GitHub's workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ## Verification and delivery

@@ -34,10 +34,10 @@ describe('rich chat mention DOM', () => {
   })
 
   it('maps the caret around chips after media markdown and on new lines', () => {
-    const text = 'Read [report](https://example.com/report)\n@Alex and @Lynn'
+    const text = 'Read [report](https://example.com/report)\n@Alex and @Sam'
     const mentions: MentionReference[] = [
       { id: 'a', kind: 'agent', label: 'Alex', start: text.indexOf('@Alex'), end: text.indexOf('@Alex') + 5 },
-      { id: 'l', kind: 'person', label: 'Lynn', start: text.indexOf('@Lynn'), end: text.length },
+      { id: 's', kind: 'person', label: 'Sam', start: text.indexOf('@Sam'), end: text.length },
     ]
     const editor = mount(text, mentions)
     expect(editor.querySelectorAll('.rich-text-media')).toHaveLength(1)

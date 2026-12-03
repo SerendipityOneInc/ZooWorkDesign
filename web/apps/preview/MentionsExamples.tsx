@@ -31,7 +31,7 @@ export function MentionsExamples() {
     { id: 'content-studio', kind: 'agent', label: c('Content Studio', '内容助手'), description: c('Writing, editing and content planning', '写作、编辑与内容策划'), keywords: ['content', 'writing', '内容', '写作'] },
     { id: 'data-analyst', kind: 'agent', label: c('Data Analyst', '数据分析师'), description: c('Metrics, trends and reports', '指标、趋势与报表'), keywords: ['data', 'analysis', '数据', '分析'] },
     { id: 'archive', kind: 'agent', label: c('Archive Assistant', '归档助手'), description: c('Unavailable in this session', '当前会话不可用'), disabled: true },
-    { id: 'lynn', kind: 'person', label: 'Lynn', description: c('Product design · Teammate', '产品设计 · 同事'), keywords: ['design', '设计'] },
+    { id: 'alex', kind: 'person', label: 'Alex', description: c('Product design · Teammate', '产品设计 · 同事'), keywords: ['design', '设计'] },
     { id: 'robin', kind: 'person', label: 'Robin', description: c('Engineering · Teammate', '工程开发 · 同事'), keywords: ['engineering', '开发'] },
   ]
   const recipients = getMentionRecipients(draft)
