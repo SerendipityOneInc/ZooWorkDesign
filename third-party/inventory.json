@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "auditDate": "2026-11-18",
+  "auditDate": "2026-12-03",
   "sourceCommit": "29e7d25d754c2f6a7a88f0da6c56eb7903b2c286",
-  "lockSha256": "374b7300502392980cf4b125eba64be4db3ed14e3cf2222215188b36c503dc0a",
+  "lockSha256": "9e0e6b0177870a9e2c9136924bb6e617927111457e671756b10bc1d13dbc8608",
   "records": [
     {
       "name": "@adobe/css-tools",
@@ -3925,19 +3925,21 @@
     },
     {
       "name": "cross-spawn",
-      "version": "7.0.6",
+      "version": "7.1.2",
       "license": "MIT",
       "author": "André Cruz",
-      "source": "https://www.npmjs.com/package/cross-spawn/v/7.0.6",
-      "repository": "git@github.com:moxystudio/node-cross-spawn.git",
+      "source": "https://www.npmjs.com/package/cross-spawn/v/7.1.2",
+      "repository": "git+ssh://git@github.com/moxystudio/node-cross-spawn.git",
       "scope": "开发构建测试依赖",
       "licenseFiles": [
         {
-          "path": "licenses/npm/cross-spawn_7.0.6/LICENSE",
+          "path": "licenses/npm/cross-spawn_7.1.2/LICENSE",
           "sha256": "aaa78451b6fecd1b9c4594c796c133c0e90cad100372ff8bc6de615e9ef9adf1"
         }
       ],
-      "evidence": "已附包内许可文本"
+      "evidence": "已核对 npm 官方版本元数据及发布 tarball 与锁文件 integrity；附包内原始许可文本（2026-12-03）",
+      "registryIntegrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+      "gitHead": "9bfd202a902078177b7e80d5eed4514ee6efc2d0"
     },
     {
       "name": "css.escape",
@@ -5429,21 +5431,21 @@
     },
     {
       "name": "minimatch",
-      "version": "11.0.1",
+      "version": "11.0.9",
       "license": "BlueOak-1.0.0",
       "author": "Isaac Z. Schlueter (http://blog.izs.me)",
-      "source": "https://www.npmjs.com/package/minimatch/v/11.0.1",
-      "repository": "git@github.com:isaacs/minimatch",
+      "source": "https://www.npmjs.com/package/minimatch/v/11.0.9",
+      "repository": "git+ssh://git@github.com/isaacs/minimatch.git",
       "scope": "开发构建测试依赖",
       "licenseFiles": [
         {
-          "path": "licenses/npm/minimatch_11.0.1/LICENSE.md",
+          "path": "licenses/npm/minimatch_11.0.9/LICENSE.md",
           "sha256": "2c7c5d22ed5a8ee968c64757710979afcd77438c48b4a265b94e615babd8a901"
         }
       ],
-      "evidence": "已核对 npm 官方版本元数据及发布 tarball 与锁文件 integrity；附包内原始许可文本（2026-11-18）",
-      "registryIntegrity": "sha512-t+Vn6DX4wPCxS23y03C0uhF7S1jpi1GfqPrnlEipCJaA2ykiNbMkVlDutZtmvLfRcUN6R8AYVlzTsQrT4RZoLQ==",
-      "gitHead": ""
+      "evidence": "已核对 npm 官方版本元数据及发布 tarball 与锁文件 integrity；附包内原始许可文本（2026-12-03）",
+      "registryIntegrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
+      "gitHead": "e89926755f3f79cf79f1087bd5730ed4d7eba60e"
     },
     {
       "name": "minimatch",
@@ -6876,19 +6878,21 @@
     },
     {
       "name": "ws",
-      "version": "8.22.0",
+      "version": "8.23.0",
       "license": "MIT",
       "author": "Einar Otto Stangvik (http://2x.io)",
-      "source": "https://www.npmjs.com/package/ws/v/8.22.0",
+      "source": "https://www.npmjs.com/package/ws/v/8.23.0",
       "repository": "git+https://github.com/websockets/ws.git",
       "scope": "开发构建测试依赖",
       "licenseFiles": [
         {
-          "path": "licenses/npm/ws_8.22.0/LICENSE",
+          "path": "licenses/npm/ws_8.23.0/LICENSE",
           "sha256": "2b29dcfe0d6471f7e8c92c5fb38c9f93edee10330937055440192f1832b1ecef"
         }
       ],
-      "evidence": "已附包内许可文本"
+      "evidence": "已核对 npm 官方版本元数据及发布 tarball 与锁文件 integrity；附包内原始许可文本（2026-12-03）",
+      "registryIntegrity": "sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==",
+      "gitHead": "d3872194f8f82e30732e6fbd89ea8cd4014b3474"
     },
     {
       "name": "xml-name-validator",
@@ -8452,6 +8456,21 @@
         "minimatch@10.2.6"
       ],
       "note": "Security fix for GHSA-g3hv-75wg-m249 (development lint dependency of @typescript-eslint/typescript-estree); original source/font audit baseline remains in sourceCommit."
+    },
+    {
+      "date": "2026-12-03",
+      "baseCommit": "42f5bbebc55e554728c47594af78248054801e71",
+      "updated": [
+        "cross-spawn@7.1.2",
+        "minimatch@11.0.9",
+        "ws@8.23.0"
+      ],
+      "removed": [
+        "cross-spawn@7.0.6",
+        "minimatch@11.0.1",
+        "ws@8.22.0"
+      ],
+      "note": "Development lint/test dependency security maintenance: GHSA-ghv9-86vm-4v8m, GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 and GHSA-37g9-w4hg-h9qr. cross-spawn 7.1.2 includes Windows follow-up fixes; its exact-version minimumReleaseAge exception can be removed after 2026-12-06 03:57 UTC. Licenses remain MIT (cross-spawn/ws) and BlueOak-1.0.0 (minimatch); original source/font audit baseline remains in sourceCommit."
     }
   ]
 }

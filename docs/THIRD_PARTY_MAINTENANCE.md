@@ -8,6 +8,8 @@
 
 `THIRD_PARTY_NOTICES.md` 是仓库总清单。两个 npm 包分别包含按实际 dependencies / optionalDependencies / peerDependencies 及 workspace 依赖闭包生成的清单和许可文件；开发依赖不因此进入组件发布包。字体文件和对应 OFL 由 design-system 包提供。复制改写过的 48 个 shadcn/ui 文件及 ProductNavIcon 已在源码头部保留署名，并随编译产物保留。
 
+2026-12-03 为修复 lint/test 工具链告警，将 `cross-spawn` 从 7.0.6 更新到 7.1.2、`minimatch` 从 11.0.1 更新到 11.0.9、`ws` 从 8.22.0 更新到 8.23.0，其他锁定版本不变。许可仍分别为 MIT、BlueOak-1.0.0、MIT，原始许可字节与升级前一致；已重新核对官方 tarball、锁文件 integrity 和源码提交，更新完整清单及两个发布包的证据元数据。总数仍为 433，三项仍仅出现在开发依赖图。修复来源和冷静期例外见[依赖安全维护记录](release/dependency-security-20261203.md)。
+
 更新步骤：
 
 1. 依赖变更后，核对新版本的上游许可、版权及 NOTICE；将原文、来源和哈希更新到 `third-party/`。不得直接改锁文件哈希来绕过证据更新。两个仅有明确 MIT 声明的开发依赖保留证据限制，不用通用 MIT 模板替代上游原文。
