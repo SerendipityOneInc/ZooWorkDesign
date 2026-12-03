@@ -1,6 +1,6 @@
 # Third-party notices / 第三方署名与许可
 
-Audit date: 2026-11-18. Original upstream copyright, permission, warranty, NOTICE and other supplied notices are retained verbatim in the linked files. Author names below come from package metadata and do not replace copyright-holder statements in those files.
+Audit date: 2026-12-03. Original upstream copyright, permission, warranty, NOTICE and other supplied notices are retained verbatim in the linked files. Author names below come from package metadata and do not replace copyright-holder statements in those files.
 
 This repository inventory covers all 433 locked package versions, including development, test and optional platform dependencies. npm package inventories contain only their runtime and peer graphs.
 
@@ -252,7 +252,7 @@ Source adaptations and original MIT copyright statements: [shadcn/ui and Heroico
 | [color-name](https://www.npmjs.com/package/color-name/v/1.1.4) | 1.1.4 | MIT | DY | [LICENSE](third-party/licenses/npm/color-name_1.1.4/LICENSE) |
 | [concat-map](https://www.npmjs.com/package/concat-map/v/0.0.1) | 0.0.1 | MIT | James Halliday | [LICENSE](third-party/licenses/npm/concat-map_0.0.1/LICENSE) |
 | [convert-source-map](https://www.npmjs.com/package/convert-source-map/v/2.0.0) | 2.0.0 | MIT | Thorsten Lorenz | [LICENSE](third-party/licenses/npm/convert-source-map_2.0.0/LICENSE) |
-| [cross-spawn](https://www.npmjs.com/package/cross-spawn/v/7.0.6) | 7.0.6 | MIT | André Cruz | [LICENSE](third-party/licenses/npm/cross-spawn_7.0.6/LICENSE) |
+| [cross-spawn](https://www.npmjs.com/package/cross-spawn/v/7.1.2) | 7.1.2 | MIT | André Cruz | [LICENSE](third-party/licenses/npm/cross-spawn_7.1.2/LICENSE) |
 | [css.escape](https://www.npmjs.com/package/css.escape/v/1.5.1) | 1.5.1 | MIT | Mathias Bynens | [LICENSE-MIT.txt](third-party/licenses/npm/css.escape_1.5.1/LICENSE-MIT.txt) |
 | [cssstyle](https://www.npmjs.com/package/cssstyle/v/4.6.0) | 4.6.0 | MIT | See original notices | [LICENSE](third-party/licenses/npm/cssstyle_4.6.0/LICENSE) |
 | [csstype](https://www.npmjs.com/package/csstype/v/3.2.3) | 3.2.3 | MIT | Fredrik Nicol | [LICENSE](third-party/licenses/npm/csstype_3.2.3/LICENSE) |
@@ -346,7 +346,7 @@ Source adaptations and original MIT copyright statements: [shadcn/ui and Heroico
 | [lz-string](https://www.npmjs.com/package/lz-string/v/1.5.0) | 1.5.0 | MIT | pieroxy | [LICENSE](third-party/licenses/npm/lz-string_1.5.0/LICENSE) |
 | [magic-string](https://www.npmjs.com/package/magic-string/v/0.30.21) | 0.30.21 | MIT | Rich Harris | [LICENSE](third-party/licenses/npm/magic-string_0.30.21/LICENSE) |
 | [min-indent](https://www.npmjs.com/package/min-indent/v/1.0.1) | 1.0.1 | MIT | James Kyle | [license](third-party/licenses/npm/min-indent_1.0.1/license) |
-| [minimatch](https://www.npmjs.com/package/minimatch/v/11.0.1) | 11.0.1 | BlueOak-1.0.0 | Isaac Z. Schlueter (http://blog.izs.me) | [LICENSE.md](third-party/licenses/npm/minimatch_11.0.1/LICENSE.md) |
+| [minimatch](https://www.npmjs.com/package/minimatch/v/11.0.9) | 11.0.9 | BlueOak-1.0.0 | Isaac Z. Schlueter (http://blog.izs.me) | [LICENSE.md](third-party/licenses/npm/minimatch_11.0.9/LICENSE.md) |
 | [minimatch](https://www.npmjs.com/package/minimatch/v/3.1.5) | 3.1.5 | ISC | Isaac Z. Schlueter (http://blog.izs.me) | [LICENSE](third-party/licenses/npm/minimatch_3.1.5/LICENSE) |
 | [motion](https://www.npmjs.com/package/motion/v/12.43.0) | 12.43.0 | MIT | Matt Perry | [LICENSE.md](third-party/licenses/npm/motion_12.43.0/LICENSE.md) |
 | [motion-dom](https://www.npmjs.com/package/motion-dom/v/12.43.0) | 12.43.0 | MIT | Matt Perry | [LICENSE.md](third-party/licenses/npm/motion-dom_12.43.0/LICENSE.md) |
@@ -435,7 +435,7 @@ Source adaptations and original MIT copyright statements: [shadcn/ui and Heroico
 | [which](https://www.npmjs.com/package/which/v/2.0.2) | 2.0.2 | ISC | Isaac Z. Schlueter (http://blog.izs.me) | [LICENSE](third-party/licenses/npm/which_2.0.2/LICENSE) |
 | [why-is-node-running](https://www.npmjs.com/package/why-is-node-running/v/2.3.0) | 2.3.0 | MIT | Mathias Buus (@mafintosh) | [LICENSE](third-party/licenses/npm/why-is-node-running_2.3.0/LICENSE) |
 | [word-wrap](https://www.npmjs.com/package/word-wrap/v/1.2.5) | 1.2.5 | MIT | Jon Schlinkert (https://github.com/jonschlinkert) | [LICENSE](third-party/licenses/npm/word-wrap_1.2.5/LICENSE) |
-| [ws](https://www.npmjs.com/package/ws/v/8.22.0) | 8.22.0 | MIT | Einar Otto Stangvik (http://2x.io) | [LICENSE](third-party/licenses/npm/ws_8.22.0/LICENSE) |
+| [ws](https://www.npmjs.com/package/ws/v/8.23.0) | 8.23.0 | MIT | Einar Otto Stangvik (http://2x.io) | [LICENSE](third-party/licenses/npm/ws_8.23.0/LICENSE) |
 | [xml-name-validator](https://www.npmjs.com/package/xml-name-validator/v/5.0.0) | 5.0.0 | Apache-2.0 | Domenic Denicola (https://domenic.me/) | [LICENSE.txt](third-party/licenses/npm/xml-name-validator_5.0.0/LICENSE.txt) |
 | [xmlchars](https://www.npmjs.com/package/xmlchars/v/2.2.0) | 2.2.0 | MIT | Louis-Dominique Dubeau | [LICENSE](third-party/licenses/npm/xmlchars_2.2.0/LICENSE) |
 | [yallist](https://www.npmjs.com/package/yallist/v/3.1.1) | 3.1.1 | ISC | Isaac Z. Schlueter (http://blog.izs.me/) | [LICENSE](third-party/licenses/npm/yallist_3.1.1/LICENSE) |

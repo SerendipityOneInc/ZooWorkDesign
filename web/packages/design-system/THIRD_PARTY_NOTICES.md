@@ -1,6 +1,6 @@
 # Third-party notices / 第三方署名与许可
 
-Audit date: 2026-11-18. Original upstream copyright, permission, warranty, NOTICE and other supplied notices are retained verbatim in the linked files. Author names below come from package metadata and do not replace copyright-holder statements in those files.
+Audit date: 2026-12-03. Original upstream copyright, permission, warranty, NOTICE and other supplied notices are retained verbatim in the linked files. Author names below come from package metadata and do not replace copyright-holder statements in those files.
 
 This list covers the audited runtime and peer dependency graph of @zooclaw/zooworkdesign, including its workspace dependencies. npm dependencies remain external imports; this is not a claim that their code is bundled into this archive. Peer versions are the versions verified in this repository, not a restriction on consumer resolution.
 

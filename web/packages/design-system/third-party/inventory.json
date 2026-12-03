@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "auditDate": "2026-11-18",
+  "auditDate": "2026-12-03",
   "sourceCommit": "29e7d25d754c2f6a7a88f0da6c56eb7903b2c286",
-  "lockSha256": "374b7300502392980cf4b125eba64be4db3ed14e3cf2222215188b36c503dc0a",
+  "lockSha256": "9e0e6b0177870a9e2c9136924bb6e617927111457e671756b10bc1d13dbc8608",
   "records": [
     {
       "name": "@floating-ui/core",
@@ -3026,6 +3026,21 @@
         "minimatch@10.2.6"
       ],
       "note": "Security fix for GHSA-g3hv-75wg-m249 (development lint dependency of @typescript-eslint/typescript-estree); original source/font audit baseline remains in sourceCommit."
+    },
+    {
+      "date": "2026-12-03",
+      "baseCommit": "42f5bbebc55e554728c47594af78248054801e71",
+      "updated": [
+        "cross-spawn@7.1.2",
+        "minimatch@11.0.9",
+        "ws@8.23.0"
+      ],
+      "removed": [
+        "cross-spawn@7.0.6",
+        "minimatch@11.0.1",
+        "ws@8.22.0"
+      ],
+      "note": "Development lint/test dependency security maintenance: GHSA-ghv9-86vm-4v8m, GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 and GHSA-37g9-w4hg-h9qr. cross-spawn 7.1.2 includes Windows follow-up fixes; its exact-version minimumReleaseAge exception can be removed after 2026-12-06 03:57 UTC. Licenses remain MIT (cross-spawn/ws) and BlueOak-1.0.0 (minimatch); original source/font audit baseline remains in sourceCommit."
     }
   ],
   "packageName": "@zooclaw/zooworkdesign",

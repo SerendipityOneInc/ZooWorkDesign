@@ -2,3 +2,7 @@ packages:
   - 'packages/*'
   - 'apps/*'
 minimumReleaseAge: 10080
+# Reviewed security fix for GHSA-ghv9-86vm-4v8m, including Windows follow-up fixes.
+# This exact version reaches seven days on 2026-12-06 03:57 UTC; then remove the exception.
+minimumReleaseAgeExclude:
+  - cross-spawn@7.1.2
