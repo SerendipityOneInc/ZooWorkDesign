@@ -1,10 +1,22 @@
 # Component preview / 组件预览
 
-[UI review preview](https://lynn-srp.github.io/zoowork-design-system-preview/) · [Release status](release/READINESS.md)
+[Current UI preview](https://lynn-srp.github.io/zoowork-design-system-preview/) · [Source](https://github.com/SerendipityOneInc/ZooWorkDesign) · [Integration](CONSUMING.md) · [Figma](FIGMA.md)
 
-As of 2026-12-02, the UI review link above serves a build of this public repository. Check its `preview-version.json` for the actual source commit; it may precede the latest main. Preview deployment does not imply npm publication. For exact-source review, build this checkout or use its matching Verify artifact.
+The current preview link above serves a build of this public repository. Check its `preview-version.json` for the actual source commit; it may precede the latest main. For exact-source review, build this checkout or use its matching Verify artifact. This page is the shared preview entry point for the README, quick start and Figma kit.
 
-The future release URL is `https://serendipityoneinc.github.io/ZooWorkDesign/`. It is not yet serving the site. Keep user-facing links on the working UI preview until the publishing maintainer verifies the new deployment, then update the README, PR template and Figma links together. The public release workflow uses only public repository artifacts; it does not need the legacy preview repository token.
+The official website is configured at `https://serendipityoneinc.github.io/ZooWorkDesign/`; its first deployment is pending. After **Publish website** succeeds and the live version metadata matches, make it the primary preview link on this page. Keep the working link above until that check passes.
+
+## Website delivery, independent of npm
+
+**Publish website** deploys the latest successful **Verify packages and preview** main build. It uses the verified Pages artifact and package evidence, runs only reviewed default-branch scripts, and checks source, versions, archive integrity and public file boundaries before deployment. PR, failed, foreign and superseded runs cannot be used as website releases.
+
+The workflow has no npm credentials and never publishes packages or promotes registry tags. A source-only deployment records `publication: "source-preview"` in `preview-version.json`; its version numbers identify the tested build, not a published npm version. Use [source package installation](CONSUMING.md) until the npm launch is verified.
+
+Website and npm delivery share a deployment queue. An older website run cannot replace a newer preview, and retrying a source-only deployment cannot erase package-publication evidence for the same build. The existing package-delivery workflow remains under the publishing maintainer's control.
+
+To recover a deployment, run **Publish website** from the default branch with the current main's successful Verify `run_id`. Inspect the workflow summary and live `preview-version.json`, then check the homepage, `#chat-session`, Chinese/dark mode, Figma/documentation links and `assets/licenses/index.html`. A successful build alone does not establish a live deployment.
+
+中文：官网更新与 npm 发包分开执行。官网只部署最新 main 已通过验收的产物，不使用 npm Token，也不改变包的发布状态。首发完成前可从源码生成配套 tgz 接入；官网上线后，以本页和实际版本文件为准。
 
 The homepage, catalog and composition examples render the actual packages. They support English/Chinese, light/dark themes, keyboard interaction and narrow screens. Stable Chat builds use ordinary component headings and links without repeated readiness badges or acceptance notes. PR candidates show Preview, and older Alpha builds remain identified as Alpha. Demonstrations use local sample data.
 

@@ -6,7 +6,7 @@
 
 English · [简体中文](README-zh_CN.md)
 
-[UI review preview](https://lynn-srp.github.io/zoowork-design-system-preview/) · [Components](docs/COMPONENTS.md) · [Quick start](docs/QUICK_START.md) · [Integration](docs/CONSUMING.md) · [Changelog](web/packages/design-system/CHANGELOG.md)
+[UI review preview](docs/PREVIEW.md) · [Components](docs/COMPONENTS.md) · [Quick start](docs/QUICK_START.md) · [Integration](docs/CONSUMING.md) · [Changelog](web/packages/design-system/CHANGELOG.md)
 
 ![React 19](https://img.shields.io/badge/React-19-34322d?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-typed-34322d?style=flat-square)
@@ -15,7 +15,7 @@ English · [简体中文](README-zh_CN.md)
 
 </div>
 
-[![ZooWorkDesign — real components, shared themes and agent interfaces](docs/assets/readme-hero.png)](https://lynn-srp.github.io/zoowork-design-system-preview/)
+[![ZooWorkDesign — real components, shared themes and agent interfaces](docs/assets/readme-hero.png)](docs/PREVIEW.md)
 
 ZooWorkDesign combines foundations, forms, navigation, data display, feedback, layouts and chat patterns into a shared React Web library. Use individual components or compose a complete workspace. The preview renders the same packages you install.
 

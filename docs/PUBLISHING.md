@@ -6,7 +6,7 @@ This repository publishes only `@zooclaw/zooworkdesign` and `@zooclaw/zooworkdes
 
 The publishing maintainer owns public npm permissions, stable version/channel selection and automatic publication. Code review and Verify do not publish npm packages. Enable delivery only after completing [the release checklist](release/NPM-HANDOFF.md); use current verified artifacts.
 
-The automatic Verify → paired packages → preview → channel promotion flow is implemented in this repository. See the [maintainer checklist](release/NPM-HANDOFF.md) for setup and first-publication checks.
+The automatic Verify → paired packages → preview → channel promotion flow is implemented in this repository. See the [maintainer checklist](release/NPM-HANDOFF.md) for setup and first-publication checks. The separate **Publish website** workflow can deploy a verified main source preview before npm publication; it has no npm credentials. See [website delivery](PREVIEW.md#website-delivery-independent-of-npm).
 
 ## Maintainer setup
 
@@ -32,5 +32,7 @@ Both stable foundations and Chat use `latest`; same-repository PRs use `preview`
 Use the existing `publish-npm.yml` workflow dispatch with a successful current Verify run ID. `dry_run=true` only validates artifacts; it does not verify publishing credentials. An execution reuses the same artifacts and skips a published version only if integrity is identical. Never overwrite a version with different contents.
 
 Registry tag reads have bounded retries. Permission errors and persistent mismatches still fail. npm and Pages are separate services: a failed deployment may leave staged npm versions, and a retry completes the remaining steps. It does not claim rollback of published packages.
+
+Both delivery workflows share the same concurrency group. Website-only retries preserve package evidence for the same source; npm delivery may upgrade a source preview to a verified package-backed release. Do not interpret a website-only success as an npm release.
 
 Check `Delivery / npm + preview`, the run summary and live `preview-version.json`. After the first public release, separately verify an anonymous consumer install; source-only tests are insufficient.

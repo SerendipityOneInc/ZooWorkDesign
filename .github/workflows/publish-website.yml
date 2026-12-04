@@ -1,0 +1,78 @@
+name: Publish website
+
+on:
+  workflow_run:
+    workflows: [Verify packages and preview]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Latest successful Verify run for the current main commit'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+
+# Share the deployment queue with npm delivery; neither may overwrite the other mid-run.
+concurrency:
+  group: design-system-npm-and-preview
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  website:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: https://serendipityoneinc.github.io/ZooWorkDesign/
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DELIVERY_RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+    steps:
+      # Always run reviewed default-branch scripts, including manual recovery.
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Resolve successful current main build
+        id: source
+        run: node scripts/deliver.mjs website-resolve
+      - name: Download verified package evidence and website
+        if: steps.source.outputs.eligible == 'true'
+        env:
+          SOURCE_RUN: ${{ steps.source.outputs.run_id }}
+        run: |
+          gh run download "$SOURCE_RUN" --repo SerendipityOneInc/ZooWorkDesign --name npm-packages --dir artifacts
+          gh run download "$SOURCE_RUN" --repo SerendipityOneInc/ZooWorkDesign --name design-system-preview-pages --dir preview-output
+      - name: Validate source and prepare website without publishing npm
+        id: prepared
+        if: steps.source.outputs.eligible == 'true'
+        run: node scripts/deliver.mjs website-stage
+      - name: Upload verified Pages output
+        if: steps.prepared.outputs.replace_preview == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          name: github-pages-website-${{ github.run_attempt }}
+          path: preview-output
+      - name: Deploy website
+        if: steps.prepared.outputs.replace_preview == 'true'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-website-${{ github.run_attempt }}
+      - name: Verify live website provenance
+        if: steps.source.outputs.eligible == 'true'
+        run: node scripts/deliver.mjs website-finalize

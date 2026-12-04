@@ -65,6 +65,22 @@ export function deliveryPlan(previous, next) {
   const replacePreview = !superseded(previous, next);
   return { publish: replacePreview || next.event === 'push', replacePreview };
 }
+export function websitePlan(previous, next) {
+  assert.equal(next.event, 'push', 'The website only deploys verified main builds');
+  assert.ok(!next.pullRequest, 'PR previews are not website releases');
+  if (superseded(previous?.delivery, next)) return { replacePreview: false, reason: 'A newer preview is already live' };
+  const sameBuild = previous?.sourceCommit === next.sourceCommit &&
+    String(previous?.delivery?.runId) === String(next.runId);
+  // A website-only retry must not erase the package verification recorded by npm delivery.
+  if (sameBuild && previous?.packages?.length) return { replacePreview: false, reason: 'This source already has a package-backed preview' };
+  return { replacePreview: true, reason: 'Deploy the verified source preview' };
+}
+export function matchesWebsitePreview(page, { delivery, packages }) {
+  return Boolean(page && page.publication === 'source-preview' && !page.packages &&
+    page.version === packages[0].version && page.chatUiVersion === packages[1].version &&
+    page.sourceCommit === delivery.sourceCommit &&
+    ['runId', 'runAttempt', 'headCommit', 'sourceCommit'].every(key => page.delivery?.[key] === delivery[key]));
+}
 export function promotionTags(item, source, replacePreview) {
   return [...new Set([item.tag, ...(replacePreview ? ['preview', ...(source.pullRequest ? [`pr-${source.pullRequest}`] : [])] : [])])];
 }
