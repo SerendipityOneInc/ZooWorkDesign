@@ -2,7 +2,7 @@
 
 为工具和 Agent 搭建清晰、美观、符合直觉的 React Web 界面。
 
-[English](README.md) · [效果预览](https://lynn-srp.github.io/zoowork-design-system-preview/) · [快速开始](docs/QUICK_START.md) · [20 个常用组件](docs/COMPONENTS.md) · [接入指南](docs/CONSUMING.md)
+[English](README.md) · [效果预览](docs/PREVIEW.md) · [快速开始](docs/QUICK_START.md) · [20 个常用组件](docs/COMPONENTS.md) · [接入指南](docs/CONSUMING.md)
 
 ![ZooWorkDesign 组件与主题](docs/assets/readme-hero.png)
 

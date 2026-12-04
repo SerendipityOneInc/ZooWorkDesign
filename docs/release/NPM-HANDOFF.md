@@ -2,6 +2,8 @@
 
 公开包为 `@zooclaw/zooworkdesign` 与 `@zooclaw/zooworkdesign-chat`。由发布维护者确认权限，并使用 Verify → 配套打包 → npm → Pages → 通道提升流程。
 
+官网可由独立的 **Publish website** 流程先行部署；它不发布 npm，也不代表两个包已可安装。两个流程共用部署队列，同一版本的官网重试会保留 npm 发布证据。
+
 ## 发布前
 
 1. 确认候选提交已经合并到 main，并通过最新的 Verify；包名、版本、许可证、资源范围和构建来源一致。
