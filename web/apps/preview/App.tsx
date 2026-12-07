@@ -15,6 +15,7 @@ import { CATALOG as NAV, CatalogContent } from './catalog'
 import { CatalogSearch } from './CatalogSearch'
 import { ChatReleaseBadge } from './ChatReleaseStatus'
 import { useCatalogNavigation } from './useCatalogNavigation'
+import { usePreviewTheme } from './usePreviewTheme'
 import { SelectionExamples } from './SelectionExamples'
 import { ChatComposerExamples } from './ChatComposerExamples'
 import { SliderExamples } from './SliderExamples'
@@ -632,14 +633,13 @@ export function App({ initialLocale }: { initialLocale?: PreviewLocale } = {}) {
 
 function PreviewApp() {
   const { t, locale } = usePreviewLocale()
-  const [dark, setDark] = useState(false)
+  const { dark, setAppearance } = usePreviewTheme()
   const [dialogOpen, setDialogOpen] = useState(false)
   const [agentScope, setAgentScope] = useState<'mine' | 'shared'>('mine')
   const [agentView, setAgentView] = useState<'grid' | 'list'>('list')
   const { activeSection, navigate, sidebarRef } = useCatalogNavigation()
   const setTheme = (next: boolean) => {
-    setDark(next)
-    document.documentElement.classList.toggle('dark', next)
+    setAppearance(next ? 'dark' : 'light')
   }
 
 

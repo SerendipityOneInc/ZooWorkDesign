@@ -22,13 +22,13 @@ export function ModelDegradationBanner({ variant, daysLeft, onUpgradeClick }: Mo
       <div
         data-testid="genclaw-degradation-banner"
         data-variant="degraded"
-        className="border-border text-foreground flex items-center gap-3 border-b bg-transparent px-3 py-2 text-xs"
+        className="border-border text-foreground flex flex-wrap items-center gap-3 border-b bg-transparent px-3 py-2 text-xs"
       >
         <span className="shrink-0 text-base" role="img" aria-label="brain">
           🧠
         </span>
-        <div className="flex min-w-0 flex-1 items-center gap-3">
-          <div className="flex shrink-0 items-center gap-1.5">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="font-semibold">{t('modelDegradation.degradedTitle')}</span>
             <span className="opacity-50">·</span>
             <span className="opacity-70">
@@ -81,7 +81,7 @@ export function ModelDegradationBanner({ variant, daysLeft, onUpgradeClick }: Mo
     <div
       data-testid="genclaw-degradation-banner"
       data-variant={variant}
-      className={`flex items-center justify-between gap-3 border-b px-4 py-2 text-sm ${variantClasses.container}`}
+      className={`flex flex-wrap items-center justify-between gap-3 border-b px-4 py-2 text-sm ${variantClasses.container}`}
     >
       <div className="flex items-center gap-2">
         <ExclamationTriangleIcon className="h-4 w-4 shrink-0" />

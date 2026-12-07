@@ -49,14 +49,14 @@ export function ConnectorProviderCard({
   return (
     <article
       className={cn(
-        'border-border bg-card flex min-h-32 items-stretch gap-4 rounded-2xl border p-5',
+        'border-border bg-card flex min-h-32 flex-wrap items-stretch gap-4 rounded-2xl border p-5',
         unavailable && 'opacity-70',
       )}
       data-theme-provider-card
     >
       <div className="bg-muted/30 flex size-14 shrink-0 items-center justify-center self-start rounded-xl">{logo}</div>
 
-      <div className="min-w-0 flex-1">
+      <div className="min-w-24 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <h2
             className={cn(

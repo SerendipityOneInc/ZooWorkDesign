@@ -4,7 +4,7 @@ import {
   DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Input, Label,
   PluginEmptyState, Segmented, Table, TableBody, TableCell, TableHead,
   TableHeader, TableRow, TooltipProvider, WorkspacePageHeader,
-  type AppearanceValue, type StateIllustrationVariant,
+  type StateIllustrationVariant,
 } from '@zooclaw/zooworkdesign'
 import {
   ArrowRightIcon, ArrowTopRightOnSquareIcon, CheckIcon, CreditCardIcon,
@@ -15,6 +15,7 @@ import { WorkspaceSwitcherExample } from './WorkspaceSwitcherExample'
 import { PreviewLocaleProvider, usePreviewLocale } from './locale'
 import { LanguageSelector } from './LanguageSelector'
 import { previewAsset } from './preview-assets'
+import { usePreviewTheme } from './usePreviewTheme'
 import './preview.css'
 import './brand-preview.css'
 import './patterns.css'
@@ -134,16 +135,9 @@ function DialogFrame({ mode, dark }: { mode: 'dialog' | 'amount'; dark: boolean 
 
 function ReviewPage() {
   const { t } = usePreviewLocale()
-  const [appearance, setAppearance] = useState<AppearanceValue>('light')
-  const [dark, setDark] = useState(false)
+  const { appearance, dark, setAppearance } = usePreviewTheme()
   const [active, setActive] = useState('overview')
   const [notice, setNotice] = useState('')
-  useEffect(() => {
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const apply = () => { const next = appearance === 'dark' || (appearance === 'system' && media.matches); document.documentElement.classList.toggle('dark', next); setDark(next) }
-    apply(); media.addEventListener('change', apply)
-    return () => media.removeEventListener('change', apply)
-  }, [appearance])
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
       const first = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]

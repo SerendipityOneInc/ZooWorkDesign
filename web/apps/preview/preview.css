@@ -304,6 +304,7 @@ body {
   line-height: 1.55;
 }
 .pv-demo { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+.pv-code { max-width: 100%; overflow-x: auto; }
 .pv-swatch-label { margin-top: 5px; color: var(--muted-foreground); font-size: 12px; }
 
 .pv-motion-grid {
@@ -483,7 +484,7 @@ body {
 .pv-button-lab-switch-row label { color: var(--foreground); font-size: 11px; font-weight: 600; }
 .pv-button-lab-switch-row span { color: var(--muted-foreground); font-size: 9px; line-height: 1.35; }
 
-.pv-button-docs { margin-top: 48px; }
+.pv-button-docs { margin-top: 48px; container: button-docs / inline-size; }
 .pv-button-subsection {
   display: grid;
   grid-template-columns: minmax(170px, 0.34fr) minmax(0, 1fr);
@@ -930,6 +931,10 @@ body {
   .pv-principle p { grid-column: 2; }
   .pv-button-lab-stage { min-height: 330px; padding: 16px; }
   .pv-button-lab-controls { padding: 16px; }
+}
+
+/* Account for the catalog sidebar when choosing the documentation layout. */
+@container button-docs (max-width: 800px) {
   .pv-button-subsection { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }
   .pv-button-subsection-heading,
   .pv-button-subsection > :not(.pv-button-subsection-heading) { grid-column: 1; }
@@ -945,7 +950,7 @@ body {
   .pv-button-composition-grid > div:nth-child(even),
   .pv-button-usage > div:first-child,
   .pv-button-usage > div:last-child { padding-right: 0; padding-left: 0; }
-  .pv-button-size-row { grid-template-columns: 58px minmax(170px, 1fr) 48px; }
+  .pv-button-size-row { grid-template-columns: 48px minmax(0, 1fr) 48px; }
   .pv-button-size-row small { display: none; }
 }
 

@@ -1,10 +1,10 @@
 # Component preview / 组件预览
 
-[Current UI preview](https://lynn-srp.github.io/zoowork-design-system-preview/) · [Source](https://github.com/SerendipityOneInc/ZooWorkDesign) · [Integration](CONSUMING.md) · [Figma](FIGMA.md)
+[Official website / 正式官网](https://serendipityoneinc.github.io/ZooWorkDesign/) · [Source](https://github.com/SerendipityOneInc/ZooWorkDesign) · [Integration](CONSUMING.md) · [Figma](FIGMA.md)
 
-The current preview link above serves a build of this public repository. Check its `preview-version.json` for the actual source commit; it may precede the latest main. For exact-source review, build this checkout or use its matching Verify artifact. This page is the shared preview entry point for the README, quick start and Figma kit.
+The official website above serves verified builds of this public repository. Check its [version metadata](https://serendipityoneinc.github.io/ZooWorkDesign/preview-version.json) for the actual source commit and build versions. For exact-source review, build this checkout or use its matching Verify artifact. This page is the shared preview entry point for the README, quick start and Figma kit.
 
-The official website is configured at `https://serendipityoneinc.github.io/ZooWorkDesign/`; its first deployment is pending. After **Publish website** succeeds and the live version metadata matches, make it the primary preview link on this page. Keep the working link above until that check passes.
+The earlier [preview site](https://lynn-srp.github.io/zoowork-design-system-preview/) is retained as a historical preview and may show older code. Use the official site for current releases.
 
 ## Website delivery, independent of npm
 
