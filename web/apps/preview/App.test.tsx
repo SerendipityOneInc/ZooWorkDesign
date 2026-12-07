@@ -2,8 +2,31 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
 import { App } from './App'
+import { HomePage } from './home/HomePage'
 
 describe('preview App', () => {
+  it('keeps the chosen color scheme when moving from the homepage into a new catalog document', () => {
+    localStorage.clear()
+    try {
+      const home = render(<HomePage initialLocale="en" />)
+      fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }))
+      home.unmount()
+      // A full navigation starts with a new document, without the old root class.
+      document.documentElement.classList.remove('dark')
+      const catalog = render(<App initialLocale="en" />)
+      expect(screen.getByRole('button', { name: 'Dark mode' })).toHaveAttribute('aria-pressed', 'true')
+      expect(document.documentElement).toHaveClass('dark')
+      fireEvent.click(screen.getByRole('button', { name: 'Light mode' }))
+      catalog.unmount()
+      render(<HomePage initialLocale="en" />)
+      expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument()
+      expect(document.documentElement).not.toHaveClass('dark')
+    } finally {
+      localStorage.clear()
+      document.documentElement.classList.remove('dark')
+    }
+  })
+
   it('switches themes with an icon-only segmented ButtonGroup', () => {
     render(<App />)
 

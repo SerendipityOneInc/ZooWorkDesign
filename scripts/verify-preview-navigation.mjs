@@ -71,12 +71,28 @@ try {
   await page.getByRole('button', { name: 'EN — English. Switch to Chinese (Simplified).' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('让好想法');
   await page.getByRole('button', { name: 'ZH — 简体中文。切换为英文。' }).click();
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto(new URL('?view=components&lang=en', url).href, { waitUntil: 'networkidle' });
+  await expect(page.getByRole('button', { name: 'Dark mode', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  for (const locale of ['en', 'zh']) {
+    if (locale === 'zh') await page.goto(new URL('?view=components&lang=zh', url).href, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 390, 768, 1024]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Catalog (${locale}) must fit ${width}px, including code examples outside the current section`);
+    }
+  }
+  await page.goto(new URL('?view=components&lang=en', url).href, { waitUntil: 'networkidle' });
+  await page.setViewportSize({ width: 1440, height: 1000 });
   assert.equal(await page.evaluate(() => window.scrollY), 0, 'Opening the catalog without a hash must start at the top');
   await expect(page.locator('.pv-side a[href="#purpose"]')).toHaveAttribute('aria-current', 'location');
   assert.equal(await page.locator('.pv-side').evaluate(el => el.scrollTop), 0, 'The sidebar must also start at the top');
   await page.reload({ waitUntil: 'networkidle' });
+  await expect(page.locator('html')).toHaveClass(/dark/);
+  await page.getByRole('button', { name: 'Light mode', exact: true }).click();
   assert.equal(await page.evaluate(() => window.scrollY), 0, 'Reloading the initial view must remain at the top');
 
   const creditLink = page.getByRole('link', { name: 'Credits & licenses' });
@@ -208,7 +224,12 @@ try {
   // lose their language when the parent switches between Chinese and English.
   const overview = await context.newPage();
   overview.on('pageerror', error => errors.push(error.message));
+  await page.getByRole('button', { name: 'Dark mode', exact: true }).click();
   await overview.goto(new URL('?view=patterns&lang=zh', url).href, { waitUntil: 'networkidle' });
+  await expect(overview.locator('html')).toHaveClass(/dark/);
+  await overview.getByRole('button', { name: '切换浅色', exact: true }).click();
+  await overview.reload({ waitUntil: 'networkidle' });
+  await expect(overview.locator('html')).not.toHaveClass(/dark/);
   await expect(overview.getByRole('heading', { level: 1 })).toContainText('组件组合示例');
   const amountFrame = overview.frameLocator('iframe').nth(1);
   await expect(amountFrame.getByRole('textbox', { name: '输入金额', exact: true })).toBeVisible();

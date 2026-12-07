@@ -508,6 +508,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
+.pv-connector-gallery > div { min-width: 0; }
 .pv-connector-gallery h3 {
   font-size: 13px;
   margin: 0 0 10px;
@@ -726,4 +727,4 @@
 .pv-card-samples { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:24px; max-width:960px; }
 .pv-card-family { margin-top:32px; padding-top:32px; border-top:1px solid var(--border); }
 .pv-card-family > h3 { margin:0 0 8px; font-size:16px; font-weight:600; }
-.pv-card-family > .bv-note { margin:0 0 20px; }
+.pv-card-family > .bv-note { margin:0 0 20px; overflow-wrap:anywhere; }

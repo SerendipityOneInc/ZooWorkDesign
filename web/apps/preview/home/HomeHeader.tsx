@@ -6,11 +6,12 @@ import { GitHubLink } from '../GitHubLink'
 import { LanguageSelector } from '../LanguageSelector'
 import { SiteBrand } from '../SiteBrand'
 import { useChatCopy } from '../chat-ui/shared'
+import { usePreviewTheme } from '../usePreviewTheme'
 
 export function HomeHeader() {
   const { locale, c } = useChatCopy()
   const release = chatReleaseCopy(locale)
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
+  const { dark, setAppearance } = usePreviewTheme()
   const [mobileOpen, setMobileOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -55,7 +56,7 @@ export function HomeHeader() {
         </NavigationMenuItem>)}<NavigationMenuItem><NavigationMenuLink asChild><a className="home-nav-example" href="#examples">{c('Playground', '交互体验')}</a></NavigationMenuLink></NavigationMenuItem></NavigationMenuList>
       </NavigationMenu>
       <div className="home-header-actions">
-        <div className="home-header-utilities"><Button variant="ghost" size="icon-sm" onClick={() => { document.documentElement.classList.toggle('dark', !dark); setDark(!dark) }} aria-label={dark ? c('Switch to light mode', '切换为浅色模式') : c('Switch to dark mode', '切换为深色模式')}>{dark ? <SunIcon /> : <MoonIcon />}</Button><LanguageSelector /><GitHubLink /></div>
+        <div className="home-header-utilities"><Button variant="ghost" size="icon-sm" onClick={() => setAppearance(dark ? 'light' : 'dark')} aria-label={dark ? c('Switch to light mode', '切换为浅色模式') : c('Switch to dark mode', '切换为深色模式')}>{dark ? <SunIcon /> : <MoonIcon />}</Button><LanguageSelector /><GitHubLink /></div>
         <Button asChild className="home-header-cta"><a href="#get-started">{c('Get started', '开始使用')}<ArrowUpRightIcon /></a></Button>
         <Button ref={trigger} variant="ghost" size="icon-sm" className="home-menu-toggle" aria-label={c('Navigation menu', '导航菜单')} aria-expanded={mobileOpen} aria-controls="home-mobile-nav" onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <XMarkIcon /> : <Bars3Icon />}</Button>
       </div>
