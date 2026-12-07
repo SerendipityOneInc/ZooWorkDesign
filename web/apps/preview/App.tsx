@@ -2565,18 +2565,16 @@ function PreviewApp() {
                         <div className="pv-changelog-version">{t(entry.version)}</div>
                         <div className="pv-changelog-date">{t(entry.date)}</div>
                       </div>
-                      <div className="pv-changelog-links">
-                        {entry.pr ? (
+                      {(entry.pr || entry.revision) && <div className="pv-changelog-links">
+                        {entry.pr && (
                           <a href={entry.pr.href} target="_blank" rel="noreferrer">
                             {t(entry.pr.label)}
                           </a>
-                        ) : (
-                          <span>{t('PR pending')}</span>
                         )}
                         {entry.revision && <a href={entry.revision.href} target="_blank" rel="noreferrer">
                           {t(entry.revision.label)}
                         </a>}
-                      </div>
+                      </div>}
                     </header>
                     <div className="pv-changelog-groups">
                       {Object.entries(entry.changes).map(([category, items]) => (
