@@ -6,6 +6,8 @@
 
 预览使用公开源码构建，实际提交见 `preview-version.json`。源码、npm、官网与 Figma 分别记录交付状态；页面版本或 CI 成功不代表 npm 已发布。Figma 状态见[设计资源说明](../FIGMA.md)。
 
+官网可通过独立的 **Publish website** 流程部署最新 main 的已验收产物，无需 npm 发布权限；源码预览在版本文件中标记为 `source-preview`。正式入口与部署验收见[官网与预览说明](../PREVIEW.md)。
+
 ## Chat 接入行为
 
 | 场景 | 行为 |

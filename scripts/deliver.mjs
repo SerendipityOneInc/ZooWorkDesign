@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { currentSource, assertCurrentSource, deliveryPlan, promotionTags, matchesLivePreview, safeArchive, validateDelivery } from './delivery-model.mjs';
+import { currentSource, assertCurrentSource, deliveryPlan, promotionTags, matchesLivePreview, websitePlan, matchesWebsitePreview, safeArchive, validateDelivery } from './delivery-model.mjs';
 import { integrity, registry, validatePackage } from './release-utils.mjs';
 import { inspectStatic } from './static-preview.mjs';
 import { verifyRegistryTag } from './registry-verification.mjs';
@@ -44,17 +44,17 @@ async function status(source, state, description) {
     target_url: `https://github.com/${repository}/actions/runs/${process.env.GITHUB_RUN_ID}`,
   });
 }
-async function resolveSource() {
+async function resolveSource(websiteOnly = false) {
   assert.match(process.env.DELIVERY_RUN_ID ?? '', /^[1-9]\d*$/);
   const state = await sourceState(process.env.DELIVERY_RUN_ID);
-  const eligible = currentSource(state);
+  const eligible = currentSource(state) && (!websiteOnly || state.run.event === 'push');
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `eligible=${eligible}\nrun_id=${state.run.id}\n`);
   if (!eligible) { console.log('Skipping failed, foreign, closed or superseded source run.'); return; }
   const { run, pr } = state;
   const source = { event: run.event, pullRequest: pr?.number ?? null, runId: run.id, runNumber: run.run_number, runAttempt: run.run_attempt, headCommit: run.head_sha };
   mkdirSync(privateDir, { recursive: true });
   writeJson(resolve(privateDir, 'source.json'), source);
-  if (process.env.DELIVERY_EXECUTE === 'true') await status(source, 'pending', 'Checking versioned packages and fixed preview delivery');
+  if (!websiteOnly && process.env.DELIVERY_EXECUTE === 'true') await status(source, 'pending', 'Checking versioned packages and fixed preview delivery');
 }
 function inspectArtifacts() {
   const source = readJson(resolve(privateDir, 'source.json'));
@@ -97,6 +97,48 @@ async function registryPackage(item) {
   assert.ok(response.ok, `Published package lookup failed: ${item.name} HTTP ${response.status}`);
   const pkg = await response.json();
   assert.equal(pkg.dist.integrity, item.integrity, `Registry content differs: ${item.name}`);
+}
+async function stageWebsite(bundle) {
+  const { source, delivery, page } = bundle;
+  assert.equal(source.event, 'push', 'Website deployment requires a verified main push');
+  const pages = await github(`repos/${repository}/pages`);
+  assert.equal(new URL(pages.html_url).href, site);
+  assert.equal(pages.build_type, 'workflow', 'Enable GitHub Pages with GitHub Actions as its source');
+  const response = await fetch(`${site}preview-version.json?website=${source.runId}`, { cache: 'no-store' });
+  assert.ok(response.ok || response.status === 404, `Cannot inspect current public preview: HTTP ${response.status}`);
+  const plan = websitePlan(response.ok ? await response.json() : null, delivery);
+  writeJson(resolve(privateDir, 'website-plan.json'), plan);
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `replace_preview=${plan.replacePreview}\n`);
+  if (plan.replacePreview) {
+    // These versions identify the tested build, not an npm registry publication.
+    const { packages: _packages, ...sourcePage } = page;
+    writeJson(resolve(preview, 'preview-version.json'), { ...sourcePage, publication: 'source-preview' });
+  }
+  assertCurrentSource(await sourceState(source.runId), source);
+  console.log(plan.reason);
+}
+async function finalizeWebsite(bundle) {
+  const { source, delivery } = bundle;
+  assert.equal(source.event, 'push');
+  const plan = readJson(resolve(privateDir, 'website-plan.json'));
+  if (plan.replacePreview) {
+    let matched = false;
+    for (let attempt = 0; attempt < 40; attempt++) {
+      const response = await fetch(`${site}preview-version.json?website=${source.runId}-${source.runAttempt}-${attempt}`, { cache: 'no-store' });
+      if (response.ok) {
+        let live;
+        try { live = await response.json(); } catch { /* Wait for Pages propagation. */ }
+        if (matchesWebsitePreview(live, bundle)) { matched = true; break; }
+      }
+      if (attempt < 39) await new Promise(resolve => setTimeout(resolve, 15000));
+    }
+    assert.ok(matched, 'Pages did not serve the verified source preview within 10 minutes');
+    assert.ok((await fetch(site, { cache: 'no-store' })).ok, 'Public preview index is unavailable');
+  }
+  assertCurrentSource(await sourceState(source.runId), source);
+  const summary = `${plan.replacePreview ? 'Source website verified' : plan.reason}\n\nWebsite: ${site}\nSource: ${delivery.sourceCommit}\n\nNo npm packages or channels were published by this workflow.\n`;
+  console.log(summary);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, summary);
 }
 // Both phases run trusted default-branch code. Downloaded source artifacts are data only.
 async function stage(bundle) {
@@ -159,9 +201,9 @@ async function finalize(bundle) {
 let bundle;
 try {
   const command = process.argv[2];
-  if (command === 'resolve') await resolveSource();
+  if (command === 'resolve' || command === 'website-resolve') await resolveSource(command === 'website-resolve');
   else {
-    assert.ok(['validate', 'stage', 'finalize', 'failure'].includes(command));
+    assert.ok(['validate', 'stage', 'finalize', 'failure', 'website-stage', 'website-finalize'].includes(command));
     if (command === 'failure') {
       if (existsSync(resolve(privateDir, 'source.json'))) await status(readJson(resolve(privateDir, 'source.json')), 'failure', 'Delivery failed; inspect the workflow before retrying');
     } else {
@@ -170,6 +212,8 @@ try {
       console.log(`Verified delivery ${bundle.source.runId}: ${bundle.packages.map(item => item.version).join(', ')}`);
       if (command === 'stage') await stage(bundle);
       if (command === 'finalize') await finalize(bundle);
+      if (command === 'website-stage') await stageWebsite(bundle);
+      if (command === 'website-finalize') await finalizeWebsite(bundle);
     }
   }
 } catch (error) {
