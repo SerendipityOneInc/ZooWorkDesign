@@ -24,7 +24,7 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     changes: {
       added: [
         'Chat UI 包内补齐完整会话接入说明，并增加真实安装包的会话与选择器验收；稳定版发布仍待完成',
-        '公开发布 ZooWorkDesign 基础组件与 Chat Alpha，采用独立公开包名',
+        '开放 ZooWorkDesign 基础组件与 Chat UI 源码，采用独立公开包名',
         '新增面向工具和 Agent 构建者的首页，提供可交互示例、接入说明与组件目录入口',
         '提供 20 个常用组件示例、主题指南与可交互组件组合',
         '提供 Apache 2.0 代码许可、第三方署名及范围明确的 CC BY 4.0 原创素材',
@@ -37,6 +37,7 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
         '公开包与预览使用同次构建版本，安装无需组织权限',
       ],
       fixed: [
+        '更新待发布记录中的 Chat UI 状态，移除缺少关联链接时的 PR 待提交占位',
         '修复模型说明退场期间第一次 Esc 无法关闭选择器的问题',
         '修复 Chat UI 上传中发送、禁用附件绕过及只读编辑器修改事件，补齐正式版候选回归',
         '修复 Safari 下首页移动导航的 Esc 关闭与焦点返回',
