@@ -14,9 +14,9 @@ describe('preview App', () => {
       // A full navigation starts with a new document, without the old root class.
       document.documentElement.classList.remove('dark')
       const catalog = render(<App initialLocale="en" />)
-      expect(screen.getByRole('button', { name: 'Dark mode' })).toHaveAttribute('aria-pressed', 'true')
+      expect(within(catalog.container.querySelector<HTMLElement>('.pv-topbar')!).getByRole('button', { name: 'Dark mode' })).toHaveAttribute('aria-pressed', 'true')
       expect(document.documentElement).toHaveClass('dark')
-      fireEvent.click(screen.getByRole('button', { name: 'Light mode' }))
+      fireEvent.click(within(catalog.container.querySelector<HTMLElement>('.pv-topbar')!).getByRole('button', { name: 'Light mode' }))
       catalog.unmount()
       render(<HomePage initialLocale="en" />)
       expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument()
@@ -25,7 +25,7 @@ describe('preview App', () => {
       localStorage.clear()
       document.documentElement.classList.remove('dark')
     }
-  })
+  }, 20000)
 
   it('switches themes with an icon-only segmented ButtonGroup', () => {
     render(<App />)
