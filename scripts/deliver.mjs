@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { currentSource, assertCurrentSource, deliveryPlan, promotionTags, matchesLivePreview, websitePlan, matchesWebsitePreview, safeArchive, validateDelivery } from './delivery-model.mjs';
 import { integrity, registry, validatePackage } from './release-utils.mjs';
 import { inspectStatic } from './static-preview.mjs';
-import { verifyRegistryTag } from './registry-verification.mjs';
+import { verifyRegistryTag, waitForPublishedVersion } from './registry-verification.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const repository = 'SerendipityOneInc/ZooWorkDesign';
@@ -93,10 +93,7 @@ async function checkProvenance({ source, delivery }) {
   }
 }
 async function registryPackage(item) {
-  const response = await fetch(`${registry}/${encodeURIComponent(item.name)}/${encodeURIComponent(item.version)}`, { cache: 'no-store' });
-  assert.ok(response.ok, `Published package lookup failed: ${item.name} HTTP ${response.status}`);
-  const pkg = await response.json();
-  assert.equal(pkg.dist.integrity, item.integrity, `Registry content differs: ${item.name}`);
+  await waitForPublishedVersion(item);
 }
 async function stageWebsite(bundle) {
   const { source, delivery, page } = bundle;
@@ -187,6 +184,13 @@ async function finalize(bundle) {
       await verifyRegistryTag(item, tag);
     }
     await registryPackage(item);
+    // The staging tag only guards the window before promotion; drop it so tags do not pile up.
+    const staging = `delivery-${source.runId}-${source.runAttempt}`;
+    try {
+      execFileSync('npm', ['dist-tag', 'rm', item.name, staging, '--registry', registry], { cwd: resolve(root, 'web'), stdio: 'inherit' });
+    } catch {
+      console.log(`Warning: could not remove staging tag ${staging} from ${item.name}; channels are already promoted.`);
+    }
   }
   assertCurrentSource(await sourceState(source.runId), source);
   const result = replacePreview ? 'Public npm + preview ready' : 'Stable channels ready; newer PR preview preserved';
