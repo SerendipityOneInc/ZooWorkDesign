@@ -30,6 +30,7 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
         '提供 Apache 2.0 代码许可、第三方署名及范围明确的 CC BY 4.0 原创素材',
       ],
       changed: [
+        'npm 包改用 Trusted Publishing 发布并附带 provenance 来源证明，可在 npm 页面核对每个版本对应的源码提交与构建流程',
         '公开 npm 包名改为 @zoowork/design-system 与 @zoowork/chat-ui（发布到公开组织 zoowork）；基础包版本延续此前私有包的编号，从 3.0.61 之后继续递增',
         '账户与提及演示改用虚构身份，公开说明保留通用接入与发布信息',
         '补齐官网 Figma 资源与接入文档入口，统一预览和自动发布交接说明',

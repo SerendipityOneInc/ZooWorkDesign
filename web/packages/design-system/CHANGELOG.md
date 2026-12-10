@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- npm 包改用 Trusted Publishing 发布并附带 provenance 来源证明，可在 npm 页面核对每个版本对应的源码提交与构建流程。
+
 - 公开 npm 包名改为 `@zoowork/design-system` 与 `@zoowork/chat-ui`（发布到公开组织 zoowork）；基础包版本延续此前私有包的编号，从 3.0.61 之后继续递增。
 
 - 修复窄屏组件目录的长代码、按钮说明及连接卡片溢出问题；首页、组件目录和组合示例共用主题偏好，跳转和刷新后保持用户选择。
