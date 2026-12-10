@@ -3,7 +3,7 @@ import { XMarkIcon } from '@heroicons/react/24/outline'
 import {
   Button, Drawer, DrawerBody, DrawerClose, DrawerContent,
   DrawerDescription, DrawerHeader, DrawerTitle, DrawerTrigger,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/design-system'
 import { usePreviewLocale } from './locale'
 
 /** A mobile primitive demonstration, not a product settings screen. */

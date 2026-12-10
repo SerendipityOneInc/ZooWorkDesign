@@ -1,5 +1,5 @@
 {
-  "name": "@zooclaw/zooworkdesign-workspace",
+  "name": "@zoowork/workspace",
   "private": true,
   "packageManager": "pnpm@10.26.2",
   "engines": {
@@ -7,10 +7,10 @@
     "pnpm": ">=10"
   },
   "scripts": {
-    "build": "pnpm --filter @zooclaw/zooworkdesign build && pnpm --filter @zooclaw/zooworkdesign-chat build",
-    "build:preview": "pnpm --filter @zooclaw/zooworkdesign-preview build",
+    "build": "pnpm --filter @zoowork/design-system build && pnpm --filter @zoowork/chat-ui build",
+    "build:preview": "pnpm --filter @zoowork/preview build",
     "build:preview:pages": "node ../scripts/build-pages-preview.mjs",
-    "dev": "pnpm build && pnpm --filter @zooclaw/zooworkdesign-preview dev",
+    "dev": "pnpm build && pnpm --filter @zoowork/preview dev",
     "typecheck": "pnpm -r run tsc",
     "lint": "pnpm -r run lint",
     "test": "pnpm -r run test",

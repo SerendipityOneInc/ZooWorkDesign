@@ -1,7 +1,7 @@
 import { ProductNavIcon as AnimatedNavIcon } from '../../packages/design-system/src/product-patterns/product-nav-icon'
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { Input, NativeSelect, sourceAssets, StateIllustration, PluginEmptyState, Button } from '@zooclaw/zooworkdesign'
+import { Input, NativeSelect, sourceAssets, StateIllustration, PluginEmptyState, Button } from '@zoowork/design-system'
 import { sourceIcons } from './source-icon-catalog'
 import { usePreviewLocale } from './locale'
 

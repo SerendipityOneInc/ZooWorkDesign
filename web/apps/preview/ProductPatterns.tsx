@@ -1,6 +1,6 @@
 import { usePreviewLocale } from './locale'
 import { useEffect, useRef, useState } from 'react'
-import { ConnectorProviderCard, ConnectorToolbar, NativeSelect, type ConnectorAction, type ConnectorProviderState } from '@zooclaw/zooworkdesign'
+import { ConnectorProviderCard, ConnectorToolbar, NativeSelect, type ConnectorAction, type ConnectorProviderState } from '@zoowork/design-system'
 import { AgentNavigationExample, PrimaryNavigationExample, SettingsNavigationExample } from './NavigationExamples'
 import { WorkspaceSwitcherExample } from './WorkspaceSwitcherExample'
 

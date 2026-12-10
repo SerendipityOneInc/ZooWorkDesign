@@ -1,4 +1,4 @@
-import { ComposerAttachButton, ComposerSendButton, ComposerStopButton } from '@zooclaw/zooworkdesign'
+import { ComposerAttachButton, ComposerSendButton, ComposerStopButton } from '@zoowork/design-system'
 import type React from 'react'
 
 import type {

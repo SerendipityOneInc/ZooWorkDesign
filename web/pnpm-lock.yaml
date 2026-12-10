@@ -51,12 +51,12 @@ importers:
       '@heroicons/react':
         specifier: ^2.2.0
         version: 2.2.0(react@19.2.7)
-      '@zooclaw/zooworkdesign':
-        specifier: workspace:*
-        version: link:../../packages/design-system
-      '@zooclaw/zooworkdesign-chat':
+      '@zoowork/chat-ui':
         specifier: workspace:*
         version: link:../../packages/chat-ui
+      '@zoowork/design-system':
+        specifier: workspace:*
+        version: link:../../packages/design-system
       motion:
         specifier: ^12.40.0
         version: 12.43.0(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
@@ -121,7 +121,7 @@ importers:
       '@heroicons/react':
         specifier: ^2.2.0
         version: 2.2.0(react@19.2.7)
-      '@zooclaw/zooworkdesign':
+      '@zoowork/design-system':
         specifier: workspace:*
         version: link:../design-system
       clsx:

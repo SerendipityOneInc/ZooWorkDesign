@@ -2,7 +2,7 @@
 
 import { useEffect, useImperativeHandle, useLayoutEffect } from 'react'
 import type { HTMLAttributes } from 'react'
-import type { MentionReference, MentionsValue } from '@zooclaw/zooworkdesign'
+import type { MentionReference, MentionsValue } from '@zoowork/design-system'
 import { decorateEditorMentions, readEditorMentions } from './mention-dom'
 
 import type { ChatUiFileReferenceIconFactory } from '../../types'

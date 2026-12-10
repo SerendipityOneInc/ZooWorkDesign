@@ -24,8 +24,8 @@ import {
   DevicePhoneMobileIcon,
   CheckBadgeIcon,
 } from '@heroicons/react/24/outline'
-import { ProductNavIcon as AnimatedNavIcon } from '@zooclaw/zooworkdesign'
-import { PrimaryNavAgentIcon as SideNavAgentIcon } from '@zooclaw/zooworkdesign'
+import { ProductNavIcon as AnimatedNavIcon } from '@zoowork/design-system'
+import { PrimaryNavAgentIcon as SideNavAgentIcon } from '@zoowork/design-system'
 import {
   Button,
   PrimaryNavigation,
@@ -46,7 +46,7 @@ import {
   Tooltip,
   TooltipTrigger,
   TooltipContent,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/design-system'
 
 const MotionSecondaryNavItem = motion.create(SecondaryNavItem)
 const agents = [

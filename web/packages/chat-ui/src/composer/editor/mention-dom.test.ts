@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest'
-import type { MentionReference } from '@zooclaw/zooworkdesign'
+import type { MentionReference } from '@zoowork/design-system'
 import { decorateEditorMentions, editorSelection, readEditorMentions, setEditorSelection } from './mention-dom'
 import { editorToMarkdown, renderMarkdownIntoEditor } from './markdown-dom'
 

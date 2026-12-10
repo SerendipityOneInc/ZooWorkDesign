@@ -1,15 +1,15 @@
-# @zooclaw/zooworkdesign-chat
+# @zoowork/chat-ui
 
 **Ready · 1.0 稳定版源码**。Chat UI 的功能、真实安装包和设计呈现已完成验收，源码基线为 `1.0.0`。正式构建使用 `latest`；PR 候选使用 `preview`，不会占用稳定渠道。公开 npm 首发仍由发布负责人完成；当前可从源码打包接入，不把源码 Ready 等同于 npm 已发布。
 
 ZooWork 聊天输入、Mention、消息、附件、活动状态、选择器和交互卡片。与设计系统共享基础组件，宿主注入业务数据和操作。
 
-需要 React/React DOM >=19.2.7、Tailwind CSS 4 和 `@zooclaw/zooworkdesign`。
+需要 React/React DOM >=19.2.7、Tailwind CSS 4 和 `@zoowork/design-system`。
 
 ```css
 @import 'tailwindcss';
-@import '@zooclaw/zooworkdesign/tailwind.css';
-@import '@zooclaw/zooworkdesign-chat/tailwind.css';
+@import '@zoowork/design-system/tailwind.css';
+@import '@zoowork/chat-ui/tailwind.css';
 ```
 
 通过 `ChatUiProvider` 注入翻译和渲染能力。`ChatComposer` 的 `onSubmit` 由宿主连接真实消息接口。
@@ -22,7 +22,7 @@ ZooWork 聊天输入、Mention、消息、附件、活动状态、选择器和�
 'use client'
 
 import { useRef, useState } from 'react'
-import { ChatComposer, ChatShell, ChatThread, ChatUiProvider, type ChatUiMessage } from '@zooclaw/zooworkdesign-chat'
+import { ChatComposer, ChatShell, ChatThread, ChatUiProvider, type ChatUiMessage } from '@zoowork/chat-ui'
 
 export function Conversation() {
   const sequence = useRef(0)
@@ -102,7 +102,7 @@ export function Conversation() {
 
 在 `ChatComposer.toolbarEndAction` 中放入这个选择器即可用于聊天工具栏。Max 效果与减少动态效果适配已包含在共享组件中，无需宿主复制样式。
 
-单独使用滑块时，从 `@zooclaw/zooworkdesign` 导入 `EffortSlider`，无需安装或渲染聊天面板。直接展示 `ComposerEffortPanel` 时可省略 `onBack` 并设 `autoFocus={false}`；点击打开的弹出面板仍可自动聚焦。
+单独使用滑块时，从 `@zoowork/design-system` 导入 `EffortSlider`，无需安装或渲染聊天面板。直接展示 `ComposerEffortPanel` 时可省略 `onBack` 并设 `autoFocus={false}`；点击打开的弹出面板仍可自动聚焦。
 
 ## 组件范围
 

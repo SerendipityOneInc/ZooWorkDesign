@@ -20,7 +20,7 @@ import {
   ItemGroup,
   ScrollArea,
   Spinner,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/design-system'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 

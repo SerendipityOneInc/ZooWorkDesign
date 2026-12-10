@@ -21,7 +21,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Button } from '@zooclaw/zooworkdesign'
+import { Button } from '@zoowork/design-system'
 
 export function ButtonExample() {
   const [saved, setSaved] = useState(false)
@@ -44,7 +44,7 @@ export function ButtonExample() {
 'use client'
 
 import { useState } from 'react'
-import { Input, Label } from '@zooclaw/zooworkdesign'
+import { Input, Label } from '@zoowork/design-system'
 
 export function InputExample() {
   const [value, setValue] = useState('')
@@ -70,7 +70,7 @@ export function InputExample() {
 'use client'
 
 import { useState } from 'react'
-import { Textarea, Label } from '@zooclaw/zooworkdesign'
+import { Textarea, Label } from '@zoowork/design-system'
 
 export function TextareaExample() {
   const [value, setValue] = useState('')
@@ -92,7 +92,7 @@ export function TextareaExample() {
 ```tsx
 'use client'
 
-import { Label, Input } from '@zooclaw/zooworkdesign'
+import { Label, Input } from '@zoowork/design-system'
 
 export function LabelExample() {
   return <div><Label htmlFor="example-email">Contact email</Label>
@@ -114,7 +114,7 @@ export function LabelExample() {
 'use client'
 
 import { useState } from 'react'
-import { Checkbox, Label } from '@zooclaw/zooworkdesign'
+import { Checkbox, Label } from '@zoowork/design-system'
 
 export function CheckboxExample() {
   const [checked, setChecked] = useState(false)
@@ -138,7 +138,7 @@ export function CheckboxExample() {
 'use client'
 
 import { useState } from 'react'
-import { Switch, Label } from '@zooclaw/zooworkdesign'
+import { Switch, Label } from '@zoowork/design-system'
 
 export function SwitchExample() {
   const [checked, setChecked] = useState(false)
@@ -162,7 +162,7 @@ export function SwitchExample() {
 'use client'
 
 import { useState } from 'react'
-import { RadioGroup, RadioGroupItem, Label } from '@zooclaw/zooworkdesign'
+import { RadioGroup, RadioGroupItem, Label } from '@zoowork/design-system'
 
 export function RadioGroupExample() {
   const [value, setValue] = useState('daily')
@@ -186,7 +186,7 @@ export function RadioGroupExample() {
 'use client'
 
 import { useState } from 'react'
-import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem, Label } from '@zooclaw/zooworkdesign'
+import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem, Label } from '@zoowork/design-system'
 
 export function SelectExample() {
   const [value, setValue] = useState('viewer')
@@ -212,7 +212,7 @@ export function SelectExample() {
 'use client'
 
 import { useState } from 'react'
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose, Button, Label, Input } from '@zooclaw/zooworkdesign'
+import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose, Button, Label, Input } from '@zoowork/design-system'
 
 export function DialogExample() {
   const [open, setOpen] = useState(false)
@@ -240,7 +240,7 @@ export function DialogExample() {
 'use client'
 
 import { useState } from 'react'
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Button } from '@zooclaw/zooworkdesign'
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, Button } from '@zoowork/design-system'
 
 export function DropdownMenuExample() {
   const [action, setAction] = useState('No action selected')
@@ -263,7 +263,7 @@ export function DropdownMenuExample() {
 ```tsx
 'use client'
 
-import { Tooltip, TooltipTrigger, TooltipContent, Button } from '@zooclaw/zooworkdesign'
+import { Tooltip, TooltipTrigger, TooltipContent, Button } from '@zoowork/design-system'
 
 export function TooltipExample() {
   return <Tooltip><TooltipTrigger asChild><Button type="button" variant="outline">Preview help</Button></TooltipTrigger>
@@ -284,7 +284,7 @@ export function TooltipExample() {
 ```tsx
 'use client'
 
-import { Popover, PopoverTrigger, PopoverContent, Button, Label, Input } from '@zooclaw/zooworkdesign'
+import { Popover, PopoverTrigger, PopoverContent, Button, Label, Input } from '@zoowork/design-system'
 
 export function PopoverExample() {
   return <Popover><PopoverTrigger asChild><Button type="button" variant="outline">Example filters</Button></PopoverTrigger>
@@ -306,7 +306,7 @@ export function PopoverExample() {
 'use client'
 
 import { useState } from 'react'
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@zooclaw/zooworkdesign'
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@zoowork/design-system'
 
 export function TabsExample() {
   const [value, setValue] = useState('design')
@@ -329,7 +329,7 @@ export function TabsExample() {
 ```tsx
 'use client'
 
-import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@zooclaw/zooworkdesign'
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@zoowork/design-system'
 
 export function AccordionExample() {
   return <Accordion type="single" collapsible defaultValue="install">
@@ -352,7 +352,7 @@ export function AccordionExample() {
 ```tsx
 'use client'
 
-import { Card, CardHeader, CardTitle, CardContent } from '@zooclaw/zooworkdesign'
+import { Card, CardHeader, CardTitle, CardContent } from '@zoowork/design-system'
 
 export function CardExample() {
   return <Card size="sm"><CardHeader><CardTitle>Example project</CardTitle></CardHeader>
@@ -373,7 +373,7 @@ export function CardExample() {
 ```tsx
 'use client'
 
-import { Avatar, AvatarFallback } from '@zooclaw/zooworkdesign'
+import { Avatar, AvatarFallback } from '@zoowork/design-system'
 
 export function AvatarExample() {
   return <Avatar size="lg" aria-label="Example user"><AvatarFallback>EX</AvatarFallback></Avatar>
@@ -392,7 +392,7 @@ export function AvatarExample() {
 ```tsx
 'use client'
 
-import { Badge } from '@zooclaw/zooworkdesign'
+import { Badge } from '@zoowork/design-system'
 
 export function BadgeExample() {
   return <Badge variant="success">Ready</Badge>
@@ -411,7 +411,7 @@ export function BadgeExample() {
 ```tsx
 'use client'
 
-import { Alert, AlertTitle, AlertDescription } from '@zooclaw/zooworkdesign'
+import { Alert, AlertTitle, AlertDescription } from '@zoowork/design-system'
 
 export function AlertExample() {
   return <Alert status="info"><AlertTitle>Example information</AlertTitle><AlertDescription>Your changes stay in this demo.</AlertDescription></Alert>
@@ -431,7 +431,7 @@ export function AlertExample() {
 'use client'
 
 import { useState } from 'react'
-import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent, Button } from '@zooclaw/zooworkdesign'
+import { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent, Button } from '@zoowork/design-system'
 
 export function EmptyExample() {
   const [created, setCreated] = useState(false)
@@ -454,7 +454,7 @@ export function EmptyExample() {
 ```tsx
 'use client'
 
-import { Separator } from '@zooclaw/zooworkdesign'
+import { Separator } from '@zoowork/design-system'
 
 export function SeparatorExample() {
   return <div><p>Project details</p><Separator /><p>Project activity</p></div>

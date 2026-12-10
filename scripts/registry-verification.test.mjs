@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { verifyRegistryTag } from './registry-verification.mjs';
 
-const item = { name: '@zooclaw/zooworkdesign-chat', version: '0.1.0-alpha.54' };
+const item = { name: '@zoowork/chat-ui', version: '0.1.0-alpha.54' };
 const options = { attempts: 3, intervalMs: 0, log: () => {} };
 
 test('tag verification tolerates a stale read after a successful promotion', async () => {
@@ -22,7 +22,7 @@ test('a tag that never reaches the verified version fails with actionable contex
       return Response.json({ preview: '0.1.0-alpha.52' });
     },
   }), error => {
-    assert.match(error.message, /@zooclaw\/zooworkdesign-chat/);
+    assert.match(error.message, /@zoowork\/chat-ui/);
     assert.match(error.message, /preview/);
     assert.match(error.message, /0\.1\.0-alpha\.54/);
     assert.match(error.message, /0\.1\.0-alpha\.52/);
@@ -52,7 +52,7 @@ test('successful tag reads request fresh metadata and stop without unnecessary p
     ...options,
     fetchImpl: async (url, request) => {
       calls++;
-      assert.equal(new URL(url).pathname, '/-/package/%40zooclaw%2Fzooworkdesign-chat/dist-tags');
+      assert.equal(new URL(url).pathname, '/-/package/%40zoowork%2Fchat-ui/dist-tags');
       assert.equal(request.cache, 'no-store');
       assert.equal(request.headers['Cache-Control'], 'no-cache');
       assert.ok(request.signal instanceof AbortSignal);

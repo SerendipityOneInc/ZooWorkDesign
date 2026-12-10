@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import { Alert, AlertAction, AlertDescription, AlertTitle, Button, GlobalAlert, NativeSelect,
-  type AlertStatus, type GlobalAlertPlacement } from '@zooclaw/zooworkdesign'
+  type AlertStatus, type GlobalAlertPlacement } from '@zoowork/design-system'
 import { usePreviewLocale } from './locale'
 
 function useCopy() {

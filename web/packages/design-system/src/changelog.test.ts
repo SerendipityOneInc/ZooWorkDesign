@@ -15,7 +15,7 @@ describe('ZooWorkDesign public release history', () => {
   it('matches the installed package version and includes public distribution notes', () => {
     expect(packageJson.version).toBe(DESIGN_SYSTEM_VERSION)
     expect(markdown).toContain('## Unreleased')
-    expect(markdown).toContain('@zooclaw/zooworkdesign')
+    expect(markdown).toContain('@zoowork/design-system')
     expect(CHANGELOG_ENTRIES[0].version).toBe('Unreleased')
     expect(CHANGELOG_ENTRIES[0].changes.added?.join(' ')).toContain('公开包名')
   })

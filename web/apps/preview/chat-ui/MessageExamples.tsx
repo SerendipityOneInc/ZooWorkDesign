@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Avatar, AvatarFallback, Segmented } from '@zooclaw/zooworkdesign'
+import { Avatar, AvatarFallback, Segmented } from '@zoowork/design-system'
 import { AssistantMessage, UserMessage, type AttachmentView } from './source'
 import { ChatExample, ChatSection, demoAgentImage, useChatCopy } from './shared'
 import { AttachmentPreviewDialog, PreviewAttachments, previewCsv, previewImage, previewReport } from './PreviewAttachments'

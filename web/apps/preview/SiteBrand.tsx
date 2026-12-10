@@ -1,4 +1,4 @@
-import { BRAND_ASSETS } from '@zooclaw/zooworkdesign'
+import { BRAND_ASSETS } from '@zoowork/design-system'
 
 /** Public site identity; package and legal names remain unchanged. */
 export function SiteBrand() {

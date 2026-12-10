@@ -9,7 +9,7 @@ import {
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/design-system'
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 
 const MAX_VISIBLE_SKILL_ROWS = 4.5

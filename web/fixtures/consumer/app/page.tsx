@@ -1,4 +1,4 @@
-import { Button, DESIGN_SYSTEM_VERSION } from '@zooclaw/zooworkdesign'
+import { Button, DESIGN_SYSTEM_VERSION } from '@zoowork/design-system'
 import Demo from './demo'
 
 // A server component imports the public barrel without a blanket use-client wrapper.

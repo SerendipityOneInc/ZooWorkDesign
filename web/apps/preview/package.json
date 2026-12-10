@@ -1,5 +1,5 @@
 {
-  "name": "@zooclaw/zooworkdesign-preview",
+  "name": "@zoowork/preview",
   "version": "2.1.0",
   "private": true,
   "type": "module",
@@ -12,8 +12,8 @@
     "lint": "eslint . --max-warnings=0"
   },
   "dependencies": {
-    "@zooclaw/zooworkdesign": "workspace:*",
-    "@zooclaw/zooworkdesign-chat": "workspace:*",
+    "@zoowork/design-system": "workspace:*",
+    "@zoowork/chat-ui": "workspace:*",
     "@heroicons/react": "^2.2.0",
     "react": "19.2.7",
     "react-dom": "19.2.7",

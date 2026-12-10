@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "auditDate": "2026-12-03",
   "sourceCommit": "29e7d25d754c2f6a7a88f0da6c56eb7903b2c286",
-  "lockSha256": "9e0e6b0177870a9e2c9136924bb6e617927111457e671756b10bc1d13dbc8608",
+  "lockSha256": "67a6cec0a290065bc1c760575ba937b3d7ae22abb522d9f247878484d1e82295",
   "records": [
     {
       "name": "@floating-ui/core",
@@ -3043,6 +3043,6 @@
       "note": "Development lint/test dependency security maintenance: GHSA-ghv9-86vm-4v8m, GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 and GHSA-37g9-w4hg-h9qr. cross-spawn 7.1.2 includes Windows follow-up fixes; its exact-version minimumReleaseAge exception can be removed after 2026-12-06 03:57 UTC. Licenses remain MIT (cross-spawn/ws) and BlueOak-1.0.0 (minimatch); original source/font audit baseline remains in sourceCommit."
     }
   ],
-  "packageName": "@zooclaw/zooworkdesign",
+  "packageName": "@zoowork/design-system",
   "copiedSourcesLocation": "this package"
 }

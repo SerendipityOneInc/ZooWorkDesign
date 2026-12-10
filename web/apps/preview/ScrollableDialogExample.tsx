@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { Button, Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Input, Label } from '@zooclaw/zooworkdesign'
+import { Button, Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, Input, Label } from '@zoowork/design-system'
 import { usePreviewLocale } from './locale'
 
 /** Exercises the exported dialog scroll contract without any application APIs. */

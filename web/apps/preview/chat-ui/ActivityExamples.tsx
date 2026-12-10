@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, Segmented, Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@zooclaw/zooworkdesign'
+import { Button, Segmented, Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from '@zoowork/design-system'
 import { ActionTooltip, ChatActivity, ClawSpinner, NeutralChatActivityIcon, UserMessage, LoadingDots, ModelDegradationBanner, ToolGroup, type ToolStep } from './source'
 import { ChatExample, ChatSection, demoAgentImage, useChatCopy } from './shared'
 import { CHAT_UI_COMPONENTS } from './registry'
