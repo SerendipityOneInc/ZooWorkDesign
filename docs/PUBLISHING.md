@@ -1,6 +1,6 @@
 # Public package and preview delivery
 
-This repository publishes only `@zooclaw/zooworkdesign` and `@zooclaw/zooworkdesign-chat` to npmjs.org with `access: public`. It never changes the visibility or contents of the separate legacy private packages.
+This repository publishes only `@zoowork/zooworkdesign` and `@zoowork/zooworkdesign-chat` to npmjs.org with `access: public`. It never changes the visibility or contents of the separate legacy private packages.
 
 ## Publication responsibility
 
@@ -11,7 +11,7 @@ The automatic Verify → paired packages → preview → channel promotion flow 
 ## Maintainer setup
 
 1. Enable GitHub Pages for this repository, with **GitHub Actions** as the build source and the `github-pages` environment.
-2. Provide `NPM_TOKEN` through repository or organization GitHub Actions Secrets, with permission to publish both target packages. If using an organization secret, make it available to this repository. Keep account-specific access and approval records in private maintainer channels. Do not copy local session credentials into source, logs or messages.
+2. Provide `NPM_TOKEN` through repository or organization GitHub Actions Secrets, with permission to create and publish both target packages in the `@zoowork` npm organization. If using an organization secret, make it available to this repository. Keep account-specific access and approval records in private maintainer channels. Do not copy local session credentials into source, logs or messages.
 3. The workflow has Pages/OIDC deployment permissions and uses official `upload-pages-artifact` / `deploy-pages` actions. No separate preview repository token is required. See [GitHub's workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
 ## Verification and delivery
@@ -29,7 +29,7 @@ Both stable foundations and Chat use `latest`; same-repository PRs use `preview`
 
 ## Recovery
 
-Use the existing `publish-npm.yml` workflow dispatch with a successful current Verify run ID. `dry_run=true` only validates artifacts; it does not verify publishing credentials. An execution reuses the same artifacts and skips a published version only if integrity is identical. Never overwrite a version with different contents.
+Use the existing `publish-npm.yml` workflow dispatch with a successful current Verify run ID. After a package-scope migration, use a Verify run from the merged migration or later main; artifacts built for the earlier scope cannot be reused under the new names. `dry_run=true` only validates artifacts; it does not verify publishing credentials. An execution reuses the same artifacts and skips a published version only if integrity is identical. Never overwrite a version with different contents.
 
 Registry tag reads have bounded retries. Permission errors and persistent mismatches still fail. npm and Pages are separate services: a failed deployment may leave staged npm versions, and a retry completes the remaining steps. It does not claim rollback of published packages.
 

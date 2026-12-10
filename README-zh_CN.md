@@ -22,7 +22,7 @@ pnpm build
 pnpm pack:release
 ```
 
-包文件及准确名称在仓库根目录 `artifacts/release.json` 中。按[源码打包接入](docs/CONSUMING.md#源码打包接入当前可用)安装到自己的项目。拟公开包名为 `@zooclaw/zooworkdesign` 和 `@zooclaw/zooworkdesign-chat`；正式公告前不要假设 `latest` 已可安装。
+包文件及准确名称在仓库根目录 `artifacts/release.json` 中。按[源码打包接入](docs/CONSUMING.md#源码打包接入当前可用)安装到自己的项目。拟公开包名为 `@zoowork/zooworkdesign` 和 `@zoowork/zooworkdesign-chat`；正式公告前不要假设 `latest` 已可安装。
 
 在全局 CSS 导入 Tailwind、基础库 `tailwind.css` 和 `brand.css`，在 HTML 根节点设置 `data-brand-theme="paper-focus"`；深色增加 `dark` 类。完整配置、Vite、Next.js 和可运行代码见[接入指南](docs/CONSUMING.md)。
 

@@ -1,6 +1,6 @@
 # 3.0 候选版迁移
 
-此候选版清理首版公开素材，并把产品账号从通用营销组件中移出。这会改变已有资源路径与默认行为，因此基础包版本基线改为 **3.0.0**，不是 2.x 补丁。公开分发采用新包名 `@zooclaw/zooworkdesign` 与 `@zooclaw/zooworkdesign-chat`。既有私有包及历史版本不变；素材迁移时的 Chat Alpha 已完成后续验收，当前源码基线为 1.0.0，公开发布状态见[首发验收](release/READINESS.md)。
+此候选版清理首版公开素材，并把产品账号从通用营销组件中移出。这会改变已有资源路径与默认行为，因此基础包版本基线改为 **3.0.0**，不是 2.x 补丁。公开分发采用新包名 `@zoowork/zooworkdesign` 与 `@zoowork/zooworkdesign-chat`。既有私有包及历史版本不变；素材迁移时的 Chat Alpha 已完成后续验收，当前源码基线为 1.0.0，公开发布状态见[首发验收](release/READINESS.md)。
 
 ## 素材路径
 
@@ -13,7 +13,7 @@
 `MARKETING_SOCIAL_LINKS` 仍导出，但默认值为空。`MarketingSocialLinks` 不再自动提供产品社交账号；`MarketingFooter` 默认不显示社交链接。
 
 ```tsx
-import { MarketingSocialLinks } from '@zooclaw/zooworkdesign'
+import { MarketingSocialLinks } from '@zoowork/zooworkdesign'
 
 <MarketingSocialLinks links={[
   { label: 'Community', href: 'https://example.com/community' },

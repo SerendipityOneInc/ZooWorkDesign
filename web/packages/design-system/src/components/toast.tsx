@@ -1,6 +1,6 @@
 'use client'
 
-// @deprecated Superseded by sonner — `import { Toaster, toast } from '@zooclaw/zooworkdesign'`.
+// @deprecated Superseded by sonner — `import { Toaster, toast } from '@zoowork/zooworkdesign'`.
 // Kept for reference; no longer part of the public API.
 
 import { XMarkIcon } from '@heroicons/react/24/outline'

@@ -7,7 +7,7 @@ import {
   MarketingSocialLinks,
   type LandingNavLink,
   type LandingFooterColumn,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/zooworkdesign'
 import { usePreviewLocale } from './locale'
 
 export function MarketingNavigationExample() {

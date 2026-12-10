@@ -220,7 +220,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/zooworkdesign'
 
 
 const COLOR_GROUPS = [

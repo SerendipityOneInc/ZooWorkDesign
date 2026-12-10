@@ -1,7 +1,7 @@
 import { chatReleaseCopy } from '../chat-release'
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowDownIcon, ArrowRightIcon, ArrowUpRightIcon, CheckIcon, CodeBracketIcon, Square2StackIcon } from '@heroicons/react/24/outline'
-import { Badge, Button, Checkbox, FocusModalityProvider, Input, Label, Switch, Tabs, TabsContent, TabsList, TabsTrigger } from '@zooclaw/zooworkdesign'
+import { Badge, Button, Checkbox, FocusModalityProvider, Input, Label, Switch, Tabs, TabsContent, TabsList, TabsTrigger } from '@zoowork/zooworkdesign'
 import { PreviewLocaleProvider, type PreviewLocale } from '../locale'
 import { useChatCopy } from '../chat-ui/shared'
 import { HomeAgentDemo } from './HomeAgentDemo'
@@ -58,8 +58,8 @@ function HomeContent() {
   const { locale, c } = useChatCopy()
   const release = chatReleaseCopy(locale)
   const catalog = (section = 'button') => `${import.meta.env.BASE_URL}?view=components&lang=${locale}#${section}`
-  const css = "@import 'tailwindcss';\n@import '@zooclaw/zooworkdesign/tailwind.css';\n@import '@zooclaw/zooworkdesign/brand.css';"
-  const example = `'use client'\n\nimport { useState } from 'react'\nimport { Button } from '@zooclaw/zooworkdesign'\n\nexport function MyTool() {\n  const [count, setCount] = useState(0)\n\n  return (\n    <Button onClick={() => setCount(count + 1)}>\n      ${c('Ideas created', '已创建想法')} · {count}\n    </Button>\n  )\n}`
+  const css = "@import 'tailwindcss';\n@import '@zoowork/zooworkdesign/tailwind.css';\n@import '@zoowork/zooworkdesign/brand.css';"
+  const example = `'use client'\n\nimport { useState } from 'react'\nimport { Button } from '@zoowork/zooworkdesign'\n\nexport function MyTool() {\n  const [count, setCount] = useState(0)\n\n  return (\n    <Button onClick={() => setCount(count + 1)}>\n      ${c('Ideas created', '已创建想法')} · {count}\n    </Button>\n  )\n}`
   return <div className="home-page" id="top">
     <a className="home-skip-link" href="#home-main">{c('Skip to content', '跳到正文')}</a>
     <HomeHeader />

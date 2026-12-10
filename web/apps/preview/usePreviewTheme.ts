@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { AppearanceValue } from '@zooclaw/zooworkdesign'
+import type { AppearanceValue } from '@zoowork/zooworkdesign'
 
 const storageKey = 'zooworkdesign-appearance'
 

@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { BRAND_ASSETS, Button, Tabs, TabsList, TabsTrigger, TabsContent, FocusModalityProvider } from '@zooclaw/zooworkdesign'
-import { ChatComposer, ChatUiProvider } from '@zooclaw/zooworkdesign-chat'
+import { BRAND_ASSETS, Button, Tabs, TabsList, TabsTrigger, TabsContent, FocusModalityProvider } from '@zoowork/zooworkdesign'
+import { ChatComposer, ChatUiProvider } from '@zoowork/zooworkdesign-chat'
 import { ComponentExamples } from './component-examples'
 import { ChatSessionExample } from './chat-session-example'
 

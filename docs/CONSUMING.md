@@ -8,7 +8,7 @@ React Web 组件库，支持 React 19（Chat UI 要求 React/React DOM >=19.2.7�
 
 ## 安装状态
 
-2026-12-01：源码已公开；公开 npm 首发待发布负责人完成，Chat 稳定版尚未发布。当前使用下面的源码打包方式。公开包的预定名称是 `@zooclaw/zooworkdesign` 与 `@zooclaw/zooworkdesign-chat`，以正式 Release 的版本和渠道为准。
+2026-12-10：源码已公开；正式包名已确认使用 `@zoowork` 组织，公开 npm 首发仍待发布负责人完成。当前使用下面的源码打包方式。公开包的预定名称是 `@zoowork/zooworkdesign` 与 `@zoowork/zooworkdesign-chat`，以正式 Release 的版本和渠道为准。
 
 ## 源码打包接入（当前可用）
 
@@ -27,12 +27,12 @@ pnpm pack:release
 ```json
 {
   "dependencies": {
-    "@zooclaw/zooworkdesign": "file:./vendor/<foundation-file>.tgz",
-    "@zooclaw/zooworkdesign-chat": "file:./vendor/<chat-file>.tgz"
+    "@zoowork/zooworkdesign": "file:./vendor/<foundation-file>.tgz",
+    "@zoowork/zooworkdesign-chat": "file:./vendor/<chat-file>.tgz"
   },
   "pnpm": {
     "overrides": {
-      "@zooclaw/zooworkdesign": "file:./vendor/<foundation-file>.tgz"
+      "@zoowork/zooworkdesign": "file:./vendor/<foundation-file>.tgz"
     }
   }
 }
@@ -48,12 +48,12 @@ pnpm pack:release
 
 ```css
 @import 'tailwindcss';
-@import '@zooclaw/zooworkdesign/tailwind.css';
-@import '@zooclaw/zooworkdesign/brand.css';
+@import '@zoowork/zooworkdesign/tailwind.css';
+@import '@zoowork/zooworkdesign/brand.css';
 /* 官网导航、页脚等组件需要 */
-@import '@zooclaw/zooworkdesign/marketing.css';
+@import '@zoowork/zooworkdesign/marketing.css';
 /* 仅安装了 chat-ui 时需要 */
-@import '@zooclaw/zooworkdesign-chat/tailwind.css';
+@import '@zoowork/zooworkdesign-chat/tailwind.css';
 ```
 
 `tailwind.css` 的 `@source './dist/**/*.js'` 相对已安装包解析，因此不要求消费者硬编码 node_modules 路径。Tailwind 默认不扫描 node_modules，漏掉这一步会导致按钮、布局等失去样式。
@@ -68,7 +68,7 @@ pnpm pack:release
 
 ## Vite
 
-安装 Tailwind 4 和 `@tailwindcss/vite`，在 Vite plugins 中注册 `tailwindcss()`；在主入口 import 上述 CSS。无需设置组件源码 alias。导入组件来自 `@zooclaw/zooworkdesign` / `@zooclaw/zooworkdesign-chat`。
+安装 Tailwind 4 和 `@tailwindcss/vite`，在 Vite plugins 中注册 `tailwindcss()`；在主入口 import 上述 CSS。无需设置组件源码 alias。导入组件来自 `@zoowork/zooworkdesign` / `@zoowork/zooworkdesign-chat`。
 
 ## Next.js App Router
 
@@ -80,7 +80,7 @@ pnpm pack:release
 'use client'
 
 import { useState } from 'react'
-import { Button, FocusModalityProvider } from '@zooclaw/zooworkdesign'
+import { Button, FocusModalityProvider } from '@zoowork/zooworkdesign'
 
 export default function Example() {
   const [count, setCount] = useState(0)
@@ -115,6 +115,6 @@ pnpm verify:consumer
 
 ## 升级与兼容性
 
-新功能或修复在设计系统仓库修改，通过 CI 后发布新版本。业务项目使用 `pnpm up @zooclaw/zooworkdesign@<版本>` 显式升级，提交自己的 lockfile。不要直接改 node_modules，也不要长期复制组件到业务仓库。
+新功能或修复在设计系统仓库修改，通过 CI 后发布新版本。业务项目使用 `pnpm up @zoowork/zooworkdesign@<版本>` 显式升级，提交自己的 lockfile。不要直接改 node_modules，也不要长期复制组件到业务仓库。
 
 若消费项目启用了 pnpm `minimumReleaseAge`，刚发布的版本可能暂时被阻止。按该项目的依赖策略选择等待或对这次安装明确允许新版本，不全局关闭保护。

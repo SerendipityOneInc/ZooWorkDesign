@@ -1,4 +1,4 @@
-# @zooclaw/zooworkdesign
+# @zoowork/zooworkdesign
 
 ZooWork React Web 设计系统，提供编译后的 ESM、TypeScript 类型、主题和品牌资源。2026-12-01 状态：源码已公开，公开 npm 首发尚待完成；当前按[接入指南](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/CONSUMING.md)从源码生成并安装配套 tgz。正式 registry 版本与安装命令以 Release 为准。
 
@@ -6,16 +6,16 @@ ZooWork React Web 设计系统，提供编译后的 ESM、TypeScript 类型、�
 
 ```css
 @import 'tailwindcss';
-@import '@zooclaw/zooworkdesign/tailwind.css';
-@import '@zooclaw/zooworkdesign/brand.css';
+@import '@zoowork/zooworkdesign/tailwind.css';
+@import '@zoowork/zooworkdesign/brand.css';
 ```
 
-根节点设置 `data-brand-theme="paper-focus"`。从 `@zooclaw/zooworkdesign` 导入 Button、Tabs、Splitter 等组件。React 19 由宿主提供。
+根节点设置 `data-brand-theme="paper-focus"`。从 `@zoowork/zooworkdesign` 导入 Button、Tabs、Splitter 等组件。React 19 由宿主提供。
 
 独立思考强度滑块（使用包含此 API 的配套版本）：
 
 ```tsx
-import { EffortSlider } from '@zooclaw/zooworkdesign'
+import { EffortSlider } from '@zoowork/zooworkdesign'
 
 <EffortSlider value={effort} onValueChange={setEffort} onValueCommit={saveEffort} />
 ```
@@ -29,7 +29,7 @@ import {
   DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup,
   DropdownMenuRadioItem, DropdownMenuAction, DropdownMenuTrigger,
   WorkspaceSwitcherTrigger, WorkspaceMonogram,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/zooworkdesign'
 
 <DropdownMenu>
   <DropdownMenuTrigger asChild>
@@ -72,7 +72,7 @@ Paper Focus 下，`PrimaryNavUserCard` 的透明底、文字和入口样式由�
 全站页面的共享组件：
 
 ```tsx
-import { AppearanceSelector, Table, WorkspacePageHeader } from '@zooclaw/zooworkdesign'
+import { AppearanceSelector, Table, WorkspacePageHeader } from '@zoowork/zooworkdesign'
 
 <WorkspacePageHeader size="page" headingLevel={1} title="API keys"
   description="Manage credentials for the selected project." actions={<Button>Create key</Button>} />

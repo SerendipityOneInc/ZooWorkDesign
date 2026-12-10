@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { AtSymbolIcon, CpuChipIcon, UserIcon } from '@heroicons/react/24/outline'
 import { Button, ProductSendIcon, MentionText, getMentionRecipients, Segmented,
-  type MentionOption, type MentionsLabels, type MentionsValue } from '@zooclaw/zooworkdesign'
+  type MentionOption, type MentionsLabels, type MentionsValue } from '@zoowork/zooworkdesign'
 import { usePreviewLocale } from './locale'
 import { ChatReleaseHeading } from './ChatReleaseStatus'
 import { ComposerModelExample } from './ChatComposerExamples'

@@ -1,4 +1,4 @@
-import { cn } from '@zooclaw/zooworkdesign'
+import { cn } from '@zoowork/zooworkdesign'
 import type { ChatComposerClassNames } from '../types'
 
 export const chatComposerSurfaceClassName =

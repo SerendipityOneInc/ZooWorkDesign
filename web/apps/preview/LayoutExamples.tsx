@@ -4,7 +4,7 @@ import {
   BRAND_ASSETS, Button, GridItem, Input, LayoutContainer, LayoutGrid, MarketingHeader,
   MarketingCtaActions, MarketingLayout, MarketingSection, MarketingSocialLinks, Segmented,
   Splitter, Textarea, WorkspaceLayout, WorkspacePageHeader,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/zooworkdesign'
 import { usePreviewLocale } from './locale'
 import { AgentNavigationExample, PrimaryNavigationExample } from './NavigationExamples'
 import { WorkspacePageHeaderExamples } from './PlatformComponentExamples'

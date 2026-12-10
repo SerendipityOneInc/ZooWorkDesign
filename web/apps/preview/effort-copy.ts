@@ -1,4 +1,4 @@
-import type { EffortSliderLabels } from '@zooclaw/zooworkdesign'
+import type { EffortSliderLabels } from '@zoowork/zooworkdesign'
 import { usePreviewLocale } from './locale'
 
 export function useEffortLabels(): EffortSliderLabels {

@@ -2,7 +2,7 @@ import {
   AppearanceSelector, Button, CreditAmountSelector, Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
   Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogBody, DialogFooter,
   WorkspacePageHeader, type AppearanceValue,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/zooworkdesign'
 import { useState } from 'react'
 import { usePreviewLocale } from './locale'
 

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { getMentionRecipients, type MentionOption, type MentionsValue } from '@zooclaw/zooworkdesign'
+import { getMentionRecipients, type MentionOption, type MentionsValue } from '@zoowork/zooworkdesign'
 import { ChatMentionsInput } from './ChatMentionsInput'
 import { setEditorSelection } from './editor/mention-dom'
 import { editorToMarkdown } from './editor/markdown-dom'

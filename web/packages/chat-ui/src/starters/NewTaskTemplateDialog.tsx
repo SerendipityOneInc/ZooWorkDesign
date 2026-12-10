@@ -8,7 +8,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogTitle,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/zooworkdesign'
 
 import type { NewTaskStarterLabels, NewTaskStarterTemplate } from './NewTaskStarter'
 

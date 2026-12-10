@@ -1,7 +1,7 @@
 import { chatReleaseCopy } from '../chat-release'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRightIcon, ArrowUpRightIcon, Bars3Icon, ChatBubbleLeftRightIcon, MoonIcon, Squares2X2Icon, SunIcon, SwatchIcon, XMarkIcon } from '@heroicons/react/24/outline'
-import { Button, NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@zooclaw/zooworkdesign'
+import { Button, NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from '@zoowork/zooworkdesign'
 import { GitHubLink } from '../GitHubLink'
 import { LanguageSelector } from '../LanguageSelector'
 import { SiteBrand } from '../SiteBrand'

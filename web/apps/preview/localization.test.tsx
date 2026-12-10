@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within, waitFor, cleanup } from '@testing-li
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { App } from './App'
 import { PREVIEW_LOCALE_STORAGE_KEY } from './locale'
-import { sonnerToast } from '@zooclaw/zooworkdesign'
+import { sonnerToast } from '@zoowork/zooworkdesign'
 import { CATALOG_ITEMS } from './catalog'
 
 function renderedCopy() {

@@ -3,7 +3,7 @@ import {
   DropdownMenu, DropdownMenuAction, DropdownMenuContent, DropdownMenuLabel,
   DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger,
   PrimaryNavigation, PrimaryNavItem, PrimaryNavLogo, Segmented, WorkspaceMonogram, WorkspaceSwitcherTrigger,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/zooworkdesign'
 import { useState } from 'react'
 import { LocalLink, PreviewAccount } from './NavigationExamples'
 import { usePreviewLocale } from './locale'

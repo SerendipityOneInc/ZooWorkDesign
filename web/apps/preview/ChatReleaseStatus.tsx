@@ -1,4 +1,4 @@
-import { Badge } from '@zooclaw/zooworkdesign'
+import { Badge } from '@zoowork/zooworkdesign'
 import { usePreviewLocale } from './locale'
 import { chatReleaseCopy } from './chat-release'
 

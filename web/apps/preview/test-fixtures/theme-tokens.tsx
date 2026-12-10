@@ -1,6 +1,6 @@
 import { createRoot } from 'react-dom/client'
-import { ConnectorProviderCard, EffortSlider } from '@zooclaw/zooworkdesign'
-import { ActionTooltip, ChatMessage, ComposerEffortPanel, NewTaskStarter, NewTaskStarterCategoryPill } from '@zooclaw/zooworkdesign-chat'
+import { ConnectorProviderCard, EffortSlider } from '@zoowork/zooworkdesign'
+import { ActionTooltip, ChatMessage, ComposerEffortPanel, NewTaskStarter, NewTaskStarterCategoryPill } from '@zoowork/zooworkdesign-chat'
 import '../preview.css'
 
 const noop = () => {}

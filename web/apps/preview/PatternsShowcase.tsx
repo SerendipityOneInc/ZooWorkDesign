@@ -5,7 +5,7 @@ import {
   PluginEmptyState, Segmented, Table, TableBody, TableCell, TableHead,
   TableHeader, TableRow, TooltipProvider, WorkspacePageHeader,
   type StateIllustrationVariant,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/zooworkdesign'
 import {
   ArrowRightIcon, ArrowTopRightOnSquareIcon, CheckIcon, CreditCardIcon,
   MoonIcon, RectangleStackIcon, Squares2X2Icon, SunIcon, SwatchIcon,

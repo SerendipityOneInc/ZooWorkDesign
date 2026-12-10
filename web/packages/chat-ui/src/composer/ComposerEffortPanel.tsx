@@ -1,7 +1,7 @@
 'use client'
 
 import { ChevronRightIcon } from '@heroicons/react/20/solid'
-import { Button, EffortSlider, type EffortSliderLabels, type EffortSliderLevel } from '@zooclaw/zooworkdesign'
+import { Button, EffortSlider, type EffortSliderLabels, type EffortSliderLevel } from '@zoowork/zooworkdesign'
 import { useState } from 'react'
 import type { ModelPickerOption } from './ModelPicker'
 

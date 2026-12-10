@@ -26,7 +26,7 @@ import {
   TooltipContent,
   TooltipTrigger,
   ProductSpinner,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/zooworkdesign'
 import { useState, type ComponentProps, type ReactNode, type Ref } from 'react'
 
 export interface ComposerRecentFile {

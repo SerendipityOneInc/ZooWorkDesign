@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ListBulletIcon, Squares2X2Icon, SunIcon, MoonIcon } from '@heroicons/react/24/outline'
-import { Button, Segmented, Tabs, TabsContent, TabsList, TabsTrigger } from '@zooclaw/zooworkdesign'
+import { Button, Segmented, Tabs, TabsContent, TabsList, TabsTrigger } from '@zoowork/zooworkdesign'
 import { usePreviewLocale } from './locale'
 
 export function SelectionExamples() {

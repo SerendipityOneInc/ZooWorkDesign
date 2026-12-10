@@ -1,11 +1,11 @@
-@import "@zooclaw/zooworkdesign/marketing.css";
+@import "@zoowork/zooworkdesign/marketing.css";
 @import 'tailwindcss';
-@import '@zooclaw/zooworkdesign-chat/tailwind.css';
-@import '@zooclaw/zooworkdesign/tailwind.css';
-@import '@zooclaw/zooworkdesign/brand.css';
+@import '@zoowork/zooworkdesign-chat/tailwind.css';
+@import '@zoowork/zooworkdesign/tailwind.css';
+@import '@zoowork/zooworkdesign/brand.css';
 @custom-variant dark (&:where(.dark, .dark *));
-@source '@zooclaw/zooworkdesign';
-@source '@zooclaw/zooworkdesign-chat';
+@source '@zoowork/zooworkdesign';
+@source '@zoowork/zooworkdesign-chat';
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }

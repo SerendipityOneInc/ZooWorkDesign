@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import { ArrowUpRightIcon, CheckIcon, CursorArrowRaysIcon, PlusIcon } from '@heroicons/react/24/outline'
-import { Badge, Button, Checkbox, Label, Switch } from '@zooclaw/zooworkdesign'
+import { Badge, Button, Checkbox, Label, Switch } from '@zoowork/zooworkdesign'
 import { useChatCopy } from '../chat-ui/shared'
 
 export function HeroScene() {

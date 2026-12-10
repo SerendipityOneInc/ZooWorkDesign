@@ -1,7 +1,7 @@
 import { usePreviewLocale } from '../locale'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
-import { Badge, Button, Card, CardContent, Checkbox, Input, Kbd, Progress, Switch, Tag } from '@zooclaw/zooworkdesign'
+import { Badge, Button, Card, CardContent, Checkbox, Input, Kbd, Progress, Switch, Tag } from '@zoowork/zooworkdesign'
 import {
   createInitialBodies,
   scatterBodies,

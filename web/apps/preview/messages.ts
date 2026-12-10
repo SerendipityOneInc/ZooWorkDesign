@@ -2,6 +2,7 @@ import { patternMessages } from './pattern-messages'
 
 /** English and Simplified Chinese copy for the Design System preview. */
 export const previewMessages: Record<string, readonly [string, string]> = {
+  '公开 npm 包名统一到 @zoowork 组织，同步配套依赖、接入示例与发布校验': ['Move public npm packages to @zoowork, updating paired dependencies, integration examples and release validation', '公开 npm 包名统一到 @zoowork 组织，同步配套依赖、接入示例与发布校验'],
   '修复窄屏目录、连接卡片与 Chat 提示条溢出，并在官网页面之间保留主题选择': ['Fix narrow catalog, connector card and Chat notice overflow; retain the chosen theme across website pages', '修复窄屏目录、连接卡片与 Chat 提示条溢出，并在官网页面之间保留主题选择'],
   '账户与提及演示改用虚构身份，公开说明保留通用接入与发布信息': ['Use fictional identities in account and mention examples, and keep public guidance focused on integration and publishing', '账户与提及演示改用虚构身份，公开说明保留通用接入与发布信息'],
   '补齐官网 Figma 资源与接入文档入口，统一预览和自动发布交接说明': ['Add Figma resources and integration links, and align preview and automated publishing guidance', '补齐官网 Figma 资源与接入文档入口，统一预览和自动发布交接说明'],

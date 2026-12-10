@@ -1,4 +1,4 @@
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@zooclaw/zooworkdesign'
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@zoowork/zooworkdesign'
 import { AttachmentGallery, AudioAttachment, FileAttachment, ImageAttachment, VideoAttachment, type AttachmentView } from './source'
 import { demoImage, useChatCopy } from './shared'
 

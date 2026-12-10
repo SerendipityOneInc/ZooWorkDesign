@@ -1,5 +1,5 @@
 import { useId, useState } from 'react'
-import { Button, ButtonGroup } from '@zooclaw/zooworkdesign'
+import { Button, ButtonGroup } from '@zoowork/zooworkdesign'
 import { usePreviewLocale } from './locale'
 
 /** Color recipes extracted from the product, without its page or business flow. */

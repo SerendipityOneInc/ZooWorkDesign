@@ -2,7 +2,7 @@
 
 import { ChevronDownIcon } from '@heroicons/react/20/solid'
 import { CheckIcon, Square2StackIcon } from '@heroicons/react/24/outline'
-import { Alert, AlertDescription } from '@zooclaw/zooworkdesign'
+import { Alert, AlertDescription } from '@zoowork/zooworkdesign'
 import { useCallback, useState } from 'react'
 import type React from 'react'
 

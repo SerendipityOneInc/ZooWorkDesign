@@ -24,7 +24,7 @@ function fixture(t) {
   write(designLog, '# Changelog\n\n## Unreleased\n- Old fix\n');
   write(chatLog, '# Changelog\n\n## Unreleased\n- Old chat fix\n');
   write(previewLog, oldPreview);
-  write('web/packages/design-system/package.json', JSON.stringify({ name: '@zooclaw/zooworkdesign', scripts: { build: 'build' }, dependencies: { clsx: '^2' } }));
+  write('web/packages/design-system/package.json', JSON.stringify({ name: '@zoowork/zooworkdesign', scripts: { build: 'build' }, dependencies: { clsx: '^2' } }));
   write('web/packages/design-system/src/menu.ts', 'export const menu = 1;');
   git('add', '.'); git('commit', '-qm', 'baseline');
   const base = git('rev-parse', 'HEAD');
@@ -115,7 +115,7 @@ test('deleting or renaming runtime assets cannot bypass the guard', t => {
 test('documentation, test and CI maintenance do not require invented product notes', t => {
   const f = fixture(t);
   for (const path of ['AGENTS.md', '.github/workflows/verify.yml', 'scripts/build.mjs', 'web/packages/chat-ui/README.md', 'web/packages/chat-ui/src/menu.test.ts', 'web/apps/preview/__tests__/fixture.tsx', 'web/apps/preview/vitest.setup.ts']) f.write(path, 'maintenance');
-  f.write('web/packages/design-system/package.json', JSON.stringify({ name: '@zooclaw/zooworkdesign', scripts: { build: 'new build' }, dependencies: { clsx: '^2' }, devDependencies: { vitest: '^4' } }));
+  f.write('web/packages/design-system/package.json', JSON.stringify({ name: '@zoowork/zooworkdesign', scripts: { build: 'new build' }, dependencies: { clsx: '^2' }, devDependencies: { vitest: '^4' } }));
   f.commit();
   const result = f.run();
   assert.equal(result.status, 0, result.stderr);
@@ -124,7 +124,7 @@ test('documentation, test and CI maintenance do not require invented product not
 
 test('manifest runtime dependency updates require notes even without a source edit', t => {
   const f = fixture(t);
-  f.write('web/packages/design-system/package.json', JSON.stringify({ name: '@zooclaw/zooworkdesign', dependencies: { clsx: '^3' } }));
+  f.write('web/packages/design-system/package.json', JSON.stringify({ name: '@zoowork/zooworkdesign', dependencies: { clsx: '^3' } }));
   f.commit();
   assert.match(f.run().stderr, /design-system\/CHANGELOG.md/);
 });

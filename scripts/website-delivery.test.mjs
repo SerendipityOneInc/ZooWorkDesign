@@ -11,7 +11,7 @@ const delivery = {
   headCommit: 'a'.repeat(40), sourceCommit: 'a'.repeat(40),
 };
 const versions = deliveryVersions({ design: '3.0.0', chat: '1.0.0' }, delivery);
-const packages = [{ name: '@zooclaw/zooworkdesign', version: versions.design }, { name: '@zooclaw/zooworkdesign-chat', version: versions.chat }];
+const packages = [{ name: '@zoowork/zooworkdesign', version: versions.design }, { name: '@zoowork/zooworkdesign-chat', version: versions.chat }];
 const page = { version: versions.design, chatUiVersion: versions.chat, sourceCommit: delivery.sourceCommit, delivery, publication: 'source-preview' };
 
 test('website can launch before npm while rejecting PR sources and preview rollbacks', () => {

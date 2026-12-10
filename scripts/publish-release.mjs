@@ -9,7 +9,7 @@ const { packages } = JSON.parse(readFileSync(resolve(artifacts, 'release.json'),
 const dryRun = !process.argv.includes('--execute');
 const stagingTag = process.argv.find(arg => arg.startsWith('--staging-tag='))?.slice('--staging-tag='.length);
 if (stagingTag && !/^delivery-\d+-\d+$/.test(stagingTag)) throw new Error('Invalid staging tag');
-if (packages.length !== 2 || packages[0].name !== '@zooclaw/zooworkdesign' || packages[1].name !== '@zooclaw/zooworkdesign-chat') throw new Error('Invalid release order');
+if (packages.length !== 2 || packages[0].name !== '@zoowork/zooworkdesign' || packages[1].name !== '@zoowork/zooworkdesign-chat') throw new Error('Invalid release order');
 for (const item of packages) {
   if (basename(item.file) !== item.file) throw new Error('Invalid artifact filename');
   const file = resolve(artifacts, item.file);
@@ -17,7 +17,7 @@ for (const item of packages) {
   const pkg = JSON.parse(execFileSync('tar', ['-xOf', file, 'package/package.json'], { encoding: 'utf8' }));
   validatePackage(pkg);
   if (pkg.name !== item.name || pkg.version !== item.version || item.tag !== releaseTag(pkg.version)) throw new Error('Artifact metadata mismatch');
-  if (pkg.name === '@zooclaw/zooworkdesign-chat' && pkg.dependencies['@zooclaw/zooworkdesign'] !== packages[0].version) throw new Error('Chat UI dependency does not match this release');
+  if (pkg.name === '@zoowork/zooworkdesign-chat' && pkg.dependencies['@zoowork/zooworkdesign'] !== packages[0].version) throw new Error('Chat UI dependency does not match this release');
 }
 if (dryRun) {
   for (const item of packages) console.log(`[dry-run] ${item.name}@${item.version} → ${registry} (public, ${item.tag})`);

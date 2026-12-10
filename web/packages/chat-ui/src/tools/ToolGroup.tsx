@@ -21,7 +21,7 @@ import {
   ItemMedia,
   ItemTitle,
   Spinner,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/zooworkdesign'
 import { useEffect, useMemo, useState } from 'react'
 
 import { useChatUiConfig } from '../provider'

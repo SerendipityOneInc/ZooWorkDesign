@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 公开 npm 包名迁移到 `@zoowork/zooworkdesign` 和 `@zoowork/zooworkdesign-chat`；同步配套依赖、接入示例和发布校验。公开首发仍由发布维护者执行。
+
 - 模型降级与订阅提醒在窄屏下自动换行，保留完整提示和操作入口。
 
 - Chat UI 转为 1.0 稳定版源码基线，支持 main → latest 和 PR → preview；保留旧 Alpha 版本兼容。公开 npm 首发仍由研发执行。

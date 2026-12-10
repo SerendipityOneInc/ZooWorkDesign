@@ -12,7 +12,7 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/zooworkdesign'
 import * as React from 'react'
 
 import { cx } from '../utils'

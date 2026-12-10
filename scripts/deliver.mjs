@@ -78,7 +78,7 @@ function inspectArtifacts() {
     validatePackage(pkg);
     assert.equal(pkg.name, item.name);
     assert.equal(pkg.version, item.version);
-    if (pkg.name === '@zooclaw/zooworkdesign-chat') assert.equal(pkg.dependencies['@zooclaw/zooworkdesign'], packages[0].version);
+    if (pkg.name === '@zoowork/zooworkdesign-chat') assert.equal(pkg.dependencies['@zoowork/zooworkdesign'], packages[0].version);
   }
   return { source, delivery, packages, page };
 }

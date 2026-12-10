@@ -10,7 +10,7 @@ const site = `https://serendipityoneinc.github.io${basePath}`;
 const sourceCommit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
 const packageVersion = name => JSON.parse(readFileSync(resolve(web, `packages/${name}/package.json`), 'utf8')).version;
 
-execFileSync('pnpm', ['--filter', '@zooclaw/zooworkdesign-preview', 'exec', 'vite', 'build', '--base', basePath], {
+execFileSync('pnpm', ['--filter', '@zoowork/zooworkdesign-preview', 'exec', 'vite', 'build', '--base', basePath], {
   cwd: web,
   stdio: 'inherit',
 });

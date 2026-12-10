@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { PreviewLocaleProvider, usePreviewLocale } from './locale'
-import { BRAND_ASSETS } from '@zooclaw/zooworkdesign'
+import { BRAND_ASSETS } from '@zoowork/zooworkdesign'
 import { BrandColorRules, BrandIdentity, BrandTypography } from './BrandFoundations'
 
 it('selects the correct logo asset for each backdrop and offers actual downloads', () => {

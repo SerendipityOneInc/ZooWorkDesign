@@ -9,7 +9,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/zooworkdesign'
 import { useRef, useState } from 'react'
 
 import { cx } from '../utils'

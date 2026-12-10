@@ -1,5 +1,5 @@
 import { LanguageIcon } from '@heroicons/react/24/outline'
-import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@zooclaw/zooworkdesign'
+import { Button, Tooltip, TooltipContent, TooltipTrigger } from '@zoowork/zooworkdesign'
 import { usePreviewLocale } from './locale'
 
 export function LanguageSelector() {

@@ -1,5 +1,5 @@
-import type { MentionReference, MentionsValue } from '@zooclaw/zooworkdesign'
-import { validMentions } from '@zooclaw/zooworkdesign'
+import type { MentionReference, MentionsValue } from '@zoowork/zooworkdesign'
+import { validMentions } from '@zoowork/zooworkdesign'
 import { editorToMarkdown } from './markdown-dom'
 
 const selector = '[data-mention-id]'

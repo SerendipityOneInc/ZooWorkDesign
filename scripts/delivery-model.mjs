@@ -48,8 +48,8 @@ export function validateDelivery({ delivery, source, packages, page }) {
   const versions = deliveryVersions(delivery.baseVersions, source);
   assert.deepEqual(delivery.versions, versions);
   assert.deepEqual(packages.map(({ name, version, tag }) => ({ name, version, tag })), [
-    { name: '@zooclaw/zooworkdesign', version: versions.design, tag: versions.designTag },
-    { name: '@zooclaw/zooworkdesign-chat', version: versions.chat, tag: versions.chatTag },
+    { name: '@zoowork/zooworkdesign', version: versions.design, tag: versions.designTag },
+    { name: '@zoowork/zooworkdesign-chat', version: versions.chat, tag: versions.chatTag },
   ]);
   assert.equal(page.version, versions.design);
   assert.equal(page.chatUiVersion, versions.chat);

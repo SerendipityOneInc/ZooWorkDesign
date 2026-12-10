@@ -1,6 +1,6 @@
 /* web/packages/zooclaw-design-system/tokens.css
  * ZooClaw tokens — tier 1 primitives → tier 2 semantic → tier 3 @theme.
- * Exported from the design-system package as `@zooclaw/zooworkdesign/tokens.css`;
+ * Exported from the design-system package as `@zoowork/zooworkdesign/tokens.css`;
  * a consumer imports it once in their CSS entry (see src/index.ts).
  * A literal hex/rgba is written ONCE here in tier 1; everything else uses var().
  * Does NOT `@import 'tailwindcss'` — the consumer entry (app globals.css /
@@ -14,12 +14,12 @@
  * state/orientation `@custom-variant`s the components require (data-checked:,
  * data-horizontal:, data-open:, …) — those are component-coupled (consumers
  * never declare them), so they live at the bottom of this file and every
- * consumer that imports @zooclaw/zooworkdesign/tokens.css gets them
+ * consumer that imports @zoowork/zooworkdesign/tokens.css gets them
  * automatically. */
 
 /* radix-nova animation family the ported components use heavily — animate-in /
    animate-out / fade-* / slide-from|to-* / zoom-* plus the enter/exit variant
-   machinery. Ships here so any consumer of @zooclaw/zooworkdesign/tokens.css
+   machinery. Ships here so any consumer of @zoowork/zooworkdesign/tokens.css
    gets it automatically (their own `@import 'tailwindcss'` is processed first).
    The accordion/caret-blink keyframes and cn-* utilities are NOT in this package
    — they are defined at the bottom of this file. */
@@ -305,7 +305,7 @@
  * data-attrs. These map the shorthand to the real attributes. They SHIP here
  * (not in the consumer entry, unlike `dark`) because the components require
  * them and consumers never declare them — so importing
- * @zooclaw/zooworkdesign/tokens.css is enough for the exported components to
+ * @zoowork/zooworkdesign/tokens.css is enough for the exported components to
  * work. */
 @custom-variant data-open (&[data-state='open']);
 @custom-variant data-closed (&[data-state='closed']);

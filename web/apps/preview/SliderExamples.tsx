@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { EffortSlider, Slider, type EffortSliderLevel } from '@zooclaw/zooworkdesign'
+import { EffortSlider, Slider, type EffortSliderLevel } from '@zoowork/zooworkdesign'
 import { usePreviewLocale } from './locale'
 import { useEffortLabels } from './effort-copy'
 

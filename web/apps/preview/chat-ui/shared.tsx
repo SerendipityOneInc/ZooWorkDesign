@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { sourceAssets } from '@zooclaw/zooworkdesign'
+import { sourceAssets } from '@zoowork/zooworkdesign'
 import { ChatUiProvider, type ChatUiLabels } from './source'
 import { usePreviewLocale } from '../locale'
 import { chatMessages } from './messages'
@@ -32,7 +32,7 @@ export function ChatSection({ id, title, description, components, children }: {
   return <section id={id} className="pv-section pv-platform-section pv-chat-ui-section">
     <ChatReleaseHeading title={title} /><p className="pv-sd">{description}</p>
     <ChatPreviewProvider><div className="pv-chat-ui-content">{children}</div></ChatPreviewProvider>
-    {components.length > 0 && <details className="pv-chat-ui-source"><summary>{title} · {components.length} {c('components', '个组件')}</summary><p><code>@zooclaw/zooworkdesign-chat</code> · {components.join(' · ')}</p></details>}
+    {components.length > 0 && <details className="pv-chat-ui-source"><summary>{title} · {components.length} {c('components', '个组件')}</summary><p><code>@zoowork/zooworkdesign-chat</code> · {components.join(' · ')}</p></details>}
   </section>
 }
 export function ChatExample({ title, description, children }: { title: string; description?: string; children: ReactNode }) {

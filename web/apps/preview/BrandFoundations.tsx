@@ -1,7 +1,7 @@
 import { usePreviewLocale } from './locale'
 import { useId, useState, type CSSProperties } from 'react'
 import { ArrowDownTrayIcon, ArrowRightIcon, CheckIcon } from '@heroicons/react/24/outline'
-import { Badge, BRAND_ASSETS, Button, ButtonGroup, Input, Label } from '@zooclaw/zooworkdesign'
+import { Badge, BRAND_ASSETS, Button, ButtonGroup, Input, Label } from '@zoowork/zooworkdesign'
 import './brand-preview.css'
 import { GradientRules } from './GradientRules'
 

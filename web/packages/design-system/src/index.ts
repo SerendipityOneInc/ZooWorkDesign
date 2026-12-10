@@ -1,6 +1,6 @@
 // ZooClaw Design System — public API.
 // Consumers import tokens once in their CSS entry:
-// `@import "@zooclaw/zooworkdesign/tokens.css"`.
+// `@import "@zoowork/zooworkdesign/tokens.css"`.
 import type { ComponentProps } from 'react'
 
 import { Alert } from './components/alert'

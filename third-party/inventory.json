@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "auditDate": "2026-12-03",
   "sourceCommit": "29e7d25d754c2f6a7a88f0da6c56eb7903b2c286",
-  "lockSha256": "9e0e6b0177870a9e2c9136924bb6e617927111457e671756b10bc1d13dbc8608",
+  "lockSha256": "07a62177af9348c5da0f81331d94f76ebe6ebe33f3fd03e0ea38691bc7e6034a",
   "records": [
     {
       "name": "@adobe/css-tools",

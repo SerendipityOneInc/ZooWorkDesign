@@ -2,9 +2,9 @@
 
 Audit date: 2026-12-03. Original upstream copyright, permission, warranty, NOTICE and other supplied notices are retained verbatim in the linked files. Author names below come from package metadata and do not replace copyright-holder statements in those files.
 
-This list covers the audited runtime and peer dependency graph of @zooclaw/zooworkdesign-chat, including its workspace dependencies. npm dependencies remain external imports; this is not a claim that their code is bundled into this archive. Peer versions are the versions verified in this repository, not a restriction on consumer resolution.
+This list covers the audited runtime and peer dependency graph of @zoowork/zooworkdesign-chat, including its workspace dependencies. npm dependencies remain external imports; this is not a claim that their code is bundled into this archive. Peer versions are the versions verified in this repository, not a restriction on consumer resolution.
 
-Source adaptations and original MIT copyright statements: [shadcn/ui and Heroicons](third-party/SOURCE_ATTRIBUTION.md). In chat-ui these foundation adaptations are supplied by the companion @zooclaw/zooworkdesign dependency. Code licensing and asset exclusions: [LICENSING.md](LICENSING.md).
+Source adaptations and original MIT copyright statements: [shadcn/ui and Heroicons](third-party/SOURCE_ATTRIBUTION.md). In chat-ui these foundation adaptations are supplied by the companion @zoowork/zooworkdesign dependency. Code licensing and asset exclusions: [LICENSING.md](LICENSING.md).
 
 | Dependency | Audited version | License | Author from metadata | Original license / notices |
 | --- | --- | --- | --- | --- |

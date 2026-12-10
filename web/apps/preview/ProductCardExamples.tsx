@@ -6,7 +6,7 @@ import {
   DialogDescription, DialogTitle, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
   MoreIconButton, ProjectResumeCard, SkillResourceCard, Tag, UpdateActionButton, UpdateAvailableBadge,
   sourceAssets,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/zooworkdesign'
 import { usePreviewLocale } from './locale'
 import { previewAsset } from './preview-assets'
 

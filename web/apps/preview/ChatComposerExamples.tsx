@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { Button, ProductSendIcon, Segmented } from '@zooclaw/zooworkdesign'
+import { Button, ProductSendIcon, Segmented } from '@zoowork/zooworkdesign'
 import { ChatComposer, getProductComposerPresentation, ReplyArrowIcon, NeutralChatActivityIcon, truncateQuoteText, type RichTextInputHandle, type ChatUiAttachment } from './chat-ui/source'
 import { ComposerAddMenuExample } from './chat-ui/ComposerAddMenuExample'
 import { ChatExample, ChatSection, useChatCopy } from './chat-ui/shared'

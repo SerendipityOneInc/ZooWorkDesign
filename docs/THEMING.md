@@ -6,12 +6,12 @@
 
 ```css
 @import 'tailwindcss';
-@import '@zooclaw/zooworkdesign/tailwind.css';
-@import '@zooclaw/zooworkdesign/brand.css';
+@import '@zoowork/zooworkdesign/tailwind.css';
+@import '@zoowork/zooworkdesign/brand.css';
 /* 仅使用营销组件时 */
-@import '@zooclaw/zooworkdesign/marketing.css';
+@import '@zoowork/zooworkdesign/marketing.css';
 /* 仅安装并使用 Chat UI 时 */
-@import '@zooclaw/zooworkdesign-chat/tailwind.css';
+@import '@zoowork/zooworkdesign-chat/tailwind.css';
 ```
 
 基础包的 tailwind.css 已包含 tokens.css、zoowork-theme.css 和 dist 的扫描路径；不要再重复导入这两个 CSS。brand.css 提供随包字体；消费项目仍需负责 Tailwind 编译。
