@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { verifyRegistryTag } from './registry-verification.mjs';
+import { verifyRegistryTag, waitForPublishedVersion } from './registry-verification.mjs';
 
 const item = { name: '@zoowork/chat-ui', version: '0.1.0-alpha.54' };
 const options = { attempts: 3, intervalMs: 0, log: () => {} };
@@ -60,4 +60,28 @@ test('successful tag reads request fresh metadata and stop without unnecessary p
     },
   });
   assert.equal(calls, 1);
+});
+
+const published = { ...item, integrity: 'sha512-abc' };
+
+test('published version lookup waits out registry 404 propagation', async () => {
+  const statuses = [404, 404, 200];
+  await waitForPublishedVersion(published, {
+    ...options,
+    fetchImpl: async () => {
+      const status = statuses.shift();
+      return status === 200 ? Response.json({ dist: { integrity: 'sha512-abc' } }) : new Response('', { status });
+    },
+  });
+  assert.equal(statuses.length, 0);
+});
+
+test('published version lookup fails on mismatch, other errors and a bounded 404 budget', async () => {
+  await assert.rejects(waitForPublishedVersion(published, { ...options, fetchImpl: async () => Response.json({ dist: { integrity: 'sha512-other' } }) }), /content differs/);
+  let calls = 0;
+  await assert.rejects(waitForPublishedVersion(published, { ...options, fetchImpl: async () => { calls++; return new Response('', { status: 500 }); } }), /HTTP 500/);
+  assert.equal(calls, 1);
+  calls = 0;
+  await assert.rejects(waitForPublishedVersion(published, { ...options, fetchImpl: async () => { calls++; return new Response('', { status: 404 }); } }), /still HTTP 404 after 3 reads/);
+  assert.equal(calls, 3);
 });
