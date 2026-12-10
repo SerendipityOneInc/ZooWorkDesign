@@ -43,6 +43,15 @@ test('website verification rejects mismatched source, versions and registry clai
   assert.equal(matchesWebsitePreview(null, { delivery, packages }), false);
 });
 
+test('npm workflow publishes through Trusted Publishing without long-lived tokens', () => {
+  const npm = parse(readFileSync(new URL('../.github/workflows/publish-npm.yml', import.meta.url), 'utf8'));
+  assert.equal(npm.permissions['id-token'], 'write');
+  // The npm trusted publisher is bound to this workflow file and environment.
+  assert.equal(npm.jobs.deliver.environment.name, 'github-pages');
+  assert.doesNotMatch(JSON.stringify(npm), /secrets\.|NODE_AUTH_TOKEN|NPM_TOKEN|registry-url|provenance=false/);
+  assert.ok(npm.jobs.deliver.steps.some(s => /npm install -g npm@11\.(2[1-9]|[3-9]\d)\./.test(s.run ?? '')));
+});
+
 test('website workflow has no npm credentials and serializes with package delivery', () => {
   const readWorkflow = name => parse(readFileSync(new URL(`../.github/workflows/${name}.yml`, import.meta.url), 'utf8'));
   const website = readWorkflow('publish-website');

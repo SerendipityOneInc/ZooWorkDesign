@@ -61,7 +61,7 @@
   "publishConfig": {
     "registry": "https://registry.npmjs.org",
     "access": "public",
-    "provenance": false,
+    "provenance": true,
     "tag": "latest"
   },
   "repository": {

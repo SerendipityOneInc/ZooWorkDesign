@@ -9,7 +9,7 @@ export async function verifyRegistryTag(item, tag, {
     // A successful tag write can be followed by stale registry reads. Only retry
     // the read: re-publishing or re-promoting could overwrite a newer delivery.
     const response = await fetchImpl(`${registry}/-/package/${encodeURIComponent(item.name)}/dist-tags`, {
-      headers: { Authorization: `Bearer ${process.env.NODE_AUTH_TOKEN}`, 'Cache-Control': 'no-cache' },
+      headers: { 'Cache-Control': 'no-cache' },
       cache: 'no-store',
       signal: AbortSignal.timeout(5000),
     });
