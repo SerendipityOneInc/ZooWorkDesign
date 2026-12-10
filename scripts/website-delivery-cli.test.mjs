@@ -20,9 +20,9 @@ test('website CLI deploys and verifies paired artifacts without npm authenticati
     const baseVersions = { design: '3.0.0', chat: '1.0.0' };
     const delivery = { ...source, sourceCommit: source.headCommit, baseVersions, versions: deliveryVersions(baseVersions, source) };
     const packages = [];
-    for (const [name, version] of [['@zooclaw/zooworkdesign', delivery.versions.design], ['@zooclaw/zooworkdesign-chat', delivery.versions.chat]]) {
+    for (const [name, version] of [['@zoowork/design-system', delivery.versions.design], ['@zoowork/chat-ui', delivery.versions.chat]]) {
       const manifest = { name, version, publishConfig: { registry, access: 'public', provenance: false } };
-      if (name.endsWith('-chat')) manifest.dependencies = { '@zooclaw/zooworkdesign': delivery.versions.design };
+      if (name === '@zoowork/chat-ui') manifest.dependencies = { '@zoowork/design-system': delivery.versions.design };
       json(join(root, 'fixture/package/package.json'), manifest);
       const file = `${name.replace('@', '').replace('/', '-')}-${version}.tgz`;
       execFileSync('tar', ['-czf', join(root, 'artifacts', file), '-C', join(root, 'fixture'), 'package']);

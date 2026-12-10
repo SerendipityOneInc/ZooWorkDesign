@@ -14,7 +14,7 @@ import {
   SelectTrigger, SelectValue, Separator, Switch,
   Tabs, TabsContent, TabsList, TabsTrigger, Textarea,
   Tooltip, TooltipContent, TooltipTrigger,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/design-system'
 
 // example: Button
 export function ButtonExample() {

@@ -1,6 +1,6 @@
 # npm 首发检查清单
 
-公开包为 `@zooclaw/zooworkdesign` 与 `@zooclaw/zooworkdesign-chat`。由发布维护者确认权限，并使用 Verify → 配套打包 → npm → Pages → 通道提升流程。
+公开包为 `@zoowork/design-system` 与 `@zoowork/chat-ui`。由发布维护者确认权限，并使用 Verify → 配套打包 → npm → Pages → 通道提升流程。
 
 官网可由独立的 **Publish website** 流程先行部署；它不发布 npm，也不代表两个包已可安装。两个流程共用部署队列，同一版本的官网重试会保留 npm 发布证据。
 
@@ -27,8 +27,8 @@
 可使用匿名查询确认安装入口：
 
 ```sh
-curl -fsS https://registry.npmjs.org/@zooclaw%2fzooworkdesign/latest
-curl -fsS https://registry.npmjs.org/@zooclaw%2fzooworkdesign-chat/latest
+curl -fsS https://registry.npmjs.org/@zoowork%2fdesign-system/latest
+curl -fsS https://registry.npmjs.org/@zoowork%2fchat-ui/latest
 ```
 
 只有实际发布并通过匿名安装验收后，才将入口标为可用。源码或 CI 检查通过本身不代表 npm 已发布。

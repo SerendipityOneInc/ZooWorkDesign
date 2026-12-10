@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button, ProductSendIcon } from '@zooclaw/zooworkdesign'
+import { Button, ProductSendIcon } from '@zoowork/design-system'
 import { AttachmentChip, AudioAttachment, ChatComposer, UserMessage, VideoAttachment, getProductComposerPresentation, type AttachmentView, type ChatUiAttachment } from './source'
 import { ChatExample, ChatSection, demoAudio, demoVideo, useChatCopy } from './shared'
 import { AttachmentPreviewDialog, PreviewAttachments, previewCsv, previewImage, previewReport } from './PreviewAttachments'

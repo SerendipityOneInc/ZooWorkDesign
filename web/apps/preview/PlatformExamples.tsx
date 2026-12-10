@@ -4,7 +4,7 @@ import {
   Button, Calendar, Carousel, GridItem, Input, LayoutContainer, LayoutGrid, Progress, Segmented,
   Skeleton, Sparkline, Spinner, Splitter, Statistic, StatisticCountdown, Tooltip, TooltipContent, TooltipTrigger,
   sonnerToast,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/design-system'
 import { PreviewMessage, usePreviewLocale } from './locale'
 
 function useCopy() {

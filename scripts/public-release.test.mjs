@@ -4,13 +4,13 @@ import { readFileSync } from 'node:fs';
 import { registry, validatePackage } from './release-utils.mjs';
 import { matchesLivePreview } from './delivery-model.mjs';
 
-const manifest = (name = '@zooclaw/zooworkdesign', version = '3.0.0') => ({
+const manifest = (name = '@zoowork/design-system', version = '3.0.0') => ({
   name, version, publishConfig: { registry, access: 'public', provenance: false },
 });
 
 test('public releases only accept the two newly approved package names', () => {
   validatePackage(manifest());
-  validatePackage(manifest('@zooclaw/zooworkdesign-chat', '0.1.0-alpha.1'));
+  validatePackage(manifest('@zoowork/chat-ui', '0.1.0-alpha.1'));
   for (const name of ['@zooclaw/design-system', '@zooclaw/chat-ui', '@other/zooworkdesign']) {
     assert.throws(() => validatePackage(manifest(name)));
   }
@@ -19,7 +19,7 @@ test('public releases only accept the two newly approved package names', () => {
 test('public release retains access and registry boundaries while accepting stable Chat', () => {
   assert.throws(() => validatePackage({ ...manifest(), publishConfig: { registry, access: 'restricted', provenance: false } }));
   assert.throws(() => validatePackage({ ...manifest(), publishConfig: { registry: 'https://example.com', access: 'public', provenance: false } }));
-  validatePackage(manifest('@zooclaw/zooworkdesign-chat', '1.0.0'));
+  validatePackage(manifest('@zoowork/chat-ui', '1.0.0'));
 });
 
 test('shipped license inventories identify their actual public package', () => {
@@ -33,8 +33,8 @@ test('shipped license inventories identify their actual public package', () => {
 
 test('promotion requires live Pages to match both public packages and the verified source', () => {
   const packages = [
-    { name: '@zooclaw/zooworkdesign', version: '3.0.1', tag: 'latest' },
-    { name: '@zooclaw/zooworkdesign-chat', version: '0.1.0-alpha.2', tag: 'next' },
+    { name: '@zoowork/design-system', version: '3.0.1', tag: 'latest' },
+    { name: '@zoowork/chat-ui', version: '0.1.0-alpha.2', tag: 'next' },
   ];
   const delivery = { runId: 123, runAttempt: 1, headCommit: 'a'.repeat(40), sourceCommit: 'b'.repeat(40) };
   const page = { version: packages[0].version, chatUiVersion: packages[1].version, sourceCommit: delivery.sourceCommit, delivery, packages };

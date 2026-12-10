@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 公开 npm 包名改为 `@zoowork/design-system` 与 `@zoowork/chat-ui`（发布到公开组织 zoowork）；基础包版本延续此前私有包的编号，从 3.0.61 之后继续递增。
+
 - 修复窄屏组件目录的长代码、按钮说明及连接卡片溢出问题；首页、组件目录和组合示例共用主题偏好，跳转和刷新后保持用户选择。
 
 - 更新待发布记录中的 Chat UI 状态，移除缺少关联链接时的 PR 待提交占位；保留公开 npm 首发待完成的说明。
@@ -16,7 +18,7 @@
 
 - 预览更新记录补充 Chat UI 上传、只读和模型选择器修复，以及正式版候选的接入与验收范围。
 
-- First public source snapshot, distributed as `@zooclaw/zooworkdesign`. Public npm packages and the component preview use matching verified build versions. Installation does not require access to the earlier private packages.
+- First public source snapshot, distributed as `@zoowork/design-system`. Public npm packages and the component preview use matching verified build versions. Installation does not require access to the earlier private packages.
 - Original code uses Apache 2.0. Preserve third-party notices, font licenses and the separate CC BY 4.0 grant for explicitly listed artwork.
 - Foundations, forms, navigation, data display, feedback, workspace layouts and light/dark themes; typed APIs and 20 runnable component guides.
 - Homepage and composition examples use real components; corrected WebKit mobile-menu Escape and focus return.

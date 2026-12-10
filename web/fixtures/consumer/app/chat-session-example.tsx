@@ -1,11 +1,11 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { Button } from '@zooclaw/zooworkdesign'
+import { Button } from '@zoowork/design-system'
 import {
   ChatComposer, ChatShell, ChatThread, ComposerEffortPanel, ModelPicker,
   type ChatUiAttachment, type ChatUiMessage, type ComposerEffortLevel,
-} from '@zooclaw/zooworkdesign-chat'
+} from '@zoowork/chat-ui'
 
 const models = [
   { id: 'auto', label: 'Automatic', description: 'Host-selected model' },

@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { AttachmentChip, ChatComposer, ChatMessage, ChatThread } from '../index'
 import type { ChatUiMessage } from '../types'
 
-describe('@zooclaw/zooworkdesign-chat', () => {
+describe('@zoowork/chat-ui', () => {
   it('renders user and assistant messages with accessible labels', () => {
     render(
       <>

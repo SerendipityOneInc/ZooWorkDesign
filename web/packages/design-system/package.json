@@ -1,6 +1,6 @@
 {
-  "name": "@zooclaw/zooworkdesign",
-  "version": "3.0.0",
+  "name": "@zoowork/design-system",
+  "version": "3.0.61",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

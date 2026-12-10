@@ -23,7 +23,7 @@ import {
   UpdateActionButton,
   UpdateAvailableBadge,
   PromotionBadge,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/design-system'
 import { usePreviewLocale } from './locale'
 import { previewAsset } from './preview-assets'
 

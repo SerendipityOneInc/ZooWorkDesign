@@ -1,5 +1,5 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@zooclaw/zooworkdesign'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@zoowork/design-system'
 import { useState } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 

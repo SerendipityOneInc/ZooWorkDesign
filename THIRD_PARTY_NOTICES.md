@@ -4,7 +4,7 @@ Audit date: 2026-12-03. Original upstream copyright, permission, warranty, NOTIC
 
 This repository inventory covers all 433 locked package versions, including development, test and optional platform dependencies. npm package inventories contain only their runtime and peer graphs.
 
-Source adaptations and original MIT copyright statements: [shadcn/ui and Heroicons](third-party/SOURCE_ATTRIBUTION.md). In chat-ui these foundation adaptations are supplied by the companion @zooclaw/zooworkdesign dependency. Code licensing and asset exclusions: [LICENSING.md](LICENSING.md).
+Source adaptations and original MIT copyright statements: [shadcn/ui and Heroicons](third-party/SOURCE_ATTRIBUTION.md). In chat-ui these foundation adaptations are supplied by the companion @zoowork/design-system dependency. Code licensing and asset exclusions: [LICENSING.md](LICENSING.md).
 
 | Dependency | Audited version | License | Author from metadata | Original license / notices |
 | --- | --- | --- | --- | --- |

@@ -1,4 +1,4 @@
-import { Button } from '@zooclaw/zooworkdesign'
+import { Button } from '@zoowork/design-system'
 import { usePreviewLocale } from './locale'
 
 // GitHub Octicons mark-github-16, MIT, Copyright (c) 2026 GitHub Inc.

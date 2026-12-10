@@ -3,7 +3,7 @@ import { ChatReleaseBadge } from './ChatReleaseStatus'
 import { useEffect, useRef, useState } from 'react'
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline'
 import { Button, Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList,
-  Dialog, DialogContent, DialogTitle, DialogDescription, Kbd } from '@zooclaw/zooworkdesign'
+  Dialog, DialogContent, DialogTitle, DialogDescription, Kbd } from '@zoowork/design-system'
 import { CATALOG, type CatalogId } from './catalog'
 import { usePreviewLocale, translatePreview } from './locale'
 

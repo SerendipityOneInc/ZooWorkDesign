@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Avatar, AvatarFallback, Button, ProductSendIcon } from '@zooclaw/zooworkdesign'
+import { Avatar, AvatarFallback, Button, ProductSendIcon } from '@zoowork/design-system'
 import { AssistantMessage, ChatActivity, ChatComposer, ChatShell, ReplyArrowIcon, UserMessage, getProductComposerPresentation, truncateQuoteText, type AttachmentView, type RichTextInputHandle } from './source'
 import { ComposerAddMenuExample } from './ComposerAddMenuExample'
 import { ComposerModelExample } from '../ChatComposerExamples'

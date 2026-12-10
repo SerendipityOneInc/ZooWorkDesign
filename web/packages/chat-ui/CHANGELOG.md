@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 公开 npm 包名改为 `@zoowork/design-system` 与 `@zoowork/chat-ui`（发布到公开组织 zoowork）；基础包版本延续此前私有包的编号，从 3.0.61 之后继续递增。
+
 - 模型降级与订阅提醒在窄屏下自动换行，保留完整提示和操作入口。
 
 - Chat UI 转为 1.0 稳定版源码基线，支持 main → latest 和 PR → preview；保留旧 Alpha 版本兼容。公开 npm 首发仍由研发执行。
@@ -10,7 +12,7 @@
 - 修复模型说明浮层退场时第一次 Esc 无法关闭选择器的问题。
 - 随包提供完整会话接入示例和宿主状态约定；真实安装包覆盖会话、上传重试、停止及模型/思考强度的三浏览器验收。稳定版发布仍待完成。
 
-- First public source snapshot, distributed as `@zooclaw/zooworkdesign-chat`. Public npm packages and the component preview use matching verified build versions. Installation does not require access to the earlier private packages.
+- First public source snapshot, distributed as `@zoowork/chat-ui`. Public npm packages and the component preview use matching verified build versions. Installation does not require access to the earlier private packages.
 - Original code uses Apache 2.0. Preserve third-party notices, font licenses and the separate CC BY 4.0 grant for explicitly listed artwork.
 - Chat UI includes composers, messages, attachments, pickers and sessions. Its 1.0 stable source baseline targets latest alongside the companion foundation package; public npm publication remains pending. Legacy Alpha builds remain compatible with next.
 - Homepage and composition examples use real components; corrected WebKit mobile-menu Escape and focus return.

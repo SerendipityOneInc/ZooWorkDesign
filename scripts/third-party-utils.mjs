@@ -66,7 +66,7 @@ function notices(records, folder) {
   const lines = ['# Third-party notices / 第三方署名与许可', '',
     `Audit date: ${inventory.auditDate}. Original upstream copyright, permission, warranty, NOTICE and other supplied notices are retained verbatim in the linked files. Author names below come from package metadata and do not replace copyright-holder statements in those files.`, '',
     folder ? `This list covers the audited runtime and peer dependency graph of ${JSON.parse(read(`web/packages/${folder}/package.json`)).name}, including its workspace dependencies. npm dependencies remain external imports; this is not a claim that their code is bundled into this archive. Peer versions are the versions verified in this repository, not a restriction on consumer resolution.` : `This repository inventory covers all ${inventory.records.length} locked package versions, including development, test and optional platform dependencies. npm package inventories contain only their runtime and peer graphs.`, '',
-    'Source adaptations and original MIT copyright statements: [shadcn/ui and Heroicons](third-party/SOURCE_ATTRIBUTION.md). In chat-ui these foundation adaptations are supplied by the companion @zooclaw/zooworkdesign dependency. Code licensing and asset exclusions: [LICENSING.md](LICENSING.md).', '',
+    'Source adaptations and original MIT copyright statements: [shadcn/ui and Heroicons](third-party/SOURCE_ATTRIBUTION.md). In chat-ui these foundation adaptations are supplied by the companion @zoowork/design-system dependency. Code licensing and asset exclusions: [LICENSING.md](LICENSING.md).', '',
     '| Dependency | Audited version | License | Author from metadata | Original license / notices |', '| --- | --- | --- | --- | --- |'];
   const clean = text => String(text || 'See original notices').replaceAll('|', '\\|').replaceAll('\n', ' ');
   for (const r of records) lines.push(`| [${r.name}](${r.source}) | ${r.version} | ${r.license} | ${clean(r.author)} | ${r.licenseFiles.map(f => `[${f.path.split('/').at(-1)}](third-party/${f.path})`).join('; ') || 'MIT declared in version metadata; standalone upstream LICENSE not located. Evidence limitation retained.'} |`);
@@ -93,7 +93,7 @@ export function expectedFiles(folder) {
   for (const item of [...records, ...fonts, { licenseFiles: inventory.copiedLicenseFiles }]) {
     for (const file of item.licenseFiles) files.set(`third-party/${file.path}`, read(`third-party/${file.path}`));
   }
-  const subset = folder ? { ...inventory, packageName: JSON.parse(read(`web/packages/${folder}/package.json`)).name, records, fonts, copiedSourcesLocation: folder === 'chat-ui' ? '@zooclaw/zooworkdesign companion package' : 'this package' } : inventory;
+  const subset = folder ? { ...inventory, packageName: JSON.parse(read(`web/packages/${folder}/package.json`)).name, records, fonts, copiedSourcesLocation: folder === 'chat-ui' ? '@zoowork/design-system companion package' : 'this package' } : inventory;
   files.set('third-party/inventory.json', Buffer.from(JSON.stringify(subset, null, 2) + '\n'));
   return files;
 }

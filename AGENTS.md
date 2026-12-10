@@ -2,7 +2,7 @@
 
 - React Web components: `web/packages/design-system`; Chat UI: `web/packages/chat-ui`; catalog: `web/apps/preview`.
 - Node 24, pnpm 10.26.2. Run pnpm from `web/`. Keep React external, module-level client boundaries, CSS exports, types and asset-relative paths.
-- Public packages are exclusively `@zooclaw/zooworkdesign` and `@zooclaw/zooworkdesign-chat`, using npmjs.org and `access: public`. Never publish or change permissions for the separate legacy private package names.
+- Public packages are exclusively `@zoowork/design-system` and `@zoowork/chat-ui`, using npmjs.org and `access: public`. Never publish or change permissions for the separate legacy private package names.
 - Chat has an approved 1.0.0 stable source baseline. Both stable packages use `latest`; verified same-repository PR builds use `preview` / `pr-N`. Legacy Alpha bases remain compatible with `next`. Stable patch versions add the existing Verify run_number; do not reset that counter.
 - The publishing maintainer owns npm publication. Keep the public delivery workflow disabled until they enable it after verification; source/UI readiness does not mean registry publication has happened.
 - Before release: build, typecheck, lint, test, test:release, build:preview, pack:release, verify:theme, verify:consumer, verify:preview. Test the actual tgz and both packages together.

@@ -43,8 +43,8 @@ test('stable Chat delivery must preserve its exact verified version and latest c
   const delivery = { ...source, sourceCommit: source.headCommit, baseVersions: { design: '3.0.0', chat: '1.0.0' } };
   delivery.versions = deliveryVersions(delivery.baseVersions, source);
   const packages = [
-    { name: '@zooclaw/zooworkdesign', version: delivery.versions.design, tag: 'latest' },
-    { name: '@zooclaw/zooworkdesign-chat', version: delivery.versions.chat, tag: 'latest' },
+    { name: '@zoowork/design-system', version: delivery.versions.design, tag: 'latest' },
+    { name: '@zoowork/chat-ui', version: delivery.versions.chat, tag: 'latest' },
   ];
   const page = { version: packages[0].version, chatUiVersion: packages[1].version, sourceCommit: delivery.sourceCommit, delivery };
   validateDelivery({ delivery, source, packages, page });
@@ -67,8 +67,8 @@ test('npm and webpage must match the verified run, attempt, source and version p
   const delivery = { ...context, sourceCommit: 'b'.repeat(40), baseVersions: bases, versions: deliveryVersions(bases, context) };
   const source = { ...context, sourceCommit: delivery.sourceCommit };
   const packages = [
-    { name: '@zooclaw/zooworkdesign', version: delivery.versions.design, tag: 'preview' },
-    { name: '@zooclaw/zooworkdesign-chat', version: delivery.versions.chat, tag: 'preview' },
+    { name: '@zoowork/design-system', version: delivery.versions.design, tag: 'preview' },
+    { name: '@zoowork/chat-ui', version: delivery.versions.chat, tag: 'preview' },
   ];
   const page = { version: packages[0].version, chatUiVersion: packages[1].version, sourceCommit: delivery.sourceCommit, delivery };
   validateDelivery({ delivery, source, packages, page });

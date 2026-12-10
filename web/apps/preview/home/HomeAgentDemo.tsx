@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowPathIcon, DocumentTextIcon, MagnifyingGlassIcon, SparklesIcon } from '@heroicons/react/24/outline'
-import { Avatar, AvatarFallback, Badge, Button, Checkbox, ProductSendIcon } from '@zooclaw/zooworkdesign'
-import { AssistantMessage, ChatActivity, ChatComposer, UserMessage, getProductComposerPresentation, type ChatUiAttachment } from '@zooclaw/zooworkdesign-chat'
+import { Avatar, AvatarFallback, Badge, Button, Checkbox, ProductSendIcon } from '@zoowork/design-system'
+import { AssistantMessage, ChatActivity, ChatComposer, UserMessage, getProductComposerPresentation, type ChatUiAttachment } from '@zoowork/chat-ui'
 import { ChatPreviewProvider, demoAgentImage, useChatCopy } from '../chat-ui/shared'
 
 type Turn = { id: string; role: 'user' | 'assistant'; text?: string }

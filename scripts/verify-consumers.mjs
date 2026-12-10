@@ -18,7 +18,7 @@ for (const item of packages) {
   cpSync(resolve(root, 'artifacts', item.file), target);
   pkg.dependencies[item.name] = `file:../${item.file}`;
 }
-pkg.pnpm = { overrides: { '@zooclaw/zooworkdesign': pkg.dependencies['@zooclaw/zooworkdesign'] }, onlyBuiltDependencies: ['esbuild', '@tailwindcss/oxide', 'sharp'] };
+pkg.pnpm = { overrides: { '@zoowork/design-system': pkg.dependencies['@zoowork/design-system'] }, onlyBuiltDependencies: ['esbuild', '@tailwindcss/oxide', 'sharp'] };
 writeFileSync(join(cwd, 'package.json'), JSON.stringify(pkg, null, 2) + '\n');
 // This deliberately independent install checks real published dependency ranges.
 // The repository install is frozen; this disposable consumer has no workspace aliases.
@@ -33,7 +33,7 @@ assert.match(html, /Server-rendered button/);
 assert.match(html, /SSR/);
 assert.doesNotMatch(html, /file:\/\//);
 const installedRequire = createRequire(join(cwd, 'package.json'));
-const installed = installedRequire.resolve('@zooclaw/zooworkdesign');
+const installed = installedRequire.resolve('@zoowork/design-system');
 assert.ok(installed.startsWith(realpathSync(temp) + '/'), 'Consumer must not resolve to workspace source');
 const client = readFileSync(join(installed, '..', 'components', 'tabs.js'), 'utf8');
 assert.match(client, /^['"]use client['"]/);

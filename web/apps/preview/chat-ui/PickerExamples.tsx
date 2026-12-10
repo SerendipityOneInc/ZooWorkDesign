@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { BoltIcon } from '@heroicons/react/24/outline'
-import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, Segmented } from '@zooclaw/zooworkdesign'
+import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, Segmented } from '@zoowork/design-system'
 import { AgentPicker, SkillStoreDialog, SkillsSubMenu } from './source'
 import { ComposerModelExample } from '../ChatComposerExamples'
 import { EffortPanelSpecimen } from './ModelEffortExample'

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Button } from '@zooclaw/zooworkdesign'
+import { Button } from '@zoowork/design-system'
 import { ERMPCardRenderer, InteractiveCards, QuickActionCards, SpecialistConsentCard, SpecialistOpenCard, type ERMPCard, type InteractiveCardView } from './source'
 import { ChatExample, ChatSection, demoAudio, demoImage, demoVideo, useChatCopy } from './shared'
 import { CHAT_UI_COMPONENTS } from './registry'

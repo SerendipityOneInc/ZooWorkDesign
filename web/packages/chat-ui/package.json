@@ -1,5 +1,5 @@
 {
-  "name": "@zooclaw/zooworkdesign-chat",
+  "name": "@zoowork/chat-ui",
   "version": "1.0.0",
   "type": "module",
   "main": "./dist/index.js",
@@ -27,7 +27,7 @@
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
-    "@zooclaw/zooworkdesign": "workspace:*",
+    "@zoowork/design-system": "workspace:*",
     "clsx": "^2.1.1",
     "ldrs": "^1.1.9",
     "motion": "^12.40.0",

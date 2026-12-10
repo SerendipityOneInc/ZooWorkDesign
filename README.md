@@ -39,22 +39,22 @@ pnpm build
 pnpm pack:release
 ```
 
-The two tgz files and their exact names are recorded in `artifacts/release.json` at the repository root. Follow [local package installation](docs/CONSUMING.md#源码打包接入当前可用) to install them in your app. The intended public package names are `@zooclaw/zooworkdesign` and `@zooclaw/zooworkdesign-chat`; do not assume `latest` exists before the release announcement.
+The two tgz files and their exact names are recorded in `artifacts/release.json` at the repository root. Follow [local package installation](docs/CONSUMING.md#源码打包接入当前可用) to install them in your app. The intended public package names are `@zoowork/design-system` and `@zoowork/chat-ui`; do not assume `latest` exists before the release announcement.
 
 ```css
 @import 'tailwindcss';
-@import '@zooclaw/zooworkdesign/tailwind.css';
-@import '@zooclaw/zooworkdesign/brand.css';
+@import '@zoowork/design-system/tailwind.css';
+@import '@zoowork/design-system/brand.css';
 /* Website components */
-@import '@zooclaw/zooworkdesign/marketing.css';
+@import '@zoowork/design-system/marketing.css';
 /* If Chat UI is installed */
-@import '@zooclaw/zooworkdesign-chat/tailwind.css';
+@import '@zoowork/chat-ui/tailwind.css';
 ```
 
 Set `data-brand-theme="paper-focus"` on your HTML root; add `class="dark"` for dark mode. Configure Tailwind's Vite or PostCSS plugin. Read [integration](docs/CONSUMING.md) for the complete setup.
 
 ```tsx
-import { Button, Card, CardContent, CardHeader, CardTitle } from '@zooclaw/zooworkdesign'
+import { Button, Card, CardContent, CardHeader, CardTitle } from '@zoowork/design-system'
 
 export function AgentCard() {
   return <Card>
@@ -84,8 +84,8 @@ The library provides UI. Authentication, business permissions, APIs, routing, up
 
 | Package | Current source status | Content |
 | --- | --- | --- |
-| `@zooclaw/zooworkdesign` | Public npm launch pending | Foundations, components, layouts and themes |
-| `@zooclaw/zooworkdesign-chat` | 1.0 stable source; public npm pending | Composers, messages, pickers and complete sessions |
+| `@zoowork/design-system` | Public npm launch pending | Foundations, components, layouts and themes |
+| `@zoowork/chat-ui` | 1.0 stable source; public npm pending | Composers, messages, pickers and complete sessions |
 
 After the public launch, use the paired versions recorded in the Release and its matching preview metadata. PR artifacts are candidates, not stable releases. Update and commit your application's lockfile deliberately. [Complete Chat integration and state contract](web/packages/chat-ui/README.md).
 

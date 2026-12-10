@@ -16,7 +16,7 @@ import {
   type MentionOption,
   type MentionsLabels,
   type MentionsValue,
-} from '@zooclaw/zooworkdesign'
+} from '@zoowork/design-system'
 import { RichTextInput, type RichTextInputProps } from './editor/RichTextInput'
 import { editorCaretRect, editorSelection, setEditorSelection } from './editor/mention-dom'
 

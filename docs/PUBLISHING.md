@@ -1,6 +1,6 @@
 # Public package and preview delivery
 
-This repository publishes only `@zooclaw/zooworkdesign` and `@zooclaw/zooworkdesign-chat` to npmjs.org with `access: public`. It never changes the visibility or contents of the separate legacy private packages.
+This repository publishes only `@zoowork/design-system` and `@zoowork/chat-ui` to npmjs.org with `access: public`. It never changes the visibility or contents of the separate legacy private packages.
 
 ## Publication responsibility
 
