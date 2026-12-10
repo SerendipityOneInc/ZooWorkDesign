@@ -5,7 +5,7 @@ import { registry, validatePackage } from './release-utils.mjs';
 import { matchesLivePreview } from './delivery-model.mjs';
 
 const manifest = (name = '@zoowork/design-system', version = '3.0.0') => ({
-  name, version, publishConfig: { registry, access: 'public', provenance: false },
+  name, version, publishConfig: { registry, access: 'public', provenance: true },
 });
 
 test('public releases only accept the two newly approved package names', () => {
@@ -17,8 +17,8 @@ test('public releases only accept the two newly approved package names', () => {
 });
 
 test('public release retains access and registry boundaries while accepting stable Chat', () => {
-  assert.throws(() => validatePackage({ ...manifest(), publishConfig: { registry, access: 'restricted', provenance: false } }));
-  assert.throws(() => validatePackage({ ...manifest(), publishConfig: { registry: 'https://example.com', access: 'public', provenance: false } }));
+  assert.throws(() => validatePackage({ ...manifest(), publishConfig: { registry, access: 'restricted', provenance: true } }));
+  assert.throws(() => validatePackage({ ...manifest(), publishConfig: { registry: 'https://example.com', access: 'public', provenance: true } }));
   validatePackage(manifest('@zoowork/chat-ui', '1.0.0'));
 });
 

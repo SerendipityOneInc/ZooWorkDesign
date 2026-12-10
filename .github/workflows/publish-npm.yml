@@ -54,7 +54,10 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-          registry-url: https://registry.npmjs.org
+      # npm Trusted Publishing (OIDC): publish and dist-tag need npm >= 11.21.
+      # No registry-url/NODE_AUTH_TOKEN, so npm exchanges the GitHub OIDC token.
+      - name: Install npm with trusted publishing support
+        run: npm install -g npm@11.21.3
       - name: Resolve successful current source
         id: source
         run: node scripts/deliver.mjs resolve
@@ -74,9 +77,6 @@ jobs:
       - name: Stage verified public packages
         id: staged
         if: steps.source.outputs.eligible == 'true' && env.DELIVERY_EXECUTE == 'true'
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: 'false'
         run: node scripts/deliver.mjs stage
       - name: Upload verified Pages output
         if: steps.staged.outputs.replace_preview == 'true'
@@ -91,8 +91,6 @@ jobs:
           artifact_name: github-pages-${{ github.run_attempt }}
       - name: Verify anonymous package access and promote matching channels
         if: steps.source.outputs.eligible == 'true' && env.DELIVERY_EXECUTE == 'true'
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: node scripts/deliver.mjs finalize
       - name: Report delivery failure to the source commit
         if: failure() && env.DELIVERY_EXECUTE == 'true'

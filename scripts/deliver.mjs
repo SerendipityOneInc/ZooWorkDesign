@@ -144,7 +144,6 @@ async function finalizeWebsite(bundle) {
 async function stage(bundle) {
   const { source, delivery, packages, page } = bundle;
   await checkProvenance(bundle);
-  assert.ok(process.env.NODE_AUTH_TOKEN, 'Configure NPM_TOKEN for the two public packages before publishing');
   const pages = await github(`repos/${repository}/pages`);
   assert.equal(new URL(pages.html_url).href, site);
   assert.equal(pages.build_type, 'workflow', 'Enable GitHub Pages with GitHub Actions as its source');
@@ -155,7 +154,6 @@ async function stage(bundle) {
   assert.ok(plan.publish, 'A newer preview has already been published; refusing rollback');
   writeJson(resolve(privateDir, 'plan.json'), { ...plan, previous: previous.delivery ?? null });
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `replace_preview=${plan.replacePreview}\n`);
-  execFileSync('pnpm', ['whoami', '--registry', registry], { cwd: resolve(root, 'web'), stdio: 'pipe' });
   execFileSync(process.execPath, [resolve(root, 'scripts/publish-release.mjs'), '--execute', `--staging-tag=delivery-${source.runId}-${source.runAttempt}`], { cwd: root, stdio: 'inherit' });
   // Anonymous reads prove these are public packages, not merely readable with our token.
   for (const item of packages) await registryPackage(item);
@@ -185,7 +183,7 @@ async function finalize(bundle) {
   assertCurrentSource(await sourceState(source.runId), source);
   for (const item of packages) {
     for (const tag of promotionTags(item, source, replacePreview)) {
-      execFileSync('pnpm', ['exec', 'npm', 'dist-tag', 'add', `${item.name}@${item.version}`, tag, '--registry', registry], { cwd: resolve(root, 'web'), stdio: 'inherit' });
+      execFileSync('npm', ['dist-tag', 'add', `${item.name}@${item.version}`, tag, '--registry', registry], { cwd: resolve(root, 'web'), stdio: 'inherit' });
       await verifyRegistryTag(item, tag);
     }
     await registryPackage(item);

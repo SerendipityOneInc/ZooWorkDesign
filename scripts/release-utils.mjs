@@ -5,7 +5,7 @@ export function integrity(bytes) { return `sha512-${createHash('sha512').update(
 export function releaseTag(version) { return /(?:-|\.)pr\.\d+\./.test(version) ? 'preview' : version.includes('-') ? 'next' : 'latest'; }
 export function validatePackage(pkg) {
   if (!['@zoowork/design-system', '@zoowork/chat-ui'].includes(pkg.name)) throw new Error('Unexpected release package');
-  if (pkg.private || pkg.publishConfig?.access !== 'public' || pkg.publishConfig?.registry !== registry || pkg.publishConfig?.provenance !== false) throw new Error(`Unsafe publish configuration: ${pkg.name}`);
+  if (pkg.private || pkg.publishConfig?.access !== 'public' || pkg.publishConfig?.registry !== registry || pkg.publishConfig?.provenance !== true) throw new Error(`Unsafe publish configuration: ${pkg.name}`);
   if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(pkg.version)) throw new Error('Invalid release version');
   for (const version of Object.values(pkg.dependencies ?? {})) {
     if (/^(workspace:|file:|link:)/.test(version)) throw new Error('Non-portable dependency in packed manifest');

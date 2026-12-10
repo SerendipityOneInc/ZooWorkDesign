@@ -7,13 +7,13 @@
 ## 发布前
 
 1. 确认候选提交已经合并到 main，并通过最新的 Verify；包名、版本、许可证、资源范围和构建来源一致。
-2. 确认 `NPM_TOKEN` 已通过 GitHub Actions Secrets 提供给本仓库，且可发布两个目标包。Secret 名称可见不代表 npm 写权限；不要将凭据写入源码、日志或文档。
+2. 确认两个包在 npmjs.com 上已配置 Trusted Publishing（仓库 `SerendipityOneInc/ZooWorkDesign`、工作流 `publish-npm.yml`、环境 `github-pages`，并勾选 Allow npm dist-tag）。仓库不保存任何 npm Token；不要将凭据写入源码、日志或文档。
 3. 按 [PUBLISHING.md](../PUBLISHING.md) 配置 Pages 和发布权限。具体账号、权限配置状态及内部审批记录在私有渠道维护。
 
 ## 执行首发
 
 1. 维护者完成检查后启用 `Publish packages and preview`，选择当前 main 最新成功的 Verify run ID。
-2. 先以 `dry_run=true` 核对产物，再以 `dry_run=false` 执行。dry-run 不验证 npm Token；不要使用已过期或被新提交替代的产物。
+2. 先以 `dry_run=true` 核对产物，再以 `dry_run=false` 执行。dry-run 不验证 npm 发布权限；不要使用已过期或被新提交替代的产物。
 3. 查看 `Delivery / npm + preview` 成功状态。后续成功 Verify 使用同一套自动流程；版本规则及失败恢复见 [PUBLISHING.md](../PUBLISHING.md)。
 
 ## 发布后

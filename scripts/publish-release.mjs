@@ -22,15 +22,16 @@ for (const item of packages) {
 if (dryRun) {
   for (const item of packages) console.log(`[dry-run] ${item.name}@${item.version} → ${registry} (public, ${item.tag})`);
 } else {
-  if (!process.env.NODE_AUTH_TOKEN) throw new Error('Configure the repository/organization NPM_TOKEN secret before publishing. Do not put tokens in source.');
-  // Authentication must succeed first: npm can return 404 for inaccessible private packages.
-  execFileSync('pnpm', ['whoami', '--registry', registry], { stdio: 'pipe' });
+  // npm Trusted Publishing: credentials come from the GitHub OIDC token at publish time.
+  // Never accept a long-lived token here; both packages are public, so lookups are anonymous.
+  if (process.env.NODE_AUTH_TOKEN || process.env.NPM_TOKEN) throw new Error('Long-lived npm tokens are not allowed; publish through npm Trusted Publishing (OIDC).');
+  if (!process.env.ACTIONS_ID_TOKEN_REQUEST_URL) throw new Error('npm Trusted Publishing requires GitHub Actions with id-token: write.');
   for (const item of packages) {
     const lookup = spawnSync('pnpm', ['view', `${item.name}@${item.version}`, '--json', '--registry', registry], { encoding: 'utf8' });
     if (classifyVersionLookup(lookup, item.integrity) === 'identical') {
       console.log(`Already published with identical integrity: ${item.name}@${item.version}`);
       continue;
     }
-    execFileSync('pnpm', ['publish', resolve(artifacts, item.file), '--access', 'public', '--tag', stagingTag ?? item.tag, '--registry', registry, '--provenance=false', '--no-git-checks', '--ignore-scripts'], { stdio: 'inherit' });
+    execFileSync('npm', ['publish', resolve(artifacts, item.file), '--access', 'public', '--tag', stagingTag ?? item.tag, '--registry', registry, '--provenance', '--ignore-scripts'], { stdio: 'inherit' });
   }
 }
