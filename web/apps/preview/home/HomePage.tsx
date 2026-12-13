@@ -58,7 +58,7 @@ function HomeContent() {
   const { locale, c } = useChatCopy()
   const release = chatReleaseCopy(locale)
   const catalog = (section = 'button') => `${import.meta.env.BASE_URL}?view=components&lang=${locale}#${section}`
-  const css = "@import 'tailwindcss';\n@import '@zoowork/design-system/tailwind.css';\n@import '@zoowork/design-system/brand.css';"
+  const css = "@import 'tailwindcss';\n@import '@zoowork/design-system/tailwind.css';\n@import '@zoowork/design-system/brand.css';\n@import '@zoowork/chat-ui/tailwind.css';"
   const example = `'use client'\n\nimport { useState } from 'react'\nimport { Button } from '@zoowork/design-system'\n\nexport function MyTool() {\n  const [count, setCount] = useState(0)\n\n  return (\n    <Button onClick={() => setCount(count + 1)}>\n      ${c('Ideas created', '已创建想法')} · {count}\n    </Button>\n  )\n}`
   return <div className="home-page" id="top">
     <a className="home-skip-link" href="#home-main">{c('Skip to content', '跳到正文')}</a>
@@ -112,13 +112,14 @@ function HomeContent() {
           <p className="home-scope-note">{c('Native iOS and macOS component libraries are not available yet.', '目前尚未提供 iOS 与 macOS 原生组件库。')}</p>
           <a className="home-text-link" href={`${repository}/blob/main/docs/CONSUMING.md`} target="_blank" rel="noopener noreferrer">{c('Read the integration guide', '阅读完整接入指南')}<ArrowUpRightIcon /></a>
         </div>
-        <div className="home-start-code"><p className="home-access-note"><span>{c('Open source', '开源许可')}</span>{c('Apache 2.0 code. Build the packages from source while the public npm launch is being prepared.', '代码采用 Apache 2.0。公开 npm 首发准备中，当前可从源码打包接入。')}</p>
-          <CopyCode label={c('Build packages', '源码打包')} code={`git clone ${repository}.git\ncd ZooWorkDesign/web\npnpm install --frozen-lockfile\npnpm build\npnpm pack:release`} />
+        <div className="home-start-code"><p className="home-access-note"><span>{c('Open source', '开源许可')}</span>{c('Apache 2.0 code. Install the public React and Chat UI packages from npm.', '代码采用 Apache 2.0。从 npm 安装公开的 React 与 Chat UI 组件包。')}</p>
+          <CopyCode label={c('Install from npm', 'npm 安装')} code="npm install @zoowork/design-system @zoowork/chat-ui" />
+          <p className="home-code-help"><a href="https://www.npmjs.com/package/@zoowork/design-system" target="_blank" rel="noopener noreferrer">@zoowork/design-system</a>{' · '}<a href="https://www.npmjs.com/package/@zoowork/chat-ui" target="_blank" rel="noopener noreferrer">@zoowork/chat-ui</a>{' · '}<a href={`${repository}/blob/main/docs/RELEASES.md`} target="_blank" rel="noopener noreferrer">{c('Release links & versions', '发布入口与版本')}</a></p>
           <Tabs defaultValue="react"><TabsList aria-label={c('Integration examples', '接入示例')}><TabsTrigger value="react">React</TabsTrigger><TabsTrigger value="css">CSS</TabsTrigger></TabsList><TabsContent value="react"><CopyCode label="MyTool.tsx" code={example} /></TabsContent><TabsContent value="css"><CopyCode label="globals.css" code={css} /><p className="home-code-help">{c('Configure the Tailwind 4 Vite or PostCSS plugin, and set data-brand-theme="paper-focus" on your html element. See the guide for the full setup.', '配置 Tailwind 4 的 Vite 或 PostCSS 插件，并在 html 元素设置 data-brand-theme="paper-focus"；完整配置见接入指南。')}</p></TabsContent></Tabs>
         </div>
       </section>
       </HomeReveal>
     </main>
-    <footer className="home-footer home-container"><div><SiteBrand /><span>{c('A little less setup. A little more making.', '少一点重复搭建，多一点创造。')}</span></div><nav aria-label={c('Footer', '页脚')}><a href={`${repository}/blob/main/docs/CONSUMING.md`} target="_blank" rel="noopener noreferrer">{c('Documentation', '接入文档')}</a><a href={`${repository}/blob/main/docs/FIGMA.md`} target="_blank" rel="noopener noreferrer">{c('Figma resources', 'Figma 资源')}</a><a href={catalog('changelog')}>{c('Changelog', '更新记录')}</a><a href={`${import.meta.env.BASE_URL}assets/licenses/index.html`}>{c('Credits & licenses', '署名与许可')}</a><a href={repository} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRightIcon /></a></nav></footer>
+    <footer className="home-footer home-container"><div><SiteBrand /><span>{c('A little less setup. A little more making.', '少一点重复搭建，多一点创造。')}</span></div><nav aria-label={c('Footer', '页脚')}><a href={`${repository}/blob/main/docs/RELEASES.md`} target="_blank" rel="noopener noreferrer">{c('Release links', '发布入口')}</a><a href={`${repository}/blob/main/docs/CONSUMING.md`} target="_blank" rel="noopener noreferrer">{c('Documentation', '接入文档')}</a><a href={`${repository}/blob/main/docs/FIGMA.md`} target="_blank" rel="noopener noreferrer">{c('Figma resources', 'Figma 资源')}</a><a href={catalog('changelog')}>{c('Changelog', '更新记录')}</a><a href={`${import.meta.env.BASE_URL}assets/licenses/index.html`}>{c('Credits & licenses', '署名与许可')}</a><a href={repository} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRightIcon /></a></nav></footer>
   </div>
 }

@@ -1,18 +1,23 @@
 # @zoowork/chat-ui
 
-**Ready · 1.0 稳定版源码**。Chat UI 的功能、真实安装包和设计呈现已完成验收，源码基线为 `1.0.0`。正式构建使用 `latest`；PR 候选使用 `preview`，不会占用稳定渠道。公开 npm 首发仍由发布负责人完成；当前可从源码打包接入，不把源码 Ready 等同于 npm 已发布。
+面向 React Web 的聊天输入框、消息、附件、选择器和完整会话组件。已在 npm 公开发布，使用稳定渠道 `latest`。React / React DOM 要求 19.x 内 >=19.2.7，样式使用 Tailwind CSS 4。
 
-ZooWork 聊天输入、Mention、消息、附件、活动状态、选择器和交互卡片。与设计系统共享基础组件，宿主注入业务数据和操作。
+```bash
+npm install @zoowork/design-system @zoowork/chat-ui
+```
 
-需要 React/React DOM >=19.2.7、Tailwind CSS 4 和 `@zoowork/design-system`。
+Chat 精确依赖配套基础库，请一起升级并提交应用 lockfile。按[接入指南](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/CONSUMING.md)配置基础库与 Chat 的 CSS 入口；接口请求、上传、流式回复与持久化由应用提供。[官网](https://serendipityoneinc.github.io/ZooWorkDesign/) · [正式发布入口](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/RELEASES.md)
+
+全局 CSS 入口：
 
 ```css
 @import 'tailwindcss';
 @import '@zoowork/design-system/tailwind.css';
+@import '@zoowork/design-system/brand.css';
 @import '@zoowork/chat-ui/tailwind.css';
 ```
 
-通过 `ChatUiProvider` 注入翻译和渲染能力。`ChatComposer` 的 `onSubmit` 由宿主连接真实消息接口。
+通过 `ChatUiProvider` 注入翻译和渲染能力；`ChatComposer.onSubmit` 由宿主连接真实消息接口。
 
 ## 最小完整会话
 
@@ -111,7 +116,7 @@ export function Conversation() {
 - 会话与状态：`ChatShell`、`ChatThread`、`ChatActivity`、加载/模型降级提示；任务起始页是可选组合。
 - 支持 React Web；Vite 与 Next.js App Router 通过真实包测试。原生 iOS/macOS、模型 API、文件存储、持久化会话不包含在包中。所有组件的完整属性类型随 `dist/*.d.ts` 交付。
 
-本 README 随安装包分发；完整源码见 [ZooWorkDesign](https://github.com/SerendipityOneInc/ZooWorkDesign)。首发前按 [源码打包接入指南](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/CONSUMING.md) 使用配套 tgz；公开 registry 版本与稳定渠道以正式 Release 为准。
+本 README 随安装包分发；完整源码见 [ZooWorkDesign](https://github.com/SerendipityOneInc/ZooWorkDesign)。按[接入指南](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/CONSUMING.md)从 npm 安装配套稳定版本；本地修改组件时仍可使用源码 tgz 验证。
 
 ## License and attribution
 

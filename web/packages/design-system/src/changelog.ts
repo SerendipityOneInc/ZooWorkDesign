@@ -23,19 +23,20 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
     revision: null,
     changes: {
       added: [
-        'Chat UI 包内补齐完整会话接入说明，并增加真实安装包的会话与选择器验收；稳定版发布仍待完成',
+        'Chat UI 包内补齐完整会话接入说明，并增加真实安装包的会话与选择器验收',
         '开放 ZooWorkDesign 基础组件与 Chat UI 源码，采用独立公开包名',
         '新增面向工具和 Agent 构建者的首页，提供可交互示例、接入说明与组件目录入口',
         '提供 20 个常用组件示例、主题指南与可交互组件组合',
         '提供 Apache 2.0 代码许可、第三方署名及范围明确的 CC BY 4.0 原创素材',
       ],
       changed: [
+        '官网与接入文档改用正式 npm 安装，汇总发布入口并说明配套版本与 Figma 独立发布状态',
         'npm 包改用 Trusted Publishing 发布并附带 provenance 来源证明，可在 npm 页面核对每个版本对应的源码提交与构建流程',
         '公开 npm 包名改为 @zoowork/design-system 与 @zoowork/chat-ui（发布到公开组织 zoowork）；基础包版本延续此前私有包的编号，从 3.0.61 之后继续递增',
         '账户与提及演示改用虚构身份，公开说明保留通用接入与发布信息',
         '补齐官网 Figma 资源与接入文档入口，统一预览和自动发布交接说明',
         '精简稳定版 Chat 的重复状态标识与验收说明，统一目录和首页表达',
-        'Chat UI 准备 1.0 稳定版，页面状态跟随构建版本；公开 npm 首发待完成',
+        'Chat UI 准备 1.0 稳定版，页面状态跟随构建版本',
         '公开包与预览使用同次构建版本，安装无需组织权限',
       ],
       fixed: [

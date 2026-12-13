@@ -6,7 +6,7 @@
 
 ```text
 请使用这个 ZooWork 组件库：https://github.com/SerendipityOneInc/ZooWorkDesign
-先阅读仓库 README 和 docs/CONSUMING.md，先核对发布状态；npm 首发前按接入文档从源码生成配套 tgz，再安装并引用真实组件包。
+先阅读仓库 README 和 docs/CONSUMING.md，从 npm 安装 @zoowork/design-system；需要聊天界面时同时安装 @zoowork/chat-ui，再配置样式并引用真实组件。
 
 在当前文件夹下新建一个团队任务看板项目，包含左侧导航、搜索、
 任务统计、任务卡片、状态筛选和新建任务弹窗。
@@ -29,9 +29,9 @@
 
 ## 同事需要准备什么
 
-- 源码已公开，公开 npm 首发待完成；当前从源码生成配套 tgz 即可使用，不需要 npm 发布 Token。
+- 源码和两个 npm 包已公开；普通安装无需组织权限或 npm 发布 Token。[正式入口](RELEASES.md)汇总全部链接。
 - 让 AI 检查项目环境并处理依赖和样式接入；依赖配置不足时按它指出的具体权限完成授权，不分享发布 Token。
-- 这是 React Web 组件库。AI 应先检查兼容性；真实接口、鉴权和部署按业务需求接入。Chat UI 已按正式版标准验收，源码基线为 1.0.0；公开 npm 首发仍待完成。
+- 这是 React Web 组件库。AI 应先检查兼容性；真实接口、鉴权和部署按业务需求接入。Chat UI 已公开发布，稳定安装使用 latest；模型、上传和流式接口由业务项目接入。
 
 无需安装额外 Skill。[组件预览](PREVIEW.md)可帮助选样式：将组件名称、链接或截图附到需求即可。
 
@@ -41,6 +41,6 @@ Open your project in Codex or Claude Code and send the repository URL with your 
 
 > Use https://github.com/SerendipityOneInc/ZooWorkDesign to build a team task board with navigation, search, statistics, task cards, status filters and a create-task dialog. Read the repository README and docs/CONSUMING.md first, install and import the actual component packages, inspect their APIs, use clearly labelled sample data, validate the build and interactions, and run a local preview. For an existing project, inspect its stack and routes and follow its configuration.
 
-Source is public; the public npm launch is pending. Build the paired tgz files using docs/CONSUMING.md until a release is announced. This is a React Web library, and Chat UI has a reviewed 1.0 stable source baseline; public npm publication is pending. No additional Skill is required.
+Source and both npm packages are public. Install @zoowork/design-system and, when needed, @zoowork/chat-ui, then follow docs/CONSUMING.md for CSS and framework setup. Use stable versions and keep the package pair aligned. No additional Skill is required.
 
-效果预览使用独立开发版本，只用于查看界面；安装请遵循本仓库当前发布状态和接入文档。
+官网使用本公开仓库构建；安装使用 npm 稳定渠道，版本与源码核对方法见[正式发布入口](RELEASES.md)。
