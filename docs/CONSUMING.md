@@ -138,6 +138,6 @@ pnpm verify:consumer
 
 ## 升级与兼容性
 
-新功能或修复在设计系统仓库修改，通过 CI 后发布新版本。业务项目使用 `pnpm up @zoowork/design-system@<版本>` 显式升级，提交自己的 lockfile。不要直接改 node_modules，也不要长期复制组件到业务仓库。
+新功能或修复在设计系统仓库修改，通过 CI 后发布新版本。业务项目使用 `pnpm up @zoowork/design-system@<配套基础库版本> @zoowork/chat-ui@<Chat版本>` 显式升级，提交自己的 lockfile；不使用 Chat 时可省略第二个包。不要直接改 node_modules，也不要长期复制组件到业务仓库。
 
 若消费项目启用了 pnpm `minimumReleaseAge`，刚发布的版本可能暂时被阻止。按该项目的依赖策略选择等待或对这次安装明确允许新版本，不全局关闭保护。
