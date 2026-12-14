@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 官网与接入文档改用正式 npm 安装，汇总发布入口并说明配套版本与 Figma 独立发布状态。
+
 - npm 包改用 Trusted Publishing 发布并附带 provenance 来源证明，可在 npm 页面核对每个版本对应的源码提交与构建流程。
 
 - 公开 npm 包名改为 `@zoowork/design-system` 与 `@zoowork/chat-ui`（发布到公开组织 zoowork）；基础包版本延续此前私有包的编号，从 3.0.61 之后继续递增。

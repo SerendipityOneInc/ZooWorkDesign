@@ -6,11 +6,34 @@
 
 React Web 组件库，支持 React 19（Chat UI 要求 React/React DOM >=19.2.7）和 Tailwind CSS 4。Vue、原生 iOS 不能直接运行这些 React 组件，可以参考 token 和视觉规范。没有 Tailwind 的项目需先配置 Tailwind 4，CSS 中包含需要编译的 `@theme` 和 `@utility`。
 
-## 安装状态
+## 从 npm 安装（推荐）
 
-2026-12-01：源码已公开；公开 npm 首发待发布负责人完成，Chat 稳定版尚未发布。当前使用下面的源码打包方式。公开包的预定名称是 `@zoowork/design-system` 与 `@zoowork/chat-ui`，以正式 Release 的版本和渠道为准。
+两个包已公开发布，无需加入组织或提供发布 Token。[正式发布入口](RELEASES.md)汇总官网、包页面、源码和设计资源。
 
-## 源码打包接入（当前可用）
+在已有 React 19 / Tailwind CSS 4 项目中选择一种包管理器：
+
+```bash
+npm install @zoowork/design-system @zoowork/chat-ui
+```
+
+```bash
+pnpm add @zoowork/design-system @zoowork/chat-ui
+```
+
+不使用 Chat 时可仅安装 `@zoowork/design-system`。宿主需提供匹配的 React / React DOM；Chat 要求 19.x 内 >=19.2.7。安装后继续完成下面的[样式与主题](#样式与主题)配置；只安装包不会自动配置 Tailwind。
+
+默认安装稳定渠道 `latest`。Chat 精确依赖同次发布的基础库，已有项目应一起升级这两个包，并提交 lockfile；不要把 PR 的 `preview` / `pr-N` 当作稳定版。可先核对版本配对：
+
+```bash
+npm view @zoowork/design-system@latest version
+npm view @zoowork/chat-ui@latest version dependencies
+```
+
+需要可复现的安装时，用上面查询到的 Chat 版本及其声明的基础库版本替换 `latest`，在依赖中固定准确版本。发布新版不会自动更新已部署的业务项目，升级、测试和部署由业务项目执行。
+
+## 源码打包接入（可选）
+
+仅在开发组件或验证未发布修改时使用以下方式；普通接入直接使用上面的 npm 安装。
 
 使用 Node 24 / pnpm 10.26.2，从公开源码生成配套包：
 
@@ -38,9 +61,9 @@ pnpm pack:release
 }
 ```
 
-再运行 `pnpm install`。Chat 精确依赖配套基础库；上述 override 让它也使用同一个本地 tgz，避免去 registry 找尚未公开的版本。只使用基础库时可省略 Chat 和该 override。
+再运行 `pnpm install`。Chat 精确依赖配套基础库；上述 override 让它也使用同一个本地 tgz，避免把本地候选与 registry 上的另一个版本混用。只使用基础库时可省略 Chat 和该 override。
 
-公开首发后，按 Release 记录的两个准确版本从 npmjs.org 安装，并移除本地 file/override 配置。公开安装不需要发布 Token。不要把效果预览的开发包名、版本或 PR 候选标签当作正式版本；升级后提交自己项目的 lockfile。
+从本地候选切回正式包时，按 npm 上的配套版本安装，并移除本地 file/override 配置。公开安装不需要发布 Token。不要把效果预览的开发包名、版本或 PR 候选标签当作正式版本；升级后提交自己项目的 lockfile。
 
 ## 样式与主题
 
@@ -115,6 +138,6 @@ pnpm verify:consumer
 
 ## 升级与兼容性
 
-新功能或修复在设计系统仓库修改，通过 CI 后发布新版本。业务项目使用 `pnpm up @zoowork/design-system@<版本>` 显式升级，提交自己的 lockfile。不要直接改 node_modules，也不要长期复制组件到业务仓库。
+新功能或修复在设计系统仓库修改，通过 CI 后发布新版本。业务项目使用 `pnpm up @zoowork/design-system@<配套基础库版本> @zoowork/chat-ui@<Chat版本>` 显式升级，提交自己的 lockfile；不使用 Chat 时可省略第二个包。不要直接改 node_modules，也不要长期复制组件到业务仓库。
 
 若消费项目启用了 pnpm `minimumReleaseAge`，刚发布的版本可能暂时被阻止。按该项目的依赖策略选择等待或对这次安装明确允许新版本，不全局关闭保护。

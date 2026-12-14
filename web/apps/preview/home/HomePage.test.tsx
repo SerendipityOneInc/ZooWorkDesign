@@ -33,13 +33,13 @@ describe('builder homepage', () => {
     expect(screen.getByText('Figma · 公开发布准备中')).toBeInTheDocument()
   })
 
-  it('offers source installation before public npm publication and removes fixed Alpha labels', () => {
+  it('offers public npm installation while keeping Figma publication separate', () => {
     const { container } = render(<HomePage initialLocale="en" />)
-    expect(screen.getByLabelText('Build packages')).toHaveTextContent('pnpm pack:release')
+    expect(screen.getByLabelText('Install from npm')).toHaveTextContent('npm install @zoowork/design-system @zoowork/chat-ui')
     expect(container).not.toHaveTextContent(/Chat UI · Alpha|Under construction|施工中/)
     expect(screen.queryByText('Alpha', { exact: true })).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'EN — English. Switch to Chinese (Simplified).' }))
-    expect(screen.getByLabelText('源码打包')).toHaveTextContent('pnpm pack:release')
+    expect(screen.getByLabelText('npm 安装')).toHaveTextContent('npm install @zoowork/design-system @zoowork/chat-ui')
     expect(container).not.toHaveTextContent('Chat UI 保持 Alpha')
   })
 

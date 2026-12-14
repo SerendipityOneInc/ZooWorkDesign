@@ -463,4 +463,4 @@ export function SeparatorExample() {
 
 ## Chat UI
 
-Chat UI 已通过功能和设计 review，源码基线为 1.0.0，公开 npm 首发待研发完成。完整会话示例见 [chat-session-example.tsx](../web/fixtures/consumer/app/chat-session-example.tsx)，API 与状态约定见 [Chat README](../web/packages/chat-ui/README.md)。使用 `ChatUiProvider` 包裹 `ChatComposer`，传入 `value`、`onChange` 和 `onSubmit`；接口请求、流式状态、取消、重试、上传及鉴权由宿主负责。这份文档聚焦 20 个基础组件；Chat 的正式版本以[首发状态](release/READINESS.md)和 Release 为准。
+Chat UI 已在 npm 公开发布，安装 `@zoowork/chat-ui` 与其配套的 `@zoowork/design-system`。完整会话示例见 [chat-session-example.tsx](../web/fixtures/consumer/app/chat-session-example.tsx)，API 与状态约定见 [Chat README](../web/packages/chat-ui/README.md)。使用 `ChatUiProvider` 包裹 `ChatComposer`，传入 `value`、`onChange` 和 `onSubmit`；接口请求、流式状态、取消、重试、上传及鉴权由宿主负责。这份文档聚焦 20 个基础组件；Chat 的稳定版本与全部入口见[正式发布入口](RELEASES.md)。

@@ -2,16 +2,17 @@ import { patternMessages } from './pattern-messages'
 
 /** English and Simplified Chinese copy for the Design System preview. */
 export const previewMessages: Record<string, readonly [string, string]> = {
+  '官网与接入文档改用正式 npm 安装，汇总发布入口并说明配套版本与 Figma 独立发布状态': ['Use public npm installation on the website and in integration docs; collect release links and explain paired versions and separate Figma publication', '官网与接入文档改用正式 npm 安装，汇总发布入口并说明配套版本与 Figma 独立发布状态'],
   '修复窄屏目录、连接卡片与 Chat 提示条溢出，并在官网页面之间保留主题选择': ['Fix narrow catalog, connector card and Chat notice overflow; retain the chosen theme across website pages', '修复窄屏目录、连接卡片与 Chat 提示条溢出，并在官网页面之间保留主题选择'],
   'npm 包改用 Trusted Publishing 发布并附带 provenance 来源证明，可在 npm 页面核对每个版本对应的源码提交与构建流程': ['Publish npm packages through Trusted Publishing with provenance, so each version links to its source commit and build workflow', 'npm 包改用 Trusted Publishing 发布并附带 provenance 来源证明，可在 npm 页面核对每个版本对应的源码提交与构建流程'],
   '公开 npm 包名改为 @zoowork/design-system 与 @zoowork/chat-ui（发布到公开组织 zoowork）；基础包版本延续此前私有包的编号，从 3.0.61 之后继续递增': ['Publish to npm as @zoowork/design-system and @zoowork/chat-ui under the public zoowork organization; the base package continues the earlier private version numbering after 3.0.61', '公开 npm 包名改为 @zoowork/design-system 与 @zoowork/chat-ui（发布到公开组织 zoowork）；基础包版本延续此前私有包的编号，从 3.0.61 之后继续递增'],
   '账户与提及演示改用虚构身份，公开说明保留通用接入与发布信息': ['Use fictional identities in account and mention examples, and keep public guidance focused on integration and publishing', '账户与提及演示改用虚构身份，公开说明保留通用接入与发布信息'],
   '补齐官网 Figma 资源与接入文档入口，统一预览和自动发布交接说明': ['Add Figma resources and integration links, and align preview and automated publishing guidance', '补齐官网 Figma 资源与接入文档入口，统一预览和自动发布交接说明'],
   '精简稳定版 Chat 的重复状态标识与验收说明，统一目录和首页表达': ['Remove repeated stable Chat status badges and acceptance notes from the catalog and homepage', '精简稳定版 Chat 的重复状态标识与验收说明，统一目录和首页表达'],
-  'Chat UI 准备 1.0 稳定版，页面状态跟随构建版本；公开 npm 首发待完成': ['Prepare Chat UI 1.0 with build-aware maturity labels; public npm launch remains pending', 'Chat UI 准备 1.0 稳定版，页面状态跟随构建版本；公开 npm 首发待完成'],
+  'Chat UI 准备 1.0 稳定版，页面状态跟随构建版本': ['Prepare Chat UI 1.0 with build-aware maturity labels', 'Chat UI 准备 1.0 稳定版，页面状态跟随构建版本'],
   '修复模型说明退场期间第一次 Esc 无法关闭选择器的问题': ['Fix the first Escape key failing to dismiss the model picker while a detail tooltip exits', '修复模型说明退场期间第一次 Esc 无法关闭选择器的问题'],
   '修复 Chat UI 上传中发送、禁用附件绕过及只读编辑器修改事件，补齐正式版候选回归': ['Fix Chat UI submission during uploads, disabled attachment bypasses and read-only editor mutations, with release-candidate regression coverage', '修复 Chat UI 上传中发送、禁用附件绕过及只读编辑器修改事件，补齐正式版候选回归'],
-  'Chat UI 包内补齐完整会话接入说明，并增加真实安装包的会话与选择器验收；稳定版发布仍待完成': ['Ship complete conversation integration guidance and test sessions and pickers against installed packages; stable release remains pending', 'Chat UI 包内补齐完整会话接入说明，并增加真实安装包的会话与选择器验收；稳定版发布仍待完成'],
+  'Chat UI 包内补齐完整会话接入说明，并增加真实安装包的会话与选择器验收': ['Ship complete conversation integration guidance and test sessions and pickers against installed packages', 'Chat UI 包内补齐完整会话接入说明，并增加真实安装包的会话与选择器验收'],
   '开放 ZooWorkDesign 基础组件与 Chat UI 源码，采用独立公开包名': ['Open-source ZooWorkDesign foundations and Chat UI under distinct public package names', '开放 ZooWorkDesign 基础组件与 Chat UI 源码，采用独立公开包名'],
   '更新待发布记录中的 Chat UI 状态，移除缺少关联链接时的 PR 待提交占位': ['Update the unreleased Chat UI notes and omit the PR-pending placeholder when no related link is provided', '更新待发布记录中的 Chat UI 状态，移除缺少关联链接时的 PR 待提交占位'],
   '提供 20 个常用组件示例、主题指南与可交互组件组合': ['Provide 20 component examples, theming guidance and interactive composition patterns', '提供 20 个常用组件示例、主题指南与可交互组件组合'],

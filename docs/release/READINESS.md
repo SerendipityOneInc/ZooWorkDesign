@@ -2,7 +2,11 @@
 
 ## 当前交付范围
 
-[ZooWorkDesign 公开源码](https://github.com/SerendipityOneInc/ZooWorkDesign) 提供 React Web 基础组件和 Chat UI。基础库源码基线为 `3.0.0`，Chat 为 `1.0.0`。当前可从源码构建配套 tgz；公开 npm 首发仍待发布维护者完成，见[接入指南](../CONSUMING.md)。
+[ZooWorkDesign 公开源码](https://github.com/SerendipityOneInc/ZooWorkDesign) 提供 React Web 基础组件和 Chat UI，两个包已在 npm 公开发布。安装命令与所有正式入口见[发布入口](../RELEASES.md)及[接入指南](../CONSUMING.md)。
+
+2026-12-13 匿名核对：基础包 `3.0.87`、Chat `1.0.26` 可读取，Chat 精确依赖基础包 `3.0.87`；官网版本记录与公开源码 `4736b7a8565076a8994dd271a42c0173ff4d3acb` 对应。这是核验时的版本快照，后续最新稳定版本以 npm 为准。
+
+2026-12-10 已对当时公开的基础包 `3.0.84` / Chat `1.0.23` 完成匿名独立安装、Vite/Next.js、CSS/资源与三浏览器 Chat 流程验收。之后版本仍以各自 Verify 和发布结果为准，不将历史安装结果当作每个新版本都已复测。
 
 预览使用公开源码构建，实际提交见 `preview-version.json`。源码、npm、官网与 Figma 分别记录交付状态；页面版本或 CI 成功不代表 npm 已发布。Figma 状态见[设计资源说明](../FIGMA.md)。
 
@@ -32,11 +36,11 @@
 
 ## 研发发布交接
 
-发布维护者按 [npm 首发清单](NPM-HANDOFF.md) 完成权限、产物及匿名安装验收，再启用自动发布。具体账号授权状态和审批过程不放入公开文档。
+发布维护者按 [npm 发布清单](NPM-HANDOFF.md) 维护 Trusted Publishing、产物和渠道，发布后核对匿名安装结果。具体账号授权状态和审批过程不放入公开文档。
 
 - 稳定版使用 `latest`；PR 候选使用 `preview` / `pr-N`。具体版本规则见 [PUBLISHING.md](../PUBLISHING.md)。
 - 稳定预览不重复展示成熟度标签；PR 和历史 Alpha 构建保留相应提示。
-- 正式发布后核对 npm、官网 `preview-version.json` 和源码，补齐真实安装入口及 tag/Release。
+- 后续发布继续核对 npm、官网 `preview-version.json` 和源码；[正式入口](../RELEASES.md)提供安装与版本查询，不用未创建的 GitHub Release 代替 npm 发布结果。
 - Figma 单独完成 Community 发布与外部复制验收，使用对应版本的正式链接。
 
 ## 后续维护

@@ -6,7 +6,7 @@
 
 English · [简体中文](README-zh_CN.md)
 
-[UI review preview](docs/PREVIEW.md) · [Components](docs/COMPONENTS.md) · [Quick start](docs/QUICK_START.md) · [Integration](docs/CONSUMING.md) · [Changelog](web/packages/design-system/CHANGELOG.md)
+[Website](https://serendipityoneinc.github.io/ZooWorkDesign/) · [Release links](docs/RELEASES.md) · [Components](docs/COMPONENTS.md) · [Quick start](docs/QUICK_START.md) · [Integration](docs/CONSUMING.md) · [Changelog](web/packages/design-system/CHANGELOG.md)
 
 ![React 19](https://img.shields.io/badge/React-19-34322d?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-typed-34322d?style=flat-square)
@@ -27,19 +27,15 @@ ZooWorkDesign combines foundations, forms, navigation, data display, feedback, l
 
 ## Release status and installation
 
-**2026-12-02: source is public; the public npm launch is pending.** Chat has passed functional and design review and uses a 1.0.0 stable source baseline. This does not mean a stable npm version has already been published. The UI review site is built from this public source. Its version metadata describes the preview build, not an npm publication. See [release readiness](docs/release/READINESS.md).
+**The foundation and Chat UI packages are publicly available on npm.** Install them in your React application without organization access or a publishing token. [Official release links](docs/RELEASES.md) connect the website, npm packages, source and Figma status.
 
-Use React 19 with matching React DOM and Tailwind CSS 4. Chat requires React and React DOM >=19.2.7. Until registry publication is verified, build the source and use the generated package pair:
+Use React 19 with matching React DOM and Tailwind CSS 4. Chat requires React and React DOM >=19.2.7 within React 19.
 
 ```bash
-git clone https://github.com/SerendipityOneInc/ZooWorkDesign.git
-cd ZooWorkDesign/web
-pnpm install --frozen-lockfile
-pnpm build
-pnpm pack:release
+npm install @zoowork/design-system @zoowork/chat-ui
 ```
 
-The two tgz files and their exact names are recorded in `artifacts/release.json` at the repository root. Follow [local package installation](docs/CONSUMING.md#源码打包接入当前可用) to install them in your app. The intended public package names are `@zoowork/design-system` and `@zoowork/chat-ui`; do not assume `latest` exists before the release announcement.
+Chat is optional; install only `@zoowork/design-system` for foundation components. Use the stable `latest` channel and upgrade the pair together: Chat declares its exact foundation dependency. Commit your application's lockfile. [Integration](docs/CONSUMING.md) covers npm/pnpm, styles, Vite and Next.js; [source packaging](docs/CONSUMING.md#源码打包接入可选) is available for local development.
 
 ```css
 @import 'tailwindcss';
@@ -72,7 +68,7 @@ Open your project and give your agent this prompt:
 Use https://github.com/SerendipityOneInc/ZooWorkDesign to build a team task board.
 Include navigation, search, task cards, status filters and a create-task dialog.
 Read README.md and docs/CONSUMING.md, check the current release status,
-and install the actual component packages (build the paired tgz files before the public npm launch),
+and install @zoowork/design-system and, when needed, @zoowork/chat-ui from npm,
 and inspect their APIs and types. Reuse the theme and interactions, use clearly
 labelled sample data, verify the build and key interactions, then start a preview.
 For an existing app, preserve its routes, data integration and working features.
@@ -82,12 +78,12 @@ The library provides UI. Authentication, business permissions, APIs, routing, up
 
 ## Packages
 
-| Package | Current source status | Content |
+| Package | Distribution | Content |
 | --- | --- | --- |
-| `@zoowork/design-system` | Public npm launch pending | Foundations, components, layouts and themes |
-| `@zoowork/chat-ui` | 1.0 stable source; public npm pending | Composers, messages, pickers and complete sessions |
+| [`@zoowork/design-system`](https://www.npmjs.com/package/@zoowork/design-system) | Public npm · latest | Foundations, components, layouts and themes |
+| [`@zoowork/chat-ui`](https://www.npmjs.com/package/@zoowork/chat-ui) | Public npm · latest | Composers, messages, pickers and complete sessions |
 
-After the public launch, use the paired versions recorded in the Release and its matching preview metadata. PR artifacts are candidates, not stable releases. Update and commit your application's lockfile deliberately. [Complete Chat integration and state contract](web/packages/chat-ui/README.md).
+Check the published npm versions and Chat’s exact foundation dependency; [release links](docs/RELEASES.md) explain how to verify the pair and website source. PR artifacts are candidates, not stable releases. Update and commit your application's lockfile deliberately. [Complete Chat integration and state contract](web/packages/chat-ui/README.md).
 
 ## Develop locally
 

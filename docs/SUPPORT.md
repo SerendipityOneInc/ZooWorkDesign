@@ -6,8 +6,8 @@
 | 样式 | Tailwind CSS 4；需要消费项目编译，支持 Paper Focus 浅色/深色 |
 | 真实安装验证 | Vite 7.3.7、Next.js 15.5.29 App Router；测试实际 tgz 和独立依赖树 |
 | 浏览器验证 | 核心预览流程已在 Chrome、Firefox 和 WebKit 验证；窄视口不等于真实 iOS 设备验证 |
-| 基础组件 | 3.0 候选版；素材及营销链接兼容性变化见 [迁移指南](MIGRATING_TO_V3.md) |
-| Chat UI | 功能和设计 review 已通过，源码基线 1.0.0；公开 npm 首发待完成。状态与发布条件见[首发验收](release/READINESS.md)，使用时固定版本并核对 Changelog。 |
+| 基础组件 | 已公开发布 3.x；素材及营销链接兼容性变化见 [迁移指南](MIGRATING_TO_V3.md) |
+| Chat UI | 已公开发布稳定版；安装与版本配对见[正式发布入口](RELEASES.md)，使用时固定版本并核对 Changelog。 |
 | Figma | 对应视觉、变量与组件属性；浏览器行为以 React 实现为准 |
 | 暂不支持 | 在 Vue 或原生 iOS/Android 中直接运行 React 组件；可复用适用的设计规范和 tokens |
 
@@ -22,6 +22,6 @@ React 与 React DOM 使用匹配版本。Node 24 / pnpm 10.26.2 是本仓库开�
 
 这些弃用说明不指定未经确认的移除日期。组件更新查 Changelog，消费项目显式升级并提交 lockfile。
 
-## 首发前剩余验收
+## 后续版本验收
 
-对最终素材和配置执行真实安装、主题、键盘焦点、移动端和 Figma 复制复用检查；正式公开后再从无内部权限的账号验证安装和链接。实际公开分发以匿名安装验收结果为准。
+组件、依赖或配置变化后，按改动范围验证真实安装、主题、键盘焦点和响应式布局。公开版本检查匿名安装和入口；Figma Community 发布及外部复制复用另行验收，不与 npm 发布状态混用。

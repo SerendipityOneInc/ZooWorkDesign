@@ -4,7 +4,7 @@ This repository publishes only `@zoowork/design-system` and `@zoowork/chat-ui` t
 
 ## Publication responsibility
 
-The publishing maintainer owns public npm permissions, stable version/channel selection and automatic publication. Code review and Verify do not publish npm packages. Enable delivery only after completing [the release checklist](release/NPM-HANDOFF.md); use current verified artifacts.
+The publishing maintainer owns public npm permissions, stable version/channel selection and automatic publication. Verify itself does not publish packages. When the maintainer enables delivery, successful eligible Verify runs trigger the publishing workflow. Use current verified artifacts and follow [the release checklist](release/NPM-HANDOFF.md). Public installation links are in [RELEASES.md](RELEASES.md).
 
 The automatic Verify → paired packages → preview → channel promotion flow is implemented in this repository. See the [maintainer checklist](release/NPM-HANDOFF.md) for setup and first-publication checks. The separate **Publish website** workflow can deploy a verified main source preview before npm publication; it has no npm credentials. See [website delivery](PREVIEW.md#website-delivery-independent-of-npm).
 
@@ -25,7 +25,7 @@ The delivery workflow runs trusted default-branch scripts. Forks, failed runs, c
 3. Deploy the verified static artifact to GitHub Pages and read its live version metadata.
 4. Only after the two package identities, versions and verified source match, promote channels and report success.
 
-Both stable foundations and Chat use `latest`; same-repository PRs use `preview` / `pr-N`. Legacy Alpha source bases remain supported on `next`. Chat now has a `1.0.0` source baseline; main adds the existing Verify run_number to its patch (for example, run 5 yields `1.0.5`), while PRs yield `1.0.0-pr.N.RUN.ATTEMPT`. Retrying a main run keeps the same package version. The first public version is the one recorded by its successful Verify, not necessarily the local baseline `1.0.0`. Do not reset the workflow counter. Planned public preview after deployment: https://serendipityoneinc.github.io/ZooWorkDesign/. This URL is not a live release until deployment is verified.
+Both stable foundations and Chat use `latest`; same-repository PRs use `preview` / `pr-N`. Legacy Alpha source bases remain supported on `next`. Chat now has a `1.0.0` source baseline; main adds the existing Verify run_number to its patch (for example, run 5 yields `1.0.5`), while PRs yield `1.0.0-pr.N.RUN.ATTEMPT`. Retrying a main run keeps the same package version. The first public version is the one recorded by its successful Verify, not necessarily the local baseline `1.0.0`. Do not reset the workflow counter. Official website: https://serendipityoneinc.github.io/ZooWorkDesign/. Check its version metadata against the npm pair as described in [release links](RELEASES.md).
 
 ## Recovery
 
