@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 官网和文档可直接打开 ZooWorkDesign 的 Figma Community 文件。
+
 - 官网与接入文档改用正式 npm 安装，汇总发布入口并说明配套版本与 Figma 独立发布状态。
 
 - npm 包改用 Trusted Publishing 发布并附带 provenance 来源证明，可在 npm 页面核对每个版本对应的源码提交与构建流程。

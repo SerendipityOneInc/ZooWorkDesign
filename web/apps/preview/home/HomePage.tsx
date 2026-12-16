@@ -9,9 +9,8 @@ import { HomeHeader } from './HomeHeader'
 import { HeroScene } from './HeroScene'
 import { HomeReveal } from './HomeReveal'
 import { SiteBrand } from '../SiteBrand'
+import { figmaCommunityUrl, repository } from './links'
 import './home.css'
-
-const repository = 'https://github.com/SerendipityOneInc/ZooWorkDesign'
 
 function CopyCode({ code, label }: { code: string; label: string }) {
   const { c } = useChatCopy()
@@ -100,7 +99,12 @@ function HomeContent() {
         <div className="home-resource-grid">
           <article><div className="home-resource-art home-art-controls" aria-hidden="true"><Button tabIndex={-1} size="sm">{c('Create', '创建')}</Button><Badge variant="secondary">{c('Ready', '已就绪')}</Badge><Checkbox tabIndex={-1} checked /><Switch tabIndex={-1} checked /></div><h3>{c('Components for the everyday', '日常交互，开箱可用')}</h3><p>{c('Buttons, forms, navigation, overlays and feedback. Explore each component and its states in the live catalog.', '按钮、表单、导航、弹层与反馈。在组件目录中查看真实效果和各种状态。')}</p><a href={catalog('form')}>{c('Browse the catalog', '浏览组件目录')}<ArrowUpRightIcon /></a></article>
           <article><div className="home-resource-art home-art-theme" aria-hidden="true"><span>Aa</span><span>Aa</span><i /><i /><i /></div><h3>{c('A theme that stays coherent', '主题统一，细节相通')}</h3><p>{c('Shared color, type, spacing and motion tokens keep your interface consistent as it grows.', '共享颜色、字体、间距与动效变量，让页面不断扩展，体验依然一致。')}</p><a href={catalog('color')}>{c('Explore foundations', '查看基础规范')}<ArrowUpRightIcon /></a></article>
-          <article><div className="home-resource-art home-art-design" aria-hidden="true"><span className="home-design-selection"><span>Aa</span><i /><i /><i /><i /></span><span className="home-design-cursor">↖ <small>Design</small></span></div><h3>{c('Designed to be shared', '设计与开发，共用规范')}</h3><p>{c('Figma components and variables accompany the React library. The public Community file is being prepared.', 'Figma 组件与变量对应 React 组件实现。Community 公开文件正在准备中。')}</p><a href={`${repository}/blob/main/docs/FIGMA.md`} target="_blank" rel="noopener noreferrer">{c('Figma resources & usage', 'Figma 资源与使用说明')}<ArrowUpRightIcon /></a><span className="home-resource-status">{c('Figma · public release in preparation', 'Figma · 公开发布准备中')}</span></article>
+          <article>
+            <div className="home-resource-art home-art-design" aria-hidden="true"><span className="home-design-selection"><span>Aa</span><i /><i /><i /><i /></span><span className="home-design-cursor">↖ <small>Design</small></span></div>
+            <h3>{c('Designed to be shared', '设计与开发，共用规范')}</h3>
+            <p>{c('Explore editable components, light and dark themes, and chat layouts in the free Figma kit.', '免费获取 Figma 设计文件，编辑组件变体、切换浅深色主题，查看完整对话示例。')}</p>
+            <a href={figmaCommunityUrl} target="_blank" rel="noopener noreferrer">{c('Open in Figma Community', '在 Figma Community 中打开')}<ArrowUpRightIcon /></a>
+          </article>
         </div>
       </div></section>
 
@@ -120,6 +124,6 @@ function HomeContent() {
       </section>
       </HomeReveal>
     </main>
-    <footer className="home-footer home-container"><div><SiteBrand /><span>{c('A little less setup. A little more making.', '少一点重复搭建，多一点创造。')}</span></div><nav aria-label={c('Footer', '页脚')}><a href={`${repository}/blob/main/docs/RELEASES.md`} target="_blank" rel="noopener noreferrer">{c('Release links', '发布入口')}</a><a href={`${repository}/blob/main/docs/CONSUMING.md`} target="_blank" rel="noopener noreferrer">{c('Documentation', '接入文档')}</a><a href={`${repository}/blob/main/docs/FIGMA.md`} target="_blank" rel="noopener noreferrer">{c('Figma resources', 'Figma 资源')}</a><a href={catalog('changelog')}>{c('Changelog', '更新记录')}</a><a href={`${import.meta.env.BASE_URL}assets/licenses/index.html`}>{c('Credits & licenses', '署名与许可')}</a><a href={repository} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRightIcon /></a></nav></footer>
+    <footer className="home-footer home-container"><div><SiteBrand /><span>{c('A little less setup. A little more making.', '少一点重复搭建，多一点创造。')}</span></div><nav aria-label={c('Footer', '页脚')}><a href={`${repository}/blob/main/docs/RELEASES.md`} target="_blank" rel="noopener noreferrer">{c('Release links', '发布入口')}</a><a href={`${repository}/blob/main/docs/CONSUMING.md`} target="_blank" rel="noopener noreferrer">{c('Documentation', '接入文档')}</a><a href={figmaCommunityUrl} target="_blank" rel="noopener noreferrer">Figma Community</a><a href={catalog('changelog')}>{c('Changelog', '更新记录')}</a><a href={`${import.meta.env.BASE_URL}assets/licenses/index.html`}>{c('Credits & licenses', '署名与许可')}</a><a href={repository} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRightIcon /></a></nav></footer>
   </div>
 }

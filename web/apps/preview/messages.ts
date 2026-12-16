@@ -2,6 +2,7 @@ import { patternMessages } from './pattern-messages'
 
 /** English and Simplified Chinese copy for the Design System preview. */
 export const previewMessages: Record<string, readonly [string, string]> = {
+  '官网和文档可直接打开 ZooWorkDesign 的 Figma Community 文件': ['Open the ZooWorkDesign kit on Figma Community directly from the website and documentation', '官网和文档可直接打开 ZooWorkDesign 的 Figma Community 文件'],
   '官网与接入文档改用正式 npm 安装，汇总发布入口并说明配套版本与 Figma 独立发布状态': ['Use public npm installation on the website and in integration docs; collect release links and explain paired versions and separate Figma publication', '官网与接入文档改用正式 npm 安装，汇总发布入口并说明配套版本与 Figma 独立发布状态'],
   '修复窄屏目录、连接卡片与 Chat 提示条溢出，并在官网页面之间保留主题选择': ['Fix narrow catalog, connector card and Chat notice overflow; retain the chosen theme across website pages', '修复窄屏目录、连接卡片与 Chat 提示条溢出，并在官网页面之间保留主题选择'],
   'npm 包改用 Trusted Publishing 发布并附带 provenance 来源证明，可在 npm 页面核对每个版本对应的源码提交与构建流程': ['Publish npm packages through Trusted Publishing with provenance, so each version links to its source commit and build workflow', 'npm 包改用 Trusted Publishing 发布并附带 provenance 来源证明，可在 npm 页面核对每个版本对应的源码提交与构建流程'],

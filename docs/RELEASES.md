@@ -1,6 +1,6 @@
 # 正式发布入口 / Official release links
 
-基础组件与 Chat UI 已公开发布。开发者可从 npm 安装；设计资源单独进行 Figma Community 发布。
+基础组件与 Chat UI 已在 npm 公开发布。可编辑的设计文件已在 Figma Community 免费发布。
 
 | 入口 | 用途 |
 | --- | --- |
@@ -10,7 +10,7 @@
 | [公开源码](https://github.com/SerendipityOneInc/ZooWorkDesign) | 源码、Issues、贡献与 PR |
 | [安装与接入](CONSUMING.md) | npm / pnpm、CSS、主题、Vite 和 Next.js |
 | [基础组件更新记录](../web/packages/design-system/CHANGELOG.md) · [Chat 更新记录](../web/packages/chat-ui/CHANGELOG.md) | 功能、修复和升级说明 |
-| [Figma 设计资源](FIGMA.md) | 候选待最终 review；Community 发布及外部复制验收完成后提供正式链接 |
+| [Figma Community](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui) | 免费设计文件，包含组件、浅深色变量和完整会话示例。[使用说明](FIGMA.md) |
 | [许可证与署名](../LICENSING.md) | 代码、设计素材、字体和第三方内容的授权范围 |
 
 ## 安装与版本配对
@@ -30,4 +30,6 @@ npm view @zoowork/chat-ui@latest version dependencies
 
 ## English
 
-Both React packages are public on npm. Use the package links above for stable versions and provenance, and the integration guide for required CSS, theme and framework setup. Chat pins its companion foundation version; upgrade them together and commit your application's lockfile. Figma Community publication remains separate and pending final review and external-copy verification.
+Both React packages are public on npm. Use the package links above for stable versions and provenance, and the integration guide for CSS, themes and framework setup. Chat pins its companion foundation version. Upgrade both packages together and commit your lockfile.
+
+[Open the free design kit on Figma Community](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui) to explore component variants, themes and chat layouts.

@@ -2,7 +2,7 @@
 
 为工具和 Agent 搭建清晰、美观、符合直觉的 React Web 界面。
 
-[English](README.md) · [正式官网](https://serendipityoneinc.github.io/ZooWorkDesign/) · [发布入口](docs/RELEASES.md) · [快速开始](docs/QUICK_START.md) · [20 个常用组件](docs/COMPONENTS.md) · [接入指南](docs/CONSUMING.md)
+[English](README.md) · [正式官网](https://serendipityoneinc.github.io/ZooWorkDesign/) · [Figma Community](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui) · [发布入口](docs/RELEASES.md) · [快速开始](docs/QUICK_START.md) · [20 个常用组件](docs/COMPONENTS.md) · [接入指南](docs/CONSUMING.md)
 
 ![ZooWorkDesign 组件与主题](docs/assets/readme-hero.png)
 
@@ -10,7 +10,7 @@
 
 ## 安装
 
-**基础组件与 Chat UI 已在 npm 公开发布。** 在自己的 React 项目中安装即可，无需组织权限或发布 Token。[正式发布入口](docs/RELEASES.md)汇总官网、npm、源码和 Figma 状态。
+**基础组件与 Chat UI 已在 npm 公开发布。** 在自己的 React 项目中安装即可，无需组织权限或发布 Token。[正式发布入口](docs/RELEASES.md)汇总官网、npm、源码和设计文件。
 
 基础包适用 React 19 / Tailwind CSS 4；Chat UI 要求 React 与 React DOM 在 19.x 内使用 >=19.2.7 的匹配版本。
 
@@ -52,6 +52,6 @@ pnpm dev
 
 ## 许可与设计资源
 
-代码 Apache 2.0；清单内原创通用素材 CC BY 4.0，署名 **ZooWork Design System · Design by Lynn Zhuang**。字体与第三方代码保留原许可；品牌标识不在通用素材授权中。[许可范围](LICENSING.md) · [第三方署名](THIRD_PARTY_NOTICES.md) · [Figma 状态](docs/FIGMA.md)。
+代码 Apache 2.0；清单内原创通用素材 CC BY 4.0，署名 **ZooWork Design System · Design by Lynn Zhuang**。字体与第三方代码保留原许可；品牌标识不在通用素材授权中。[许可范围](LICENSING.md) · [第三方署名](THIRD_PARTY_NOTICES.md) · [设计文件使用说明](docs/FIGMA.md)。
 
 [贡献说明](CONTRIBUTING.md) · [支持范围](docs/SUPPORT.md) · [安全反馈](SECURITY.md)

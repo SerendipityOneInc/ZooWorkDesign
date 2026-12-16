@@ -6,7 +6,7 @@
 
 English · [简体中文](README-zh_CN.md)
 
-[Website](https://serendipityoneinc.github.io/ZooWorkDesign/) · [Release links](docs/RELEASES.md) · [Components](docs/COMPONENTS.md) · [Quick start](docs/QUICK_START.md) · [Integration](docs/CONSUMING.md) · [Changelog](web/packages/design-system/CHANGELOG.md)
+[Website](https://serendipityoneinc.github.io/ZooWorkDesign/) · [Figma Community](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui) · [Release links](docs/RELEASES.md) · [Components](docs/COMPONENTS.md) · [Quick start](docs/QUICK_START.md) · [Integration](docs/CONSUMING.md) · [Changelog](web/packages/design-system/CHANGELOG.md)
 
 ![React 19](https://img.shields.io/badge/React-19-34322d?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-typed-34322d?style=flat-square)
@@ -27,7 +27,7 @@ ZooWorkDesign combines foundations, forms, navigation, data display, feedback, l
 
 ## Release status and installation
 
-**The foundation and Chat UI packages are publicly available on npm.** Install them in your React application without organization access or a publishing token. [Official release links](docs/RELEASES.md) connect the website, npm packages, source and Figma status.
+**The foundation and Chat UI packages are publicly available on npm.** Install them in your React application without organization access or a publishing token. [Official release links](docs/RELEASES.md) connect the website, npm packages, source and design kit.
 
 Use React 19 with matching React DOM and Tailwind CSS 4. Chat requires React and React DOM >=19.2.7 within React 19.
 
@@ -115,6 +115,6 @@ Local consumer verification uses installed Google Chrome by default; if unavaila
 - Code and CSS: [Apache-2.0](LICENSE).
 - Explicitly listed original artwork: [CC BY 4.0](DESIGN_ASSETS.md), credited to **ZooWork Design System · Design by Lynn Zhuang**.
 - Fonts and third-party code retain their original licenses and authorship: [notices](THIRD_PARTY_NOTICES.md), [scope](LICENSING.md).
-- Brand marks are excluded from the general artwork grant. [Figma resources](docs/FIGMA.md) are released separately; this repository does not claim Community publication before it is verified.
+- Brand marks are excluded from the general artwork grant. See the [design kit and reuse guide](docs/FIGMA.md) for details.
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Theming](docs/THEMING.md) · [Publishing](docs/PUBLISHING.md)

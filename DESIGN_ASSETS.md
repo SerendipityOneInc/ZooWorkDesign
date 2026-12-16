@@ -8,7 +8,7 @@ The source paths in the manifest are relative to the repository. `packagePath` i
 
 ## Included design file
 
-The original reusable component designs and original artwork in the [Open Source RC](https://www.figma.com/design/egXx8zJUSfHyhtJKGdsmvT/ZooWork-Design-System) use CC BY 4.0, subject to the exclusions below. The file is a review candidate, not a claim that Community publication or anonymous access has been completed.
+The original reusable component designs and original artwork in the [ZooWorkDesign Figma Community file](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui) use CC BY 4.0, subject to the exclusions below.
 
 ## Exclusions and separate terms
 

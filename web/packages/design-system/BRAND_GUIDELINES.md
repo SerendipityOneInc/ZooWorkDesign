@@ -14,7 +14,7 @@
 | 已确认方向 | 用户明确提出的目标 | 工具紫色克制，主要用于更新类 Badge；英文展示 GFS Didot、界面 Inter；中文 UI 用 Noto Sans SC，中文展示要开源可商用衬线字体 |
 | 建议规则 | 从现状提炼的标准化建议 | 颜色的用途边界、资产管理、中文展示选用 Noto Serif SC、字重及迁移安排等；不代表已经实施 |
 
-Figma 来源：[ZooWork 品牌与官网设计](https://www.figma.com/design/IgzHI9jcrXpME6PVaZJRJs/zoowork?node-id=1332-2724)。引用此前已核查的字体、色板及 Logo 变体信息。设计板中存在旧说明与实际样式不一致的情况；不能仅凭说明文字覆盖当前线上事实或本次已确认方向。
+字体、色板与 Logo 变体的历史核查依据为 ZooWork 品牌与官网设计稿。可复用的组件与主题见 [Figma Community 设计系统](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui)。品牌标识的使用范围见[设计素材许可](DESIGN_ASSETS.md)。
 
 ## 2. 颜色的使用范围
 
@@ -192,7 +192,7 @@ Figma 演示内容中出现的 Figtree、Cousine 等不自动加入品牌正式�
 
 ## 7. 核查来源
 
-公开来源：[ZooWork 官网](https://zoowork.ai/)、[Figma 品牌与官网节点](https://www.figma.com/design/IgzHI9jcrXpME6PVaZJRJs/zoowork?node-id=1332-2724)，以及第 3 节字体官方来源和第 2 节 W3C 对比度说明。
+公开参考：[ZooWork 官网](https://zoowork.ai/)、[ZooWorkDesign 组件与主题](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui)，以及第 3 节字体官方来源和第 2 节 W3C 对比度说明。
 
 源码核查基于 `design-system-platform-kit` 工作区，主要文件：
 

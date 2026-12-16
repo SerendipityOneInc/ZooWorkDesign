@@ -6,7 +6,7 @@
 npm install @zoowork/design-system @zoowork/chat-ui
 ```
 
-Chat 精确依赖配套基础库，请一起升级并提交应用 lockfile。按[接入指南](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/CONSUMING.md)配置基础库与 Chat 的 CSS 入口；接口请求、上传、流式回复与持久化由应用提供。[官网](https://serendipityoneinc.github.io/ZooWorkDesign/) · [正式发布入口](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/RELEASES.md)
+Chat 精确依赖配套基础库，请一起升级并提交应用 lockfile。按[接入指南](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/CONSUMING.md)配置基础库与 Chat 的 CSS 入口；接口请求、上传、流式回复与持久化由应用提供。[官网](https://serendipityoneinc.github.io/ZooWorkDesign/) · [Figma Community](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui) · [正式发布入口](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/RELEASES.md)
 
 全局 CSS 入口：
 

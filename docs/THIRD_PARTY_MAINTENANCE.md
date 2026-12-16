@@ -16,7 +16,7 @@
 2. 从 `web/` 运行 `pnpm licenses:sync`，同步仓库和两个包的清单；运行 `pnpm licenses:check` 检查原文和生成文件。
 3. 按 AGENTS.md 完成构建与测试，运行 `pnpm pack:release`。打包过程核对真实 tgz 中的许可文件字节、源码署名及 210 个字体文件；缺失或改写会阻止交付。直接 `pnpm pack` 也会执行 prepack 校验。
 4. 运行 `pnpm verify:consumer`，验证两个 tgz 的独立安装、类型、交互、CSS、资源和 SSR。
-5. 预览的 Vite 构建/开发启动会根据预览运行依赖生成 `public/assets/licenses/`，随网站交付署名页与原文，并由浏览器检查真实链接。静态目录检查在验证阶段复用发布器的既有边界，保持与可信 main 发布器兼容。Figma 及其他分发内容仍需按实际内容携带声明，参考 [Figma 发布清单](FIGMA.md)。
+5. 预览的 Vite 构建/开发启动会根据预览运行依赖生成 `public/assets/licenses/`，随网站交付署名页与原文，并由浏览器检查真实链接。静态目录检查在验证阶段复用发布器的既有边界，保持与可信 main 发布器兼容。[Figma Community](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui) 文件及其他分发内容仍需按实际内容携带声明，详见[设计素材许可范围](../DESIGN_ASSETS.md)。
 
 项目原创代码使用 Apache 2.0。`@napi-rs/lzma-linux-x64-gnu@1.5.1`、`stackback@0.0.2` 的版本元数据声明 MIT，但未找到独立 LICENSE 原文；清单如实保留这项证据限制。GFS Didot 历史内嵌文字和版本对应限制也继续记录。新增依赖或素材时，应核对其实际来源和许可，不能以既有盘点替代新版本检查。
 
