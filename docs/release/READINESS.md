@@ -8,7 +8,7 @@
 
 2026-12-10 已对当时公开的基础包 `3.0.84` / Chat `1.0.23` 完成匿名独立安装、Vite/Next.js、CSS/资源与三浏览器 Chat 流程验收。之后版本仍以各自 Verify 和发布结果为准，不将历史安装结果当作每个新版本都已复测。
 
-预览使用公开源码构建，实际提交见 `preview-version.json`。源码、npm、官网与 Figma 分别记录交付状态；页面版本或 CI 成功不代表 npm 已发布。Figma 状态见[设计资源说明](../FIGMA.md)。
+预览使用公开源码构建，实际提交见 `preview-version.json`。源码、npm、官网与 Figma 分别记录交付状态；页面版本或 CI 成功不代表 npm 已发布。设计文件已在 [Figma Community](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui) 公开发布。
 
 官网可通过独立的 **Publish website** 流程部署最新 main 的已验收产物，无需 npm 发布权限；源码预览在版本文件中标记为 `source-preview`。正式入口与部署验收见[官网与预览说明](../PREVIEW.md)。
 
@@ -41,7 +41,7 @@
 - 稳定版使用 `latest`；PR 候选使用 `preview` / `pr-N`。具体版本规则见 [PUBLISHING.md](../PUBLISHING.md)。
 - 稳定预览不重复展示成熟度标签；PR 和历史 Alpha 构建保留相应提示。
 - 后续发布继续核对 npm、官网 `preview-version.json` 和源码；[正式入口](../RELEASES.md)提供安装与版本查询，不用未创建的 GitHub Release 代替 npm 发布结果。
-- Figma 单独完成 Community 发布与外部复制验收，使用对应版本的正式链接。
+- 设计文件已发布。外部账号复制、实例编辑、变量切换和字体检查仍待单独验收。
 
 ## 后续维护
 

@@ -1,6 +1,6 @@
 # @zoowork/design-system
 
-ZooWork React Web 设计系统，提供组件、主题、编译后的 ESM、TypeScript 类型及品牌资源。公开发布于 npm，使用 React 19 和 Tailwind CSS 4。[官网](https://serendipityoneinc.github.io/ZooWorkDesign/) · [完整接入指南](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/CONSUMING.md) · [发布入口](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/RELEASES.md)
+ZooWork React Web 设计系统，提供组件、主题、编译后的 ESM、TypeScript 类型及品牌资源。公开发布于 npm，使用 React 19 和 Tailwind CSS 4。[官网](https://serendipityoneinc.github.io/ZooWorkDesign/) · [Figma Community](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui) · [完整接入指南](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/CONSUMING.md) · [发布入口](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/RELEASES.md)
 
 ```bash
 npm install @zoowork/design-system

@@ -30,10 +30,24 @@ describe('builder homepage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('让好想法')
     expect(screen.getByRole('link', { name: '浏览组件' })).toHaveAttribute('href', '/ZooWorkDesign/?view=components&lang=zh#button')
     expect(screen.getByRole('textbox', { name: '试用消息输入框' })).toBeInTheDocument()
-    expect(screen.getByText('Figma · 公开发布准备中')).toBeInTheDocument()
   })
 
-  it('offers public npm installation while keeping Figma publication separate', () => {
+  it.each([
+    ['en', 'Open in Figma Community', 'Navigation menu', 'Mobile navigation', 'Footer'],
+    ['zh', '在 Figma Community 中打开', '导航菜单', '移动端导航', '页脚'],
+  ] as const)('links directly to the public Figma kit in %s', (locale, action, toggle, menu, footer) => {
+    const { container } = render(<HomePage initialLocale={locale} />)
+    const url = 'https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui'
+    fireEvent.click(screen.getByRole('button', { name: toggle }))
+    const mobile = within(screen.getByRole('navigation', { name: menu }))
+    const bottom = within(screen.getByRole('navigation', { name: footer }))
+    expect(mobile.getByRole('link', { name: 'Figma Community' })).toHaveAttribute('href', url)
+    expect(screen.getByRole('link', { name: action })).toHaveAttribute('href', url)
+    expect(bottom.getByRole('link', { name: 'Figma Community' })).toHaveAttribute('href', url)
+    expect(container).not.toHaveTextContent(/public release in preparation|正在准备中|公开发布准备中/i)
+  })
+
+  it('offers public npm installation in both languages', () => {
     const { container } = render(<HomePage initialLocale="en" />)
     expect(screen.getByLabelText('Install from npm')).toHaveTextContent('npm install @zoowork/design-system @zoowork/chat-ui')
     expect(container).not.toHaveTextContent(/Chat UI · Alpha|Under construction|施工中/)

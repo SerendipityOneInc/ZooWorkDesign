@@ -7,6 +7,7 @@ import { LanguageSelector } from '../LanguageSelector'
 import { SiteBrand } from '../SiteBrand'
 import { useChatCopy } from '../chat-ui/shared'
 import { usePreviewTheme } from '../usePreviewTheme'
+import { figmaCommunityUrl, repository } from './links'
 
 export function HomeHeader() {
   const { locale, c } = useChatCopy()
@@ -36,8 +37,8 @@ export function HomeHeader() {
     ] },
     { title: c('Resources', '资源'), items: [
       { title: c('Get started', '接入指南'), detail: c('From install to your first component.', '从安装到第一个组件。'), href: '#get-started', icon: ArrowRightIcon, tone: 'violet' },
-      { title: c('Design resources', '设计资源'), detail: c('Shared foundations and Figma resources.', '基础规范与 Figma 设计资源。'), href: '#design-resources', icon: SwatchIcon, tone: 'lime' },
-      { title: c('Release links', '正式发布入口'), detail: c('npm packages, source and design resources.', 'npm 包、源码和设计资源。'), href: 'https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/RELEASES.md', icon: ArrowUpRightIcon, tone: 'violet' },
+      { title: 'Figma Community', detail: c('Get the editable design kit.', '获取可编辑的设计组件库。'), href: figmaCommunityUrl, icon: SwatchIcon, tone: 'lime' },
+      { title: c('Release links', '正式发布入口'), detail: c('npm packages, source and design resources.', 'npm 包、源码和设计资源。'), href: `${repository}/blob/main/docs/RELEASES.md`, icon: ArrowUpRightIcon, tone: 'violet' },
       { title: c('Changelog', '更新记录'), detail: c('See what’s new in the library.', '查看组件库的最新变化。'), href: catalog('changelog'), icon: Squares2X2Icon, tone: 'peach' },
     ] },
   ]
