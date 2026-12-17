@@ -115,6 +115,10 @@ test('Pages settings choose the reviewed HTTPS domain and keep PRs under pr/N/',
   assert.deepEqual(pagesTarget({ event: 'push' }, root), { site: 'https://design.zoowork.ai/', basePath: '/' });
   assert.deepEqual(pagesTarget(context, root), { site: 'https://design.zoowork.ai/pr/7/', basePath: '/pr/7/' });
   for (const host of [root, officialSite]) validatePageTarget(pagesTarget(context, host), context);
+  for (const invalidRoot of ['https://design.zoowork.ai.example/', officialSite + 'extra/', 'https://example.com/?url=' + customSite]) {
+    assert.throws(() => pagesTarget(context, invalidRoot), /Unexpected Pages root/);
+    assert.throws(() => validatePageTarget({ site: invalidRoot + 'pr/7/', basePath: '/pr/7/' }, context));
+  }
   assert.throws(() => validatePageTarget({ site: root, basePath: '/' }, context));
   assert.throws(() => validatePageTarget({ site: root + 'pr/7/', basePath: '/ZooWorkDesign/pr/7/' }, context));
   for (const invalid of [{ cname: 'untrusted.example' }, { html_url: 'https://design.zoowork.ai.example/' }, { html_url: customSite + 'other/' }, { build_type: 'legacy' }]) {

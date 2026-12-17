@@ -46,7 +46,7 @@ export function pagesRoot({ html_url, cname, build_type }) {
 }
 
 export function pagesTarget(source, root = officialSite) {
-  assert.ok([officialSite, customSite].includes(root));
+  assert.ok(root === officialSite || root === customSite, 'Unexpected Pages root');
   const isPR = source.event === 'pull_request';
   if (!isPR) assert.ok(source.event === 'push' && source.pullRequest == null, 'Only main can own the website root');
   const path = isPR ? 'pr/' + positive(source.pullRequest) + '/' : '';
@@ -68,7 +68,8 @@ export function assertCurrentSource(state, source) {
 
 // Builds use portable URLs. Only the trusted publisher selects the live host.
 export function validatePageTarget(page, source) {
-  const { site, basePath } = pagesTarget(source, page.site?.startsWith(customSite) ? customSite : officialSite);
+  const custom = pagesTarget(source, customSite);
+  const { site, basePath } = page.site === custom.site ? custom : pagesTarget(source, officialSite);
   assert.equal(page.site, site, 'Wrong site for this delivery');
   assert.equal(page.basePath, basePath, 'Wrong build path for this delivery');
 }
