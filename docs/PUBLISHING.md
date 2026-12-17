@@ -4,9 +4,9 @@ This repository publishes only `@zoowork/design-system` and `@zoowork/chat-ui` t
 
 ## Publication responsibility
 
-The publishing maintainer owns public npm permissions, stable version/channel selection and automatic publication. Verify itself does not publish packages. When the maintainer enables delivery, successful eligible Verify runs trigger the publishing workflow. Use current verified artifacts and follow [the release checklist](release/NPM-HANDOFF.md). Public installation links are in [RELEASES.md](RELEASES.md).
+The publishing maintainer owns public npm permissions, stable version/channel selection and automatic publication. Verify itself does not publish packages. Successful eligible Verify runs trigger the publishing workflow automatically. Use current verified artifacts and follow [the release checklist](release/NPM-HANDOFF.md). Public installation links are in [RELEASES.md](RELEASES.md).
 
-The automatic Verify → paired packages → preview → channel promotion flow is implemented in this repository. See the [maintainer checklist](release/NPM-HANDOFF.md) for setup and first-publication checks. The separate **Publish website** workflow can deploy a verified main source preview before npm publication; it has no npm credentials. See [website delivery](PREVIEW.md#website-delivery-independent-of-npm).
+The automatic Verify → paired packages → preview → channel promotion flow is implemented in this repository. See the [maintainer checklist](release/NPM-HANDOFF.md) for setup, verification and retries. The separate **Publish website** workflow can deploy a verified main source preview before npm publication; it has no npm credentials. See [website delivery](PREVIEW.md#website-delivery-independent-of-npm).
 
 ## Maintainer setup
 
