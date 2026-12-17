@@ -45,17 +45,25 @@ function checkSnapshot(dir) {
 }
 
 // A Pages deployment replaces the entire tree. Only the reviewed publisher owns pr/.
-export function composePages({ dir, candidate, source, closed, stamp }) {
+export function composePages({ dir, candidate, source, cleanup = false, readPull, stamp }) {
   const restored = existsSync(join(dir, marker));
   if (restored) checkSnapshot(dir);
   else assert.ok(!existsSync(dir) || !readdirSync(dir).length, 'Incomplete snapshot');
   const previews = join(dir, 'pr');
-  if (closed) {
-    assert.match(closed, /^[1-9]\d*$/);
-    const target = join(previews, closed);
-    if (!restored || !existsSync(target)) return false;
-    rmSync(target, { recursive: true });
-  } else {
+  // A closed PR may be reopened while this run waits. Only trust live GitHub
+  // state for numeric directories already checked in the publisher snapshot.
+  if (cleanup && !restored) return false;
+  if (restored && (cleanup || source.event === 'push')) {
+    const closed = readdirSync(previews).filter(name => {
+      if (name === 'state.json') return false;
+      const pr = readPull(name);
+      assert.equal(pr.number, Number(name));
+      return pr.state === 'closed';
+    });
+    if (cleanup && !closed.length) return false;
+    for (const name of closed) rmSync(join(previews, name), { recursive: true });
+  }
+  if (!cleanup) {
     inspectStatic(candidate);
     const page = checkBuild(candidate, source);
     const main = source.event === 'push';
@@ -89,17 +97,13 @@ export function validatePublisher(run, stamp) {
   assert.equal(String(run.id), stamp.run);
   assert.equal(run.repository.full_name, repository);
   assert.equal(run.head_branch, 'main');
-  assert.ok(['workflow_run', 'workflow_dispatch', 'pull_request_target'].includes(run.event));
+  assert.ok(['workflow_run', 'workflow_dispatch'].includes(run.event));
   assert.match(run.path, /^\.github\/workflows\/publish-(website|npm)\.yml$/);
 }
 
 async function prepare(stamp, site) {
-  const closed = process.env.CLOSED_PR;
-  if (closed) {
-    assert.match(closed, /^[1-9]\d*$/);
-    if (api('pulls/' + closed).state !== 'closed') return false;
-  }
-  const source = closed ? null : json('.delivery/source.json');
+  const cleanup = process.env.CLEANUP_PREVIEWS === 'true';
+  const source = cleanup ? null : json('.delivery/source.json');
   if (source) assert.equal(site, source.siteRoot, 'Pages domain changed while preparing deployment');
   const [previous, root] = await Promise.all([live(site, marker), live(site, metadata)]);
   if (previous) {
@@ -120,7 +124,10 @@ async function prepare(stamp, site) {
   } else {
     assert.ok(!root?.previewLayout, 'Cannot read the existing site snapshot marker');
   }
-  return composePages({ dir: output, candidate: 'preview-output', source, closed, stamp });
+  return composePages({
+    dir: output, candidate: 'preview-output', source, cleanup, stamp,
+    readPull: number => api('pulls/' + number),
+  });
 }
 
 async function verify(stamp, site) {
