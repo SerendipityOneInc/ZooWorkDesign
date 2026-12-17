@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "auditDate": "2026-12-03",
+  "auditDate": "2026-12-17",
   "sourceCommit": "29e7d25d754c2f6a7a88f0da6c56eb7903b2c286",
-  "lockSha256": "67a6cec0a290065bc1c760575ba937b3d7ae22abb522d9f247878484d1e82295",
+  "lockSha256": "941cf41473ed6cc08b1361ad8a1ea05203343a04d5835ef083f26fcb29f91081",
   "records": [
     {
       "name": "@floating-ui/core",
@@ -3041,6 +3041,23 @@
         "ws@8.22.0"
       ],
       "note": "Development lint/test dependency security maintenance: GHSA-ghv9-86vm-4v8m, GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 and GHSA-37g9-w4hg-h9qr. cross-spawn 7.1.2 includes Windows follow-up fixes; its exact-version minimumReleaseAge exception can be removed after 2026-12-06 03:57 UTC. Licenses remain MIT (cross-spawn/ws) and BlueOak-1.0.0 (minimatch); original source/font audit baseline remains in sourceCommit."
+    },
+    {
+      "date": "2026-12-17",
+      "baseCommit": "bec1faaa86f95195d9770422970171fccfa7d7fd",
+      "updated": [
+        "minimatch@11.0.10",
+        "semver@6.3.2",
+        "semver@7.8.6",
+        "vite@7.3.8"
+      ],
+      "removed": [
+        "minimatch@11.0.9",
+        "semver@6.3.1",
+        "semver@7.8.5",
+        "vite@7.3.7"
+      ],
+      "note": "Development build/test dependency security maintenance: GHSA-p4f5-76q4-ffq7 (vite), GHSA-rfgr-cjwv-66j6 (semver 6.x and 7.x lines) and GHSA-3924-r96c-gp9w (minimatch). All four versions are past the seven-day minimumReleaseAge window, so no exception is added. Licenses remain MIT (vite), ISC (semver) and BlueOak-1.0.0 (minimatch) with original license bytes identical to the replaced versions; original source/font audit baseline remains in sourceCommit."
     }
   ],
   "packageName": "@zoowork/design-system",

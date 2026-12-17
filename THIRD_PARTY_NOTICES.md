@@ -1,6 +1,6 @@
 # Third-party notices / 第三方署名与许可
 
-Audit date: 2026-12-03. Original upstream copyright, permission, warranty, NOTICE and other supplied notices are retained verbatim in the linked files. Author names below come from package metadata and do not replace copyright-holder statements in those files.
+Audit date: 2026-12-17. Original upstream copyright, permission, warranty, NOTICE and other supplied notices are retained verbatim in the linked files. Author names below come from package metadata and do not replace copyright-holder statements in those files.
 
 This repository inventory covers all 433 locked package versions, including development, test and optional platform dependencies. npm package inventories contain only their runtime and peer graphs.
 
@@ -346,7 +346,7 @@ Source adaptations and original MIT copyright statements: [shadcn/ui and Heroico
 | [lz-string](https://www.npmjs.com/package/lz-string/v/1.5.0) | 1.5.0 | MIT | pieroxy | [LICENSE](third-party/licenses/npm/lz-string_1.5.0/LICENSE) |
 | [magic-string](https://www.npmjs.com/package/magic-string/v/0.30.21) | 0.30.21 | MIT | Rich Harris | [LICENSE](third-party/licenses/npm/magic-string_0.30.21/LICENSE) |
 | [min-indent](https://www.npmjs.com/package/min-indent/v/1.0.1) | 1.0.1 | MIT | James Kyle | [license](third-party/licenses/npm/min-indent_1.0.1/license) |
-| [minimatch](https://www.npmjs.com/package/minimatch/v/11.0.9) | 11.0.9 | BlueOak-1.0.0 | Isaac Z. Schlueter (http://blog.izs.me) | [LICENSE.md](third-party/licenses/npm/minimatch_11.0.9/LICENSE.md) |
+| [minimatch](https://www.npmjs.com/package/minimatch/v/11.0.10) | 11.0.10 | BlueOak-1.0.0 | Isaac Z. Schlueter (http://blog.izs.me) | [LICENSE.md](third-party/licenses/npm/minimatch_11.0.10/LICENSE.md) |
 | [minimatch](https://www.npmjs.com/package/minimatch/v/3.1.5) | 3.1.5 | ISC | Isaac Z. Schlueter (http://blog.izs.me) | [LICENSE](third-party/licenses/npm/minimatch_3.1.5/LICENSE) |
 | [motion](https://www.npmjs.com/package/motion/v/12.43.0) | 12.43.0 | MIT | Matt Perry | [LICENSE.md](third-party/licenses/npm/motion_12.43.0/LICENSE.md) |
 | [motion-dom](https://www.npmjs.com/package/motion-dom/v/12.43.0) | 12.43.0 | MIT | Matt Perry | [LICENSE.md](third-party/licenses/npm/motion-dom_12.43.0/LICENSE.md) |
@@ -388,8 +388,8 @@ Source adaptations and original MIT copyright statements: [shadcn/ui and Heroico
 | [safer-buffer](https://www.npmjs.com/package/safer-buffer/v/2.1.2) | 2.1.2 | MIT | Nikita Skovoroda | [LICENSE](third-party/licenses/npm/safer-buffer_2.1.2/LICENSE) |
 | [saxes](https://www.npmjs.com/package/saxes/v/6.0.0) | 6.0.0 | ISC | Louis-Dominique Dubeau | [LICENSE](third-party/licenses/upstream/saxes_6.0.0/LICENSE) |
 | [scheduler](https://www.npmjs.com/package/scheduler/v/0.27.0) | 0.27.0 | MIT | See original notices | [LICENSE](third-party/licenses/npm/scheduler_0.27.0/LICENSE) |
-| [semver](https://www.npmjs.com/package/semver/v/6.3.1) | 6.3.1 | ISC | GitHub Inc. | [LICENSE](third-party/licenses/npm/semver_6.3.1/LICENSE) |
-| [semver](https://www.npmjs.com/package/semver/v/7.8.5) | 7.8.5 | ISC | GitHub Inc. | [LICENSE](third-party/licenses/npm/semver_7.8.5/LICENSE) |
+| [semver](https://www.npmjs.com/package/semver/v/6.3.2) | 6.3.2 | ISC | GitHub Inc. | [LICENSE](third-party/licenses/npm/semver_6.3.2/LICENSE) |
+| [semver](https://www.npmjs.com/package/semver/v/7.8.6) | 7.8.6 | ISC | GitHub Inc. | [LICENSE](third-party/licenses/npm/semver_7.8.6/LICENSE) |
 | [shebang-command](https://www.npmjs.com/package/shebang-command/v/2.0.0) | 2.0.0 | MIT | Kevin Mårtensson | [license](third-party/licenses/npm/shebang-command_2.0.0/license) |
 | [shebang-regex](https://www.npmjs.com/package/shebang-regex/v/3.0.0) | 3.0.0 | MIT | Sindre Sorhus | [license](third-party/licenses/npm/shebang-regex_3.0.0/license) |
 | [siginfo](https://www.npmjs.com/package/siginfo/v/2.0.0) | 2.0.0 | ISC | Emil Bay | [LICENSE](third-party/licenses/npm/siginfo_2.0.0/LICENSE) |
@@ -425,7 +425,7 @@ Source adaptations and original MIT copyright statements: [shadcn/ui and Heroico
 | [use-sidecar](https://www.npmjs.com/package/use-sidecar/v/1.1.3) | 1.1.3 | MIT | theKashey | [LICENSE](third-party/licenses/npm/use-sidecar_1.1.3/LICENSE) |
 | [usehooks-ts](https://www.npmjs.com/package/usehooks-ts/v/3.1.1) | 3.1.1 | MIT | Julien CARON | [LICENSE](third-party/licenses/npm/usehooks-ts_3.1.1/LICENSE) |
 | [vaul](https://www.npmjs.com/package/vaul/v/1.1.2) | 1.1.2 | MIT | Emil Kowalski | [LICENSE.md](third-party/licenses/npm/vaul_1.1.2/LICENSE.md) |
-| [vite](https://www.npmjs.com/package/vite/v/7.3.7) | 7.3.7 | MIT | Evan You | [LICENSE.md](third-party/licenses/npm/vite_7.3.7/LICENSE.md) |
+| [vite](https://www.npmjs.com/package/vite/v/7.3.8) | 7.3.8 | MIT | Evan You | [LICENSE.md](third-party/licenses/npm/vite_7.3.8/LICENSE.md) |
 | [vitest](https://www.npmjs.com/package/vitest/v/4.1.12) | 4.1.12 | MIT | Anthony Fu | [LICENSE.md](third-party/licenses/npm/vitest_4.1.12/LICENSE.md) |
 | [w3c-xmlserializer](https://www.npmjs.com/package/w3c-xmlserializer/v/5.0.0) | 5.0.0 | MIT | See original notices | [LICENSE.md](third-party/licenses/npm/w3c-xmlserializer_5.0.0/LICENSE.md) |
 | [webidl-conversions](https://www.npmjs.com/package/webidl-conversions/v/7.0.0) | 7.0.0 | BSD-2-Clause | Domenic Denicola (https://domenic.me/) | [LICENSE.md](third-party/licenses/npm/webidl-conversions_7.0.0/LICENSE.md) |

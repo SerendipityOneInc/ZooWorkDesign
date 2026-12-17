@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "auditDate": "2026-12-03",
+  "auditDate": "2026-12-17",
   "sourceCommit": "29e7d25d754c2f6a7a88f0da6c56eb7903b2c286",
-  "lockSha256": "67a6cec0a290065bc1c760575ba937b3d7ae22abb522d9f247878484d1e82295",
+  "lockSha256": "941cf41473ed6cc08b1361ad8a1ea05203343a04d5835ef083f26fcb29f91081",
   "records": [
     {
       "name": "@adobe/css-tools",
@@ -5431,21 +5431,21 @@
     },
     {
       "name": "minimatch",
-      "version": "11.0.9",
+      "version": "11.0.10",
       "license": "BlueOak-1.0.0",
       "author": "Isaac Z. Schlueter (http://blog.izs.me)",
-      "source": "https://www.npmjs.com/package/minimatch/v/11.0.9",
+      "source": "https://www.npmjs.com/package/minimatch/v/11.0.10",
       "repository": "git+ssh://git@github.com/isaacs/minimatch.git",
       "scope": "开发构建测试依赖",
       "licenseFiles": [
         {
-          "path": "licenses/npm/minimatch_11.0.9/LICENSE.md",
+          "path": "licenses/npm/minimatch_11.0.10/LICENSE.md",
           "sha256": "2c7c5d22ed5a8ee968c64757710979afcd77438c48b4a265b94e615babd8a901"
         }
       ],
-      "evidence": "已核对 npm 官方版本元数据及发布 tarball 与锁文件 integrity；附包内原始许可文本（2026-12-03）",
-      "registryIntegrity": "sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==",
-      "gitHead": "e89926755f3f79cf79f1087bd5730ed4d7eba60e"
+      "evidence": "已核对 npm 官方版本元数据及发布 tarball 与锁文件 integrity；附包内原始许可文本（2026-12-17）",
+      "registryIntegrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+      "gitHead": "07a8e3dd983528cea7f9d7b47757f0e0edd17bc6"
     },
     {
       "name": "minimatch",
@@ -6121,35 +6121,39 @@
     },
     {
       "name": "semver",
-      "version": "6.3.1",
+      "version": "6.3.2",
       "license": "ISC",
       "author": "GitHub Inc.",
-      "source": "https://www.npmjs.com/package/semver/v/6.3.1",
-      "repository": "https://github.com/npm/node-semver.git",
-      "scope": "开发构建测试依赖",
-      "licenseFiles": [
-        {
-          "path": "licenses/npm/semver_6.3.1/LICENSE",
-          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
-        }
-      ],
-      "evidence": "已附包内许可文本"
-    },
-    {
-      "name": "semver",
-      "version": "7.8.5",
-      "license": "ISC",
-      "author": "GitHub Inc.",
-      "source": "https://www.npmjs.com/package/semver/v/7.8.5",
+      "source": "https://www.npmjs.com/package/semver/v/6.3.2",
       "repository": "git+https://github.com/npm/node-semver.git",
       "scope": "开发构建测试依赖",
       "licenseFiles": [
         {
-          "path": "licenses/npm/semver_7.8.5/LICENSE",
+          "path": "licenses/npm/semver_6.3.2/LICENSE",
           "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
         }
       ],
-      "evidence": "已附包内许可文本"
+      "evidence": "已核对 npm 官方版本元数据及发布 tarball 与锁文件 integrity；附包内原始许可文本（2026-12-17）",
+      "registryIntegrity": "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ==",
+      "gitHead": "43d35ae74c65bdb43e46793b679ac0fbebde2677"
+    },
+    {
+      "name": "semver",
+      "version": "7.8.6",
+      "license": "ISC",
+      "author": "GitHub Inc.",
+      "source": "https://www.npmjs.com/package/semver/v/7.8.6",
+      "repository": "git+https://github.com/npm/node-semver.git",
+      "scope": "开发构建测试依赖",
+      "licenseFiles": [
+        {
+          "path": "licenses/npm/semver_7.8.6/LICENSE",
+          "sha256": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b"
+        }
+      ],
+      "evidence": "已核对 npm 官方版本元数据及发布 tarball 与锁文件 integrity；附包内原始许可文本（2026-12-17）",
+      "registryIntegrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "gitHead": "b37b033b585ad5e575afeccadb426ea41bc6cea4"
     },
     {
       "name": "shebang-command",
@@ -6716,19 +6720,20 @@
     },
     {
       "name": "vite",
-      "version": "7.3.7",
+      "version": "7.3.8",
       "license": "MIT",
       "author": "Evan You",
-      "source": "https://www.npmjs.com/package/vite/v/7.3.7",
+      "source": "https://www.npmjs.com/package/vite/v/7.3.8",
       "repository": "git+https://github.com/vitejs/vite.git",
       "scope": "开发构建测试依赖",
       "licenseFiles": [
         {
-          "path": "licenses/npm/vite_7.3.7/LICENSE.md",
+          "path": "licenses/npm/vite_7.3.8/LICENSE.md",
           "sha256": "a77a1c089806b39ad339535bdf3677f636c91d96693e8ad7b11fe733f650ea64"
         }
       ],
-      "evidence": "已附包内许可文本"
+      "evidence": "已核对 npm 官方版本元数据及发布 tarball 与锁文件 integrity；附包内原始许可文本（2026-12-17）",
+      "registryIntegrity": "sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw=="
     },
     {
       "name": "vitest",
@@ -8471,6 +8476,23 @@
         "ws@8.22.0"
       ],
       "note": "Development lint/test dependency security maintenance: GHSA-ghv9-86vm-4v8m, GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 and GHSA-37g9-w4hg-h9qr. cross-spawn 7.1.2 includes Windows follow-up fixes; its exact-version minimumReleaseAge exception can be removed after 2026-12-06 03:57 UTC. Licenses remain MIT (cross-spawn/ws) and BlueOak-1.0.0 (minimatch); original source/font audit baseline remains in sourceCommit."
+    },
+    {
+      "date": "2026-12-17",
+      "baseCommit": "bec1faaa86f95195d9770422970171fccfa7d7fd",
+      "updated": [
+        "minimatch@11.0.10",
+        "semver@6.3.2",
+        "semver@7.8.6",
+        "vite@7.3.8"
+      ],
+      "removed": [
+        "minimatch@11.0.9",
+        "semver@6.3.1",
+        "semver@7.8.5",
+        "vite@7.3.7"
+      ],
+      "note": "Development build/test dependency security maintenance: GHSA-p4f5-76q4-ffq7 (vite), GHSA-rfgr-cjwv-66j6 (semver 6.x and 7.x lines) and GHSA-3924-r96c-gp9w (minimatch). All four versions are past the seven-day minimumReleaseAge window, so no exception is added. Licenses remain MIT (vite), ISC (semver) and BlueOak-1.0.0 (minimatch) with original license bytes identical to the replaced versions; original source/font audit baseline remains in sourceCommit."
     }
   ]
 }
