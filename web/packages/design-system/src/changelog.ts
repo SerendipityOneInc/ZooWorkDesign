@@ -17,12 +17,16 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
-    version: 'Unreleased',
-    date: '2026-11-26',
+    version: '3.0.110',
+    date: '2026-12-17',
     pr: null,
-    revision: null,
+    revision: {
+      label: 'GitHub Release',
+      href: 'https://github.com/SerendipityOneInc/ZooWorkDesign/releases/tag/v3.0.110',
+    },
     changes: {
       added: [
+        '基础组件 3.0.110 与 Chat UI 1.0.49 已配套发布，可通过 npm 一起安装',
         'Chat UI 包内补齐完整会话接入说明，并增加真实安装包的会话与选择器验收',
         '开放 ZooWorkDesign 基础组件与 Chat UI 源码，采用独立公开包名',
         '新增面向工具和 Agent 构建者的首页，提供可交互示例、接入说明与组件目录入口',
@@ -38,15 +42,15 @@ export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
         '账户与提及演示改用虚构身份，公开说明保留通用接入与发布信息',
         '补齐官网 Figma 资源与接入文档入口，统一预览和自动发布交接说明',
         '精简稳定版 Chat 的重复状态标识与验收说明，统一目录和首页表达',
-        'Chat UI 准备 1.0 稳定版，页面状态跟随构建版本',
+        'Chat UI 1.0 已稳定发布，预览版本保留提示',
         '公开包与预览使用同次构建版本，安装无需组织权限',
       ],
       fixed: [
         '从首页浏览组件时，默认打开组件目录顶部的介绍',
         '修复窄屏目录、连接卡片与 Chat 提示条溢出，并在官网页面之间保留主题选择',
-        '更新待发布记录中的 Chat UI 状态，移除缺少关联链接时的 PR 待提交占位',
+        '更新记录只显示已有的 PR 和发布链接',
         '修复模型说明退场期间第一次 Esc 无法关闭选择器的问题',
-        '修复 Chat UI 上传中发送、禁用附件绕过及只读编辑器修改事件，补齐正式版候选回归',
+        '修复 Chat UI 上传中发送、禁用附件后仍能粘贴或拖入文件、只读状态下仍能编辑的问题',
         '修复 Safari 下首页移动导航的 Esc 关闭与焦点返回',
       ],
     },

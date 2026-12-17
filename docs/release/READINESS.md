@@ -4,6 +4,8 @@
 
 [ZooWorkDesign 公开源码](https://github.com/SerendipityOneInc/ZooWorkDesign) 提供 React Web 基础组件和 Chat UI，两个包已在 npm 公开发布。安装命令与所有正式入口见[发布入口](../RELEASES.md)及[接入指南](../CONSUMING.md)。
 
+2026-12-17 核验了[正式版本 v3.0.110](https://github.com/SerendipityOneInc/ZooWorkDesign/releases/tag/v3.0.110)。基础包 `3.0.110` 与 Chat UI `1.0.49` 配套，官网版本记录和 Git 标签均指向 `9c95b1f`。可从 npm 安装这两个包，最新稳定版以 npm 的 `latest` 为准。
+
 2026-12-13 匿名核对：基础包 `3.0.87`、Chat `1.0.26` 可读取，Chat 精确依赖基础包 `3.0.87`；官网版本记录与公开源码 `4736b7a8565076a8994dd271a42c0173ff4d3acb` 对应。这是核验时的版本快照，后续最新稳定版本以 npm 为准。
 
 2026-12-10 已对当时公开的基础包 `3.0.84` / Chat `1.0.23` 完成匿名独立安装、Vite/Next.js、CSS/资源与三浏览器 Chat 流程验收。之后版本仍以各自 Verify 和发布结果为准，不将历史安装结果当作每个新版本都已复测。
@@ -40,8 +42,9 @@
 
 - 稳定版使用 `latest`；PR 候选使用 `preview` / `pr-N`。具体版本规则见 [PUBLISHING.md](../PUBLISHING.md)。
 - 稳定预览不重复展示成熟度标签；PR 和历史 Alpha 构建保留相应提示。
-- 后续发布继续核对 npm、官网 `preview-version.json` 和源码；[正式入口](../RELEASES.md)提供安装与版本查询，不用未创建的 GitHub Release 代替 npm 发布结果。
-- 设计文件已发布。外部账号复制、实例编辑、变量切换和字体检查仍待单独验收。
+- 后续发布继续核对 npm、官网 `preview-version.json` 和源码；[正式入口](../RELEASES.md)提供安装与版本查询，GitHub Release 记录已核对的版本组合。
+- 独立账号已从 Community 复制到个人草稿。修改 Button 实例文字并切换尺寸后，文字和主组件关联均保留。示例画板可以在 Light 和 Dark 间切换。
+- 在另一份副本中验证了 ChatComposer 的 Empty 和 Ready 状态，以及 ChatSession 从桌面到 390 px 移动端的切换。部分文字样式引用 SF Pro，首次打开时可能出现字体提示，详见[设计文件使用说明](../FIGMA.md)。
 
 ## 后续维护
 

@@ -2554,7 +2554,7 @@ function PreviewApp() {
                   <p className="pv-sd">{t('Versioned additions, changes, removals, fixes, and migration notes.')}</p>
                 </div>
                 <Badge variant="secondary">
-                  {t('Current ')}
+                  {t('Current build ')}
                   {t(DESIGN_SYSTEM_VERSION)}
                 </Badge>
               </div>

@@ -78,8 +78,13 @@ describe('preview localization', { timeout: 20000 }, () => {
     expect(document.documentElement).toHaveClass('dark')
     expect(within(document.getElementById('brand')!).getByRole('heading', { name: 'ZooWork 的视觉表达' })).toBeInTheDocument()
     expect(within(document.querySelector('.pv-side')!).getByRole('link', { name: '字体排版' })).toBeInTheDocument()
-    expect(within(container.querySelector('#changelog')!).getByText('待发布')).toBeInTheDocument()
-    expect(within(container.querySelector('#changelog')!).queryByText('Unreleased')).not.toBeInTheDocument()
+    const history = within(container.querySelector('#changelog')!)
+    const milestone = within(history.getByText('3.0.110').closest('article')!)
+    expect(milestone.getByText('基础组件 3.0.110 与 Chat UI 1.0.49 已配套发布，可通过 npm 一起安装')).toBeInTheDocument()
+    expect(milestone.getByRole('link', { name: 'GitHub 发布说明' })).toHaveAttribute(
+      'href', 'https://github.com/SerendipityOneInc/ZooWorkDesign/releases/tag/v3.0.110',
+    )
+    expect(milestone.queryByText('Unreleased')).not.toBeInTheDocument()
     expect(
       within(container.querySelector('#connector-cards')!).getAllByRole('button', { name: '连接' }).length,
     ).toBeGreaterThan(0)

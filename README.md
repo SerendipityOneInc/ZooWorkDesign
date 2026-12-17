@@ -6,7 +6,7 @@
 
 English · [简体中文](README-zh_CN.md)
 
-[Website](https://serendipityoneinc.github.io/ZooWorkDesign/) · [Figma Community](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui) · [Release links](docs/RELEASES.md) · [Components](docs/COMPONENTS.md) · [Quick start](docs/QUICK_START.md) · [Integration](docs/CONSUMING.md) · [Changelog](web/packages/design-system/CHANGELOG.md)
+[Website](https://design.zoowork.ai/) · [GitHub Releases](https://github.com/SerendipityOneInc/ZooWorkDesign/releases) · [Figma Community](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui) · [Release links](docs/RELEASES.md) · [Components](docs/COMPONENTS.md) · [Quick start](docs/QUICK_START.md) · [Integration](docs/CONSUMING.md) · [Changelog](web/packages/design-system/CHANGELOG.md)
 
 ![React 19](https://img.shields.io/badge/React-19-34322d?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-typed-34322d?style=flat-square)

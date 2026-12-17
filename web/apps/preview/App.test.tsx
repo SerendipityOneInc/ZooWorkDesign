@@ -60,8 +60,13 @@ describe('preview App', () => {
     expect(screen.getByRole('heading', { name: 'Surfaces' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Interaction colors' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Changelog' })).toBeInTheDocument()
-    expect(within(container.querySelector('#changelog')!).getByText('Unreleased')).toBeInTheDocument()
-    expect(within(container.querySelector('#changelog')!).queryByRole('link', { name: /PR #/ })).not.toBeInTheDocument()
+    const history = within(container.querySelector('#changelog')!)
+    const milestone = within(history.getByText('3.0.110').closest('article')!)
+    expect(milestone.getByText('Install the matching releases of Design System 3.0.110 and Chat UI 1.0.49 together from npm')).toBeInTheDocument()
+    expect(milestone.getByRole('link', { name: 'GitHub Release' })).toHaveAttribute(
+      'href', 'https://github.com/SerendipityOneInc/ZooWorkDesign/releases/tag/v3.0.110',
+    )
+    expect(milestone.queryByRole('link', { name: /PR #/ })).not.toBeInTheDocument()
     expect(container.querySelector('#changelog')).toHaveTextContent('distinct public package names')
     expect(screen.getByRole('link', { name: 'Component patterns' })).toHaveAttribute('href', '/?view=patterns&lang=en')
     expect(screen.getByRole('link', { name: 'Credits & licenses' })).toHaveAttribute('href', '/assets/licenses/index.html')
