@@ -7,7 +7,7 @@ import { LanguageSelector } from '../LanguageSelector'
 import { SiteBrand } from '../SiteBrand'
 import { useChatCopy } from '../chat-ui/shared'
 import { usePreviewTheme } from '../usePreviewTheme'
-import { figmaCommunityUrl, repository } from './links'
+import { catalogHref, figmaCommunityUrl, repository } from './links'
 
 export function HomeHeader() {
   const { locale, c } = useChatCopy()
@@ -28,18 +28,17 @@ export function HomeHeader() {
     document.addEventListener('keydown', onEscape)
     return () => document.removeEventListener('keydown', onEscape)
   }, [mobileOpen])
-  const catalog = (section = 'button') => `${import.meta.env.BASE_URL}?view=components&lang=${locale}#${section}`
   const groups = [
     { title: c('Explore', '探索组件'), items: [
-      { title: c('React components', 'React 组件'), detail: c('The pieces for your next interface.', '构建下一个界面的基础积木。'), href: catalog(), icon: Squares2X2Icon, tone: 'violet' },
-      { title: 'Chat UI', detail: c('Conversations, composers, agent tools.', '会话、输入框与 Agent 工具。'), href: catalog('chat-session'), icon: ChatBubbleLeftRightIcon, tone: 'lime' },
-      { title: c('Foundations', '基础规范'), detail: c('Color, type and a shared language.', '颜色、字体与一致的设计语言。'), href: catalog('color'), icon: SwatchIcon, tone: 'peach' },
+      { title: c('React components', 'React 组件'), detail: c('The pieces for your next interface.', '构建下一个界面的基础积木。'), href: catalogHref(locale), icon: Squares2X2Icon, tone: 'violet' },
+      { title: 'Chat UI', detail: c('Conversations, composers, agent tools.', '会话、输入框与 Agent 工具。'), href: catalogHref(locale, 'chat-session'), icon: ChatBubbleLeftRightIcon, tone: 'lime' },
+      { title: c('Foundations', '基础规范'), detail: c('Color, type and a shared language.', '颜色、字体与一致的设计语言。'), href: catalogHref(locale, 'color'), icon: SwatchIcon, tone: 'peach' },
     ] },
     { title: c('Resources', '资源'), items: [
       { title: c('Get started', '接入指南'), detail: c('From install to your first component.', '从安装到第一个组件。'), href: '#get-started', icon: ArrowRightIcon, tone: 'violet' },
       { title: 'Figma Community', detail: c('Get the editable design kit.', '获取可编辑的设计组件库。'), href: figmaCommunityUrl, icon: SwatchIcon, tone: 'lime' },
       { title: c('Release links', '正式发布入口'), detail: c('npm packages, source and design resources.', 'npm 包、源码和设计资源。'), href: `${repository}/blob/main/docs/RELEASES.md`, icon: ArrowUpRightIcon, tone: 'violet' },
-      { title: c('Changelog', '更新记录'), detail: c('See what’s new in the library.', '查看组件库的最新变化。'), href: catalog('changelog'), icon: Squares2X2Icon, tone: 'peach' },
+      { title: c('Changelog', '更新记录'), detail: c('See what’s new in the library.', '查看组件库的最新变化。'), href: catalogHref(locale, 'changelog'), icon: Squares2X2Icon, tone: 'peach' },
     ] },
   ]
   return <header className="home-header">

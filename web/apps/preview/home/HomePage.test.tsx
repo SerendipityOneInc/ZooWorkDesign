@@ -25,11 +25,16 @@ describe('builder homepage', () => {
   it('keeps catalog links on the deployment path and translates the visible demo', () => {
     vi.stubEnv('BASE_URL', '/ZooWorkDesign/')
     render(<HomePage initialLocale="en" />)
-    expect(screen.getByRole('link', { name: 'Explore components' })).toHaveAttribute('href', '/ZooWorkDesign/?view=components&lang=en#button')
+    for (const name of ['Explore components', 'Find your next building block', 'Browse the catalog']) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', '/ZooWorkDesign/?view=components&lang=en#purpose')
+    }
     fireEvent.click(screen.getByRole('button', { name: 'EN — English. Switch to Chinese (Simplified).' }))
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('让好想法')
-    expect(screen.getByRole('link', { name: '浏览组件' })).toHaveAttribute('href', '/ZooWorkDesign/?view=components&lang=zh#button')
+    expect(screen.getByRole('link', { name: '浏览组件' })).toHaveAttribute('href', '/ZooWorkDesign/?view=components&lang=zh#purpose')
     expect(screen.getByRole('textbox', { name: '试用消息输入框' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: '导航菜单' }))
+    const mobile = within(screen.getByRole('navigation', { name: '移动端导航' }))
+    expect(mobile.getByRole('link', { name: 'React 组件' })).toHaveAttribute('href', '/ZooWorkDesign/?view=components&lang=zh#purpose')
   })
 
   it.each([

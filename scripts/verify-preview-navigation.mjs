@@ -73,7 +73,11 @@ try {
   await page.getByRole('button', { name: 'ZH — 简体中文。切换为英文。' }).click();
   await page.getByRole('button', { name: 'Switch to dark mode' }).click();
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto(new URL('?view=components&lang=en', url).href, { waitUntil: 'networkidle' });
+  await page.getByRole('link', { name: 'Explore components', exact: true }).click();
+  await page.waitForURL(new URL('?view=components&lang=en#purpose', url).href, { waitUntil: 'networkidle' });
+  await expect(page.locator('.pv-side a[href="#purpose"]')).toHaveAttribute('aria-current', 'location');
+  assert.equal(await page.evaluate(() => window.scrollY), 0, 'Explore components must open the catalog at the top');
+  assert.equal(await page.locator('.pv-side').evaluate(el => el.scrollTop), 0, 'Explore components must show the start of the sidebar');
   await expect(page.getByRole('button', { name: 'Dark mode', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('html')).toHaveClass(/dark/);
   for (const locale of ['en', 'zh']) {
@@ -209,7 +213,7 @@ try {
   await expect(creditTrigger).toBeFocused();
 
   // Direct links must still reach their section instead of being forced back to the top.
-  for (const id of ['splitter', 'chat-composer']) {
+  for (const id of ['button', 'splitter', 'chat-composer']) {
     const linked = await context.newPage();
     await linked.goto(`${url}#${id}`, { waitUntil: 'networkidle' });
     await linked.evaluate(() => document.fonts.ready);
