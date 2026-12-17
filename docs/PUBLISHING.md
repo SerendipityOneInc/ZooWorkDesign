@@ -16,13 +16,13 @@ The automatic Verify → paired packages → preview → channel promotion flow 
 
 ## Verification and delivery
 
-The Verify workflow builds, checks types and lint, runs tests, checks notices, packages actual tgz files and installs them in an independent Vite/Next.js project. It uploads the package pair and a static preview from the same commit.
+The **Verify packages and preview** workflow runs for main pushes. **Verify PR preview** calls the same read-only checks for PRs targeting main. This keeps the stable version counter on the existing workflow. Verification builds, checks types and lint, runs tests, checks notices, packages actual tgz files and installs them in an independent Vite/Next.js project. It uploads the package pair and a static preview from the same commit.
 
 The delivery workflow runs trusted default-branch scripts. Forks, failed runs, closed PRs and superseded commits are ineligible. Downloaded PR artifacts are treated as data, not executed with publishing credentials.
 
 1. Validate the source, package names, public access configuration, exact versions, integrity and archive boundaries.
 2. Publish both packages to a staging tag. Verify the registry contents **without authentication**.
-3. Deploy the verified static artifact to GitHub Pages and read its live version metadata.
+3. Publish the verified static files to the [matching Pages URL](PREVIEW.md#reviewing-a-pull-request) and read the version metadata there. Only verified main builds replace the root. Each PR updates its own `pr/N/` directory.
 4. Only after the two package identities, versions and verified source match, promote channels and report success.
 
 Both stable foundations and Chat use `latest`; same-repository PRs use `preview` / `pr-N`. Legacy Alpha source bases remain supported on `next`. Chat now has a `1.0.0` source baseline; main adds the existing Verify run_number to its patch (for example, run 5 yields `1.0.5`), while PRs yield `1.0.0-pr.N.RUN.ATTEMPT`. Retrying a main run keeps the same package version. The first public version is the one recorded by its successful Verify, not necessarily the local baseline `1.0.0`. Do not reset the workflow counter. Official website: https://serendipityoneinc.github.io/ZooWorkDesign/. Check its version metadata against the npm pair as described in [release links](RELEASES.md).
@@ -35,4 +35,4 @@ Registry tag reads have bounded retries. Permission errors and persistent mismat
 
 Both delivery workflows share the same concurrency group. Website-only retries preserve package evidence for the same source; npm delivery may upgrade a source preview to a verified package-backed release. Do not interpret a website-only success as an npm release.
 
-Check `Delivery / npm + preview`, the run summary and live `preview-version.json`. After the first public release, separately verify an anonymous consumer install; source-only tests are insufficient.
+For PRs, **Delivery / npm + preview → Details** opens the review URL on success. On failure it opens the workflow logs. Check the run summary and the version metadata at the corresponding URL. After the first public release, separately verify an anonymous consumer install; source-only tests are insufficient.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 官网展示 main 正式版，每个 PR 使用独立的组件预览链接。
+
 - 从首页浏览组件时，默认打开组件目录顶部的介绍。
 
 - 官网和文档可直接打开 ZooWorkDesign 的 Figma Community 文件。

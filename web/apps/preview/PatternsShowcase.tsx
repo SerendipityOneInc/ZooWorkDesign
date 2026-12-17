@@ -21,7 +21,6 @@ import './brand-preview.css'
 import './patterns.css'
 
 const guideUrl = 'https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/COMPONENTS.md'
-const catalogUrl = 'https://serendipityoneinc.github.io/ZooWorkDesign/'
 const changes = [
   { id: 'navigation', title: '导航与账户', icon: UserCircleIcon, kind: '新增组合',
     summary: '项目切换、账户菜单、积分与底部账户区域。',
@@ -134,7 +133,8 @@ function DialogFrame({ mode, dark }: { mode: 'dialog' | 'amount'; dark: boolean 
 }
 
 function ReviewPage() {
-  const { t } = usePreviewLocale()
+  const { t, locale } = usePreviewLocale()
+  const catalogUrl = `${import.meta.env.BASE_URL}?view=components&lang=${locale}`
   const { appearance, dark, setAppearance } = usePreviewTheme()
   const [active, setActive] = useState('overview')
   const [notice, setNotice] = useState('')

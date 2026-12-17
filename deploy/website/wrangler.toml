@@ -1,0 +1,13 @@
+name = "zoowork-design-site"
+main = "worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = false
+preview_urls = false
+
+[[routes]]
+pattern = "zoowork.ai/ZooWorkDesign"
+zone_name = "zoowork.ai"
+
+[[routes]]
+pattern = "zoowork.ai/ZooWorkDesign/*"
+zone_name = "zoowork.ai"

@@ -8,8 +8,9 @@ import { HomeAgentDemo } from './HomeAgentDemo'
 import { HomeHeader } from './HomeHeader'
 import { HeroScene } from './HeroScene'
 import { HomeReveal } from './HomeReveal'
+import { previewEntry } from '../preview-view'
 import { SiteBrand } from '../SiteBrand'
-import { catalogHref, figmaCommunityUrl, repository } from './links'
+import { catalogHref, figmaCommunityUrl, getStartedHref, repository } from './links'
 import './home.css'
 
 function CopyCode({ code, label }: { code: string; label: string }) {
@@ -56,6 +57,12 @@ export function HomePage({ initialLocale }: { initialLocale?: PreviewLocale } = 
 function HomeContent() {
   const { locale, c } = useChatCopy()
   const release = chatReleaseCopy(locale)
+  useEffect(() => {
+    const section = window.location.hash.slice(1) || previewEntry(window.location.pathname)
+    if (section !== 'get-started') return
+    const frame = requestAnimationFrame(() => document.getElementById(section)?.scrollIntoView({ behavior: 'instant' }))
+    return () => cancelAnimationFrame(frame)
+  }, [])
   const css = "@import 'tailwindcss';\n@import '@zoowork/design-system/tailwind.css';\n@import '@zoowork/design-system/brand.css';\n@import '@zoowork/chat-ui/tailwind.css';"
   const example = `'use client'\n\nimport { useState } from 'react'\nimport { Button } from '@zoowork/design-system'\n\nexport function MyTool() {\n  const [count, setCount] = useState(0)\n\n  return (\n    <Button onClick={() => setCount(count + 1)}>\n      ${c('Ideas created', '已创建想法')} · {count}\n    </Button>\n  )\n}`
   return <div className="home-page" id="top">
@@ -68,7 +75,7 @@ function HomeContent() {
           <a className="home-announcement" href={catalogHref(locale, 'changelog')}><span className="home-preview-dot" />{c('Meet your next building blocks', '下一件好作品，从这里开始')}<ArrowUpRightIcon /></a>
           <h1 id="home-title">{c('Good ideas.', '让好想法，')}<br /><span>{c('Great interfaces.', '长成好界面。')}</span></h1>
           <p className="home-hero-lede">{c('Beautiful React components for the tools and agents you want to build. Less starting from scratch. More making it yours.', '为你的工具和 Agent，准备好美观、直观的 React 组件。少一点从零搭建，多一点自由创造。')}</p>
-          <div className="home-hero-actions"><Button asChild size="lg" className="home-cta"><a href="#get-started">{c('Start building', '开始使用')}<ArrowUpRightIcon /></a></Button><Button asChild variant="outline" size="lg" className="home-cta"><a href={catalogHref(locale)}>{c('Explore components', '浏览组件')}<ArrowRightIcon /></a></Button></div>
+          <div className="home-hero-actions"><Button asChild size="lg" className="home-cta"><a href={getStartedHref()}>{c('Start building', '开始使用')}<ArrowUpRightIcon /></a></Button><Button asChild variant="outline" size="lg" className="home-cta"><a href={catalogHref(locale)}>{c('Explore components', '浏览组件')}<ArrowRightIcon /></a></Button></div>
           <p className="home-hero-note">React Web <span /> TypeScript <span /> {c('Made to be composed', '为自由组合而设计')}</p>
           <a className="home-hero-anchor" href="#examples"><span><ArrowDownIcon /></span>{c('Take it for a spin', '往下看看，亲手试试')}</a>
         </div>

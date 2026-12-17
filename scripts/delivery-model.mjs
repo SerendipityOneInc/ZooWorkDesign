@@ -29,19 +29,32 @@ export function deliveryVersions(bases, context) {
   };
 }
 
+export const officialSite = 'https://serendipityoneinc.github.io/ZooWorkDesign/';
+
+export function pagesTarget(source) {
+  const isPR = source.event === 'pull_request';
+  if (!isPR) assert.ok(source.event === 'push' && source.pullRequest == null, 'Only main can own the website root');
+  const path = isPR ? 'pr/' + positive(source.pullRequest) + '/' : '';
+  const url = new URL(path, officialSite);
+  return { site: url.href, basePath: url.pathname };
+}
+
 export function currentSource({ run, pr, workflowId, repository, mainSha }) {
   if (run.workflow_id !== workflowId || run.status !== 'completed' || run.conclusion !== 'success' || run.head_repository?.full_name !== repository) return false;
   if (run.event === 'push') return run.head_branch === 'main' && run.head_sha === mainSha;
-  return run.event === 'pull_request' && pr?.state === 'open' && pr.head?.repo?.full_name === repository && pr.head.sha === run.head_sha;
+  return run.event === 'pull_request' && pr?.base?.ref === 'main' && pr.state === 'open' && pr.head?.repo?.full_name === repository && pr.head.sha === run.head_sha;
 }
 export function assertCurrentSource(state, source) {
   assert.ok(currentSource(state), 'Source changed after verification');
-  for (const [actual, expected] of [[state.run.id, source.runId], [state.run.run_number, source.runNumber], [state.run.run_attempt, source.runAttempt], [state.run.head_sha, source.headCommit]]) {
+  for (const [actual, expected] of [[state.run.event, source.event], [state.pr?.number ?? null, source.pullRequest], [state.run.id, source.runId], [state.run.run_number, source.runNumber], [state.run.run_attempt, source.runAttempt], [state.run.head_sha, source.headCommit]]) {
     assert.equal(actual, expected, 'Verified source run or attempt changed');
   }
 }
 
 export function validateDelivery({ delivery, source, packages, page }) {
+  const { site, basePath } = pagesTarget(source);
+  assert.equal(page.site, site, 'Wrong site for this delivery');
+  assert.equal(page.basePath, basePath, 'Wrong build path for this delivery');
   for (const key of ['event', 'pullRequest', 'runId', 'runNumber', 'runAttempt', 'headCommit']) assert.equal(delivery[key], source[key], `Wrong delivery ${key}`);
   assert.match(delivery.sourceCommit, /^[a-f0-9]{40}$/);
   if (source.event === 'push') assert.equal(delivery.sourceCommit, source.headCommit);
@@ -58,12 +71,10 @@ export function validateDelivery({ delivery, source, packages, page }) {
 }
 
 export function superseded(previous, next) {
-  return Boolean(previous && (BigInt(previous.runId) > BigInt(next.runId) ||
+  // Sequence numbers order builds within one URL only. A legacy PR at / must not block main.
+  return Boolean(previous && previous.event === next.event && previous.pullRequest === next.pullRequest &&
+    (BigInt(previous.runId) > BigInt(next.runId) ||
     (String(previous.runId) === String(next.runId) && previous.runAttempt > next.runAttempt)));
-}
-export function deliveryPlan(previous, next) {
-  const replacePreview = !superseded(previous, next);
-  return { publish: replacePreview || next.event === 'push', replacePreview };
 }
 export function websitePlan(previous, next) {
   assert.equal(next.event, 'push', 'The website only deploys verified main builds');
@@ -72,20 +83,26 @@ export function websitePlan(previous, next) {
   const sameBuild = previous?.sourceCommit === next.sourceCommit &&
     String(previous?.delivery?.runId) === String(next.runId);
   // A website-only retry must not erase the package verification recorded by npm delivery.
-  if (sameBuild && previous?.packages?.length) return { replacePreview: false, reason: 'This source already has a package-backed preview' };
+  if (sameBuild && previous?.delivery?.event === 'push' && previous?.packages?.length) return { replacePreview: false, reason: 'This source already has a package-backed preview' };
   return { replacePreview: true, reason: 'Deploy the verified source preview' };
 }
 export function matchesWebsitePreview(page, { delivery, packages }) {
-  return Boolean(page && page.publication === 'source-preview' && !page.packages &&
+  return Boolean(page && page.delivery?.event === 'push' && page.delivery?.pullRequest == null && page.publication === 'source-preview' && !page.packages &&
     page.version === packages[0].version && page.chatUiVersion === packages[1].version &&
     page.sourceCommit === delivery.sourceCommit &&
     ['runId', 'runAttempt', 'headCommit', 'sourceCommit'].every(key => page.delivery?.[key] === delivery[key]));
 }
-export function promotionTags(item, source, replacePreview) {
-  return [...new Set([item.tag, ...(replacePreview ? ['preview', ...(source.pullRequest ? [`pr-${source.pullRequest}`] : [])] : [])])];
+export function promotionTags(item, source) {
+  if (source.event === 'pull_request') {
+    assert.equal(item.tag, 'preview');
+    return ['preview', 'pr-' + positive(source.pullRequest)];
+  }
+  return [item.tag, 'preview'];
 }
 export function matchesLivePreview(page, { delivery, packages }) {
-  return Boolean(page &&
+  const target = pagesTarget(delivery);
+  return Boolean(page && page.site === target.site && page.basePath === target.basePath &&
+    page.delivery?.event === delivery.event && page.delivery?.pullRequest === delivery.pullRequest &&
     page.version === packages[0].version && page.chatUiVersion === packages[1].version &&
     page.sourceCommit === delivery.sourceCommit &&
     ['runId', 'runAttempt', 'headCommit', 'sourceCommit'].every(key => page.delivery?.[key] === delivery[key]) &&

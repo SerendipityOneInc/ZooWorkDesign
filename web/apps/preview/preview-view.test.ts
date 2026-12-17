@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { resolveCatalogLocation } from './catalog-location'
-import { resolvePreviewView } from './preview-view'
+import { previewEntry, resolvePreviewView } from './preview-view'
 
 describe('public preview entry', () => {
   it('opens the homepage and its shareable sections without taking over component links', () => {
@@ -11,6 +11,15 @@ describe('public preview entry', () => {
     expect(resolvePreviewView('', '#purpose')).toBe('components')
     expect(resolvePreviewView('?view=components', '')).toBe('components')
     expect(resolvePreviewView('?view=patterns&lang=zh', '')).toBe('patterns')
+  })
+
+  it('resolves clean paths relative to the current deployment without swallowing other paths', () => {
+    const base = '/ZooWorkDesign/'
+    expect(resolvePreviewView('', '', previewEntry(base + 'components', base))).toBe('components')
+    expect(resolvePreviewView('', '#button', previewEntry(base + 'components/', base))).toBe('components')
+    expect(resolvePreviewView('', '', previewEntry(base + 'get-started', base))).toBe('home')
+    expect(previewEntry(base + 'get-started/', base)).toBe('get-started')
+    expect(previewEntry('/other/components', base)).toBe('')
   })
 
   it('routes retired showcase links to the catalog after resolving their destination', () => {

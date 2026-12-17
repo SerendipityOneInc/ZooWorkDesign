@@ -5,6 +5,8 @@ import { createRequire } from 'node:module';
 import { resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectStatic } from './static-preview.mjs';
+import { serveDesign } from '../deploy/website/worker.mjs';
+import { officialSite } from './delivery-model.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = resolve(root, 'web/apps/preview/dist');
@@ -235,6 +237,8 @@ try {
   await overview.reload({ waitUntil: 'networkidle' });
   await expect(overview.locator('html')).not.toHaveClass(/dark/);
   await expect(overview.getByRole('heading', { level: 1 })).toContainText('组件组合示例');
+  const catalogLink = overview.locator('.review-summary-meta a');
+  assert.equal(await catalogLink.evaluate(a => a.href), new URL('?view=components&lang=zh', url).href);
   const amountFrame = overview.frameLocator('iframe').nth(1);
   await expect(amountFrame.getByRole('textbox', { name: '输入金额', exact: true })).toBeVisible();
   assert.equal(await overview.evaluate(() => scrollY), 0, 'Embedded dialogs must not scroll the overview on mount');
@@ -248,6 +252,33 @@ try {
   await overview.setViewportSize({ width: 390, height: 844 });
   assert.equal(await overview.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'Overview must fit a mobile viewport');
   await overview.close();
+
+  if (!externalUrl && base === new URL(officialSite).pathname) {
+    // Exercise the production route without requests to the real product or GitHub.
+    const origin = 'https://zoowork.ai' + base;
+    const short = await browser.newPage({ locale: 'en-US', reducedMotion: 'reduce' });
+    short.on('pageerror', error => errors.push(error.message));
+    await short.route('**/*', async route => {
+      const response = await serveDesign(new Request(route.request().url()), (upstream, init) => {
+        assert.ok(upstream.startsWith(officialSite));
+        return fetch(url + upstream.slice(officialSite.length), init);
+      });
+      await route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: Buffer.from(await response.arrayBuffer()) });
+    });
+    await short.goto(origin, { waitUntil: 'networkidle' });
+    await expect(short.getByRole('link', { name: 'Start building' })).toHaveAttribute('href', base + 'get-started');
+    await short.getByRole('link', { name: 'Explore components' }).click();
+    await expect(short).toHaveURL(origin + 'components');
+    await short.reload({ waitUntil: 'networkidle' });
+    await expect(short.locator('.pv-side a[href="#purpose"]')).toHaveAttribute('aria-current', 'location');
+    assert.equal(await short.evaluate(() => scrollY), 0);
+    for (const path of ['get-started', '#get-started']) {
+      await short.goto(origin + path, { waitUntil: 'networkidle' });
+      await expect(short.locator('#home-start-title')).toBeInViewport();
+      await expect(short).toHaveURL(origin + path);
+    }
+    await short.close();
+  }
   assert.deepEqual(errors, [], 'Catalog interactions must not raise browser errors');
   console.log(`Preview navigation passed: bilingual/responsive homepage and live demo, catalog navigation, account isolation, dialog scroll/focus, credit amounts, direct links and composition examples (${url})`);
 } finally {
