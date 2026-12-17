@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 从首页浏览组件时，默认打开组件目录顶部的介绍。
+
 - 官网和文档可直接打开 ZooWorkDesign 的 Figma Community 文件。
 
 - 官网与接入文档改用正式 npm 安装，汇总发布入口并说明配套版本与 Figma 独立发布状态。
