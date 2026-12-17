@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { deliveryVersions, validateDelivery, currentSource, assertCurrentSource, deliveryPlan, promotionTags, safeArchive, superseded } from './delivery-model.mjs';
+import { deliveryVersions, validateDelivery, currentSource, assertCurrentSource, pagesRoot, customSite, officialSite, pagesTarget, validatePageTarget, promotionTags, safeArchive, superseded } from './delivery-model.mjs';
 
 const bases = { design: '2.2.0', chat: '0.1.0-alpha.1' };
 const context = { event: 'pull_request', pullRequest: 7, runId: 123456, runNumber: 17, runAttempt: 1, headCommit: 'a'.repeat(40) };
 const run = { id: 123456, workflow_id: 42, status: 'completed', conclusion: 'success', event: 'pull_request', head_sha: context.headCommit, head_branch: 'feature', head_repository: { full_name: 'owner/source' } };
-const pr = { number: 7, state: 'open', head: { sha: context.headCommit, repo: { full_name: 'owner/source' } } };
+const pr = { number: 7, base: { ref: 'main' }, state: 'open', head: { sha: context.headCommit, repo: { full_name: 'owner/source' } } };
 
 test('PR deliveries use unique preview versions without moving stable channels', () => {
   assert.deepEqual(deliveryVersions(bases, context), { design: '2.2.0-pr.7.123456.1', chat: '0.1.0-alpha.1.pr.7.123456.1', designTag: 'preview', chatTag: 'preview' });
@@ -46,7 +46,7 @@ test('stable Chat delivery must preserve its exact verified version and latest c
     { name: '@zoowork/design-system', version: delivery.versions.design, tag: 'latest' },
     { name: '@zoowork/chat-ui', version: delivery.versions.chat, tag: 'latest' },
   ];
-  const page = { version: packages[0].version, chatUiVersion: packages[1].version, sourceCommit: delivery.sourceCommit, delivery };
+  const page = { ...pagesTarget(source), version: packages[0].version, chatUiVersion: packages[1].version, sourceCommit: delivery.sourceCommit, delivery };
   validateDelivery({ delivery, source, packages, page });
   assert.throws(() => validateDelivery({ delivery, source, packages: [packages[0], { ...packages[1], tag: 'next' }], page }));
   assert.throws(() => validateDelivery({ delivery, source, packages, page: { ...page, chatUiVersion: '0.1.0-alpha.18' } }));
@@ -54,7 +54,7 @@ test('stable Chat delivery must preserve its exact verified version and latest c
 test('only successful current internal PRs and current main are publishable', () => {
   const args = { run, pr, workflowId: 42, repository: 'owner/source', mainSha: 'b'.repeat(40) };
   assert.equal(currentSource(args), true);
-  for (const patch of [{ state: 'closed' }, { head: { ...pr.head, sha: 'c'.repeat(40) } }, { head: { ...pr.head, repo: { full_name: 'other/fork' } } }]) {
+  for (const patch of [{ base: { ref: 'feature' } }, { state: 'closed' }, { head: { ...pr.head, sha: 'c'.repeat(40) } }, { head: { ...pr.head, repo: { full_name: 'other/fork' } } }]) {
     assert.equal(currentSource({ ...args, pr: { ...pr, ...patch } }), false);
   }
   for (const patch of [{ conclusion: 'failure' }, { status: 'in_progress' }, { workflow_id: 999 }, { head_repository: { full_name: 'other/fork' } }]) {
@@ -70,32 +70,32 @@ test('npm and webpage must match the verified run, attempt, source and version p
     { name: '@zoowork/design-system', version: delivery.versions.design, tag: 'preview' },
     { name: '@zoowork/chat-ui', version: delivery.versions.chat, tag: 'preview' },
   ];
-  const page = { version: packages[0].version, chatUiVersion: packages[1].version, sourceCommit: delivery.sourceCommit, delivery };
+  const page = { ...pagesTarget(source), version: packages[0].version, chatUiVersion: packages[1].version, sourceCommit: delivery.sourceCommit, delivery };
   validateDelivery({ delivery, source, packages, page });
   assert.throws(() => validateDelivery({ delivery, source: { ...source, runAttempt: 2 }, packages, page }));
   assert.throws(() => validateDelivery({ delivery, source: { ...source, headCommit: 'c'.repeat(40) }, packages, page }));
   assert.throws(() => validateDelivery({ delivery, source, packages, page: { ...page, version: '2.1.0' } }));
   assert.throws(() => validateDelivery({ delivery, source, packages: [{ ...packages[0], tag: 'latest' }, packages[1]], page }));
 });
-test('a late old build cannot replace a newer shared preview', () => {
-  assert.equal(superseded({ runId: 200, runAttempt: 1 }, { runId: 100, runAttempt: 9 }), true);
-  assert.equal(superseded({ runId: 200, runAttempt: 2 }, { runId: 200, runAttempt: 1 }), true);
-  assert.equal(superseded({ runId: 100, runAttempt: 1 }, { runId: 200, runAttempt: 1 }), false);
-});
-test('newer PR previews do not prevent current main stable publication', () => {
-  const previous = { runId: 200, runAttempt: 1 };
-  const main = { ...context, event: 'push', pullRequest: null, runId: 100 };
-  assert.deepEqual(deliveryPlan(previous, main), { publish: true, replacePreview: false });
-  assert.deepEqual(promotionTags({ tag: 'latest' }, main, false), ['latest']);
-  assert.deepEqual(promotionTags({ tag: 'next' }, main, false), ['next']);
-  assert.deepEqual(deliveryPlan(previous, { ...context, runId: 100 }), { publish: false, replacePreview: false });
-  assert.deepEqual(deliveryPlan(previous, { ...context, runId: 300 }), { publish: true, replacePreview: true });
-  assert.deepEqual(promotionTags({ tag: 'preview' }, context, true), ['preview', 'pr-7']);
-  assert.deepEqual(promotionTags({ tag: 'latest' }, main, true), ['latest', 'preview']);
+test('each PR has its own URL, version history and preview tags', () => {
+  const main = { ...context, event: 'push', pullRequest: null };
+  assert.equal(pagesTarget(main).basePath, '/ZooWorkDesign/');
+  assert.equal(pagesTarget(context).basePath, '/ZooWorkDesign/pr/7/');
+  for (const value of [0, -1, null, '8/../', '007', '1e2']) assert.throws(() => pagesTarget({ ...context, pullRequest: value }));
+  assert.throws(() => pagesTarget({ event: 'other' }));
+  const newer = { ...context, runId: context.runId + 1 };
+  assert.ok(superseded(newer, context));
+  assert.ok(superseded({ ...context, runAttempt: 2 }, context));
+  assert.ok(!superseded(newer, { ...context, pullRequest: 8 }));
+  assert.ok(!superseded(newer, main));
+  assert.deepEqual(promotionTags({ tag: 'preview' }, context), ['preview', 'pr-7']);
+  assert.throws(() => promotionTags({ tag: 'latest' }, context));
+  assert.deepEqual(promotionTags({ tag: 'latest' }, main), ['latest', 'preview']);
 });
 test('promotion requires the same successful source run and attempt as the verified artifact', () => {
   const state = { run: { ...run, run_number: context.runNumber, run_attempt: 1 }, pr, workflowId: 42, repository: 'owner/source' };
   assertCurrentSource(state, context);
+  assert.throws(() => assertCurrentSource(state, { ...context, pullRequest: 8 }));
   assert.throws(() => assertCurrentSource({ ...state, run: { ...state.run, run_attempt: 2 } }, context));
   assert.throws(() => assertCurrentSource({ ...state, pr: { ...pr, state: 'closed' } }, context));
   assert.throws(() => assertCurrentSource({ ...state, pr: { ...pr, head: { ...pr.head, sha: 'c'.repeat(40) } } }, context));
@@ -104,4 +104,24 @@ test('package archives reject path traversal, credential files and links before 
   safeArchive(['package/package.json', 'package/dist/index.js'], ['-rw-r--r-- file', 'drwxr-xr-x directory']);
   for (const path of ['../outside', '/absolute', 'package/../../outside', 'package/.npmrc', 'package/.git/config']) assert.throws(() => safeArchive([path], []));
   assert.throws(() => safeArchive(['package/dist/link'], ['lrwxr-xr-x link']));
+});
+
+test('Pages settings choose the reviewed HTTPS domain and keep PRs under pr/N/', () => {
+  const defaults = { html_url: 'http://serendipityoneinc.github.io/ZooWorkDesign/', build_type: 'workflow', cname: null };
+  assert.equal(pagesRoot(defaults), officialSite);
+  const custom = { ...defaults, html_url: 'http://design.zoowork.ai', cname: 'design.zoowork.ai' };
+  const root = pagesRoot(custom);
+  assert.equal(root, customSite);
+  assert.deepEqual(pagesTarget({ event: 'push' }, root), { site: 'https://design.zoowork.ai/', basePath: '/' });
+  assert.deepEqual(pagesTarget(context, root), { site: 'https://design.zoowork.ai/pr/7/', basePath: '/pr/7/' });
+  for (const host of [root, officialSite]) validatePageTarget(pagesTarget(context, host), context);
+  for (const invalidRoot of ['https://design.zoowork.ai.example/', officialSite + 'extra/', 'https://example.com/?url=' + customSite]) {
+    assert.throws(() => pagesTarget(context, invalidRoot), /Unexpected Pages root/);
+    assert.throws(() => validatePageTarget({ site: invalidRoot + 'pr/7/', basePath: '/pr/7/' }, context));
+  }
+  assert.throws(() => validatePageTarget({ site: root, basePath: '/' }, context));
+  assert.throws(() => validatePageTarget({ site: root + 'pr/7/', basePath: '/ZooWorkDesign/pr/7/' }, context));
+  for (const invalid of [{ cname: 'untrusted.example' }, { html_url: 'https://design.zoowork.ai.example/' }, { html_url: customSite + 'other/' }, { build_type: 'legacy' }]) {
+    assert.throws(() => pagesRoot({ ...custom, ...invalid }));
+  }
 });

@@ -14,14 +14,13 @@ import {
 import { WorkspaceSwitcherExample } from './WorkspaceSwitcherExample'
 import { PreviewLocaleProvider, usePreviewLocale } from './locale'
 import { LanguageSelector } from './LanguageSelector'
-import { previewAsset } from './preview-assets'
+import { previewAsset, previewBase } from './preview-assets'
 import { usePreviewTheme } from './usePreviewTheme'
 import './preview.css'
 import './brand-preview.css'
 import './patterns.css'
 
 const guideUrl = 'https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/COMPONENTS.md'
-const catalogUrl = 'https://serendipityoneinc.github.io/ZooWorkDesign/'
 const changes = [
   { id: 'navigation', title: '导航与账户', icon: UserCircleIcon, kind: '新增组合',
     summary: '项目切换、账户菜单、积分与底部账户区域。',
@@ -129,12 +128,13 @@ function EmbeddedDialog({ mode }: { mode: 'dialog' | 'amount' }) {
 
 function DialogFrame({ mode, dark }: { mode: 'dialog' | 'amount'; dark: boolean }) {
   const { t, locale } = usePreviewLocale()
-  const url = import.meta.env.BASE_URL + '?view=patterns&demo=' + mode + '&theme=' + (dark ? 'dark' : 'light') + '&lang=' + locale
+  const url = previewBase() + '?view=patterns&demo=' + mode + '&theme=' + (dark ? 'dark' : 'light') + '&lang=' + locale
   return <><div className="demo-toolbar"><span>{mode === 'dialog' ? t("实际滚动，头尾保持可见") : t("直接编辑，或选择快捷金额")}</span><a href={url} target="_blank" rel="noreferrer">{t("单独体验")}<ArrowTopRightOnSquareIcon /></a></div><iframe title={mode === 'dialog' ? t("长表单弹窗真实组件预览") : t("充值金额真实组件预览")} className="dialog-frame" src={url} /></>
 }
 
 function ReviewPage() {
-  const { t } = usePreviewLocale()
+  const { t, locale } = usePreviewLocale()
+  const catalogUrl = `${previewBase()}?view=components&lang=${locale}`
   const { appearance, dark, setAppearance } = usePreviewTheme()
   const [active, setActive] = useState('overview')
   const [notice, setNotice] = useState('')

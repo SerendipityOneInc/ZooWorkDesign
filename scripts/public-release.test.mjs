@@ -36,10 +36,13 @@ test('promotion requires live Pages to match both public packages and the verifi
     { name: '@zoowork/design-system', version: '3.0.1', tag: 'latest' },
     { name: '@zoowork/chat-ui', version: '0.1.0-alpha.2', tag: 'next' },
   ];
-  const delivery = { runId: 123, runAttempt: 1, headCommit: 'a'.repeat(40), sourceCommit: 'b'.repeat(40) };
-  const page = { version: packages[0].version, chatUiVersion: packages[1].version, sourceCommit: delivery.sourceCommit, delivery, packages };
+  const delivery = { event: 'push', pullRequest: null, runId: 123, runAttempt: 1, headCommit: 'a'.repeat(40), sourceCommit: 'b'.repeat(40) };
+  const page = { site: 'https://serendipityoneinc.github.io/ZooWorkDesign/', basePath: '/ZooWorkDesign/', version: packages[0].version, chatUiVersion: packages[1].version, sourceCommit: delivery.sourceCommit, delivery, packages };
   assert.equal(matchesLivePreview(page, { delivery, packages }), true);
   for (const mutation of [
+    { site: page.site + 'pr/7/' },
+    { basePath: '/ZooWorkDesign/pr/7/' },
+    { delivery: { ...delivery, event: 'pull_request', pullRequest: 7 } },
     { delivery: { ...delivery, runId: 124 } },
     { delivery: { ...delivery, runAttempt: 2 } },
     { delivery: { ...delivery, headCommit: 'c'.repeat(40) } },

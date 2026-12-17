@@ -42,7 +42,7 @@ test('website CLI deploys and verifies paired artifacts without npm authenticati
         if (options.method && options.method !== 'GET') throw new Error('Website must not write GitHub statuses or registry data');
         const url = new URL(input);
         const reply = value => new Response(JSON.stringify(value), { status: 200 });
-        if (url.hostname === 'serendipityoneinc.github.io') {
+        if (url.hostname === (process.env.TEST_DOMAIN || 'serendipityoneinc.github.io')) {
           if (!process.env.TEST_SITE_LIVE) return new Response('', { status: 404 });
           return url.pathname.endsWith('preview-version.json')
             ? reply(JSON.parse(readFileSync(new URL('preview-output/preview-version.json', import.meta.url))))
@@ -55,7 +55,10 @@ test('website CLI deploys and verifies paired artifacts without npm authenticati
         if (path.endsWith('/git/ref/heads/main')) return reply({ object: { sha: process.env.TEST_STALE_SOURCE ? 'b'.repeat(40) : source.headCommit } });
         if (path.includes('/git/commits/')) return reply({ sha: source.headCommit, parents: [] });
         if (path.includes('/contents/web/packages/')) return reply({ content: Buffer.from(JSON.stringify({ version: path.includes('/chat-ui/') ? baseVersions.chat : baseVersions.design })).toString('base64') });
-        if (path.endsWith('/pages')) return reply({ html_url: 'https://serendipityoneinc.github.io/ZooWorkDesign/', build_type: 'workflow' });
+        if (path.endsWith('/pages')) return reply({
+          html_url: process.env.TEST_DOMAIN ? 'https://' + process.env.TEST_DOMAIN + '/' : 'http://serendipityoneinc.github.io/ZooWorkDesign/',
+          cname: process.env.TEST_DOMAIN, build_type: 'workflow',
+        });
         throw new Error('Unexpected GitHub request: ' + path);
       };
     `);
@@ -80,6 +83,15 @@ test('website CLI deploys and verifies paired artifacts without npm authenticati
     const stale = run('website-stage', { TEST_STALE_SOURCE: '1' });
     assert.notEqual(stale.status, 0);
     assert.match(stale.stderr, /Source changed after verification/);
+    const domain = { TEST_DOMAIN: 'design.zoowork.ai' };
+    assert.notEqual(run('website-stage', domain).status, 0, 'Do not switch hosts mid-run');
+    for (const command of ['website-resolve', 'website-stage', 'website-finalize']) {
+      const result = run(command, { ...domain, TEST_SITE_LIVE: '1' });
+      assert.equal(result.status, 0, result.stderr);
+    }
+    const custom = JSON.parse(readFileSync(join(root, 'preview-output/preview-version.json')));
+    assert.equal(custom.site, 'https://design.zoowork.ai/');
+    assert.equal(custom.basePath, '/');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

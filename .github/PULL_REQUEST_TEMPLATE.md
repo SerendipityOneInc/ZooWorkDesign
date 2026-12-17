@@ -13,10 +13,10 @@
 ## 验证与交付
 
 - [ ] `pnpm check:changelog --base origin/main` 与相关验证通过。
-- [ ] npm 与固定预览发布状态已核对；如未成功，写明实际状态。
+- [ ] 已核对本次 PR 的预览和 npm 检查结果。如有失败，请说明原因。
 
-官网与当前效果预览：[统一入口](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/PREVIEW.md)
+**Review 预览**　同仓库 PR 交付成功后，点击最新提交的 **Delivery / npm + preview → Details**。更新时沿用同一链接，合并或关闭后清理。
 
-与本 PR 精确对应的源码/版本以 Verify 产物或本地构建为准；公开仓库 Pages 正式入口见 docs/PREVIEW.md。
+**正式官网**　[ZooWorkDesign](https://serendipityoneinc.github.io/ZooWorkDesign/) 仅展示通过验证的 main 版本。[预览使用说明](https://github.com/SerendipityOneInc/ZooWorkDesign/blob/main/docs/PREVIEW.md#reviewing-a-pull-request)
 
 不自动合并。

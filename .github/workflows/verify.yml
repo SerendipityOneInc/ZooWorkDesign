@@ -1,7 +1,6 @@
 name: Verify packages and preview
 
 on:
-  pull_request:
   push:
     branches: [main]
   workflow_call:

@@ -1,3 +1,4 @@
+import { previewBase } from '../preview-assets'
 import { chatReleaseCopy } from '../chat-release'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRightIcon, ArrowUpRightIcon, Bars3Icon, ChatBubbleLeftRightIcon, MoonIcon, Squares2X2Icon, SunIcon, SwatchIcon, XMarkIcon } from '@heroicons/react/24/outline'
@@ -7,7 +8,7 @@ import { LanguageSelector } from '../LanguageSelector'
 import { SiteBrand } from '../SiteBrand'
 import { useChatCopy } from '../chat-ui/shared'
 import { usePreviewTheme } from '../usePreviewTheme'
-import { catalogHref, figmaCommunityUrl, repository } from './links'
+import { catalogHref, figmaCommunityUrl, getStartedHref, repository } from './links'
 
 export function HomeHeader() {
   const { locale, c } = useChatCopy()
@@ -35,7 +36,7 @@ export function HomeHeader() {
       { title: c('Foundations', '基础规范'), detail: c('Color, type and a shared language.', '颜色、字体与一致的设计语言。'), href: catalogHref(locale, 'color'), icon: SwatchIcon, tone: 'peach' },
     ] },
     { title: c('Resources', '资源'), items: [
-      { title: c('Get started', '接入指南'), detail: c('From install to your first component.', '从安装到第一个组件。'), href: '#get-started', icon: ArrowRightIcon, tone: 'violet' },
+      { title: c('Get started', '接入指南'), detail: c('From install to your first component.', '从安装到第一个组件。'), href: getStartedHref(), icon: ArrowRightIcon, tone: 'violet' },
       { title: 'Figma Community', detail: c('Get the editable design kit.', '获取可编辑的设计组件库。'), href: figmaCommunityUrl, icon: SwatchIcon, tone: 'lime' },
       { title: c('Release links', '正式发布入口'), detail: c('npm packages, source and design resources.', 'npm 包、源码和设计资源。'), href: `${repository}/blob/main/docs/RELEASES.md`, icon: ArrowUpRightIcon, tone: 'violet' },
       { title: c('Changelog', '更新记录'), detail: c('See what’s new in the library.', '查看组件库的最新变化。'), href: catalogHref(locale, 'changelog'), icon: Squares2X2Icon, tone: 'peach' },
@@ -43,7 +44,7 @@ export function HomeHeader() {
   ]
   return <header className="home-header">
     <div className="home-header-inner">
-      <a className="home-brand" href={`${import.meta.env.BASE_URL}?lang=${locale}`} aria-label={c('ZooWorkDesign home', 'ZooWorkDesign 首页')}><SiteBrand /></a>
+      <a className="home-brand" href={`${previewBase()}?lang=${locale}`} aria-label={c('ZooWorkDesign home', 'ZooWorkDesign 首页')}><SiteBrand /></a>
       <NavigationMenu className="home-nav" viewport={false} aria-label={c('Main navigation', '主导航')}>
         <NavigationMenuList>{groups.map(group => <NavigationMenuItem key={group.title}>
           <NavigationMenuTrigger>{group.title}</NavigationMenuTrigger>
@@ -58,7 +59,7 @@ export function HomeHeader() {
       </NavigationMenu>
       <div className="home-header-actions">
         <div className="home-header-utilities"><Button variant="ghost" size="icon-sm" onClick={() => setAppearance(dark ? 'light' : 'dark')} aria-label={dark ? c('Switch to light mode', '切换为浅色模式') : c('Switch to dark mode', '切换为深色模式')}>{dark ? <SunIcon /> : <MoonIcon />}</Button><LanguageSelector /><GitHubLink /></div>
-        <Button asChild className="home-header-cta"><a href="#get-started">{c('Get started', '开始使用')}<ArrowUpRightIcon /></a></Button>
+        <Button asChild className="home-header-cta"><a href={getStartedHref()}>{c('Get started', '开始使用')}<ArrowUpRightIcon /></a></Button>
         <Button ref={trigger} variant="ghost" size="icon-sm" className="home-menu-toggle" aria-label={c('Navigation menu', '导航菜单')} aria-expanded={mobileOpen} aria-controls="home-mobile-nav" onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <XMarkIcon /> : <Bars3Icon />}</Button>
       </div>
     </div>

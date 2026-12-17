@@ -1,0 +1,12 @@
+name: Verify PR preview
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    uses: ./.github/workflows/verify.yml
