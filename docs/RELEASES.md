@@ -4,7 +4,7 @@
 
 | 入口 | 用途 |
 | --- | --- |
-| [ZooWorkDesign 官网](https://serendipityoneinc.github.io/ZooWorkDesign/) | 首页、真实组件示例和完整 Chat 会话 |
+| [ZooWorkDesign 官网](https://design.zoowork.ai/) | 首页、真实组件示例和完整 Chat 会话 |
 | [基础组件 · @zoowork/design-system](https://www.npmjs.com/package/@zoowork/design-system) | npm 稳定包、版本和来源证明 |
 | [Chat UI · @zoowork/chat-ui](https://www.npmjs.com/package/@zoowork/chat-ui) | npm 稳定包及配套基础库依赖 |
 | [GitHub Releases](https://github.com/SerendipityOneInc/ZooWorkDesign/releases) | 版本说明、配套包与对应源码标签 |
@@ -31,7 +31,7 @@ npm view @zoowork/design-system@latest version
 npm view @zoowork/chat-ui@latest version dependencies
 ```
 
-官网的 [preview-version.json](https://serendipityoneinc.github.io/ZooWorkDesign/preview-version.json) 记录实际源码提交和构建版本。带 `packages` 的记录可与 npm 配套版本核对；标记 `publication: "source-preview"` 的构建只代表源码预览。GitHub Release/tag、源码基线和 npm 版本是不同记录，不以其中一个代替另一个。
+官网的 [preview-version.json](https://design.zoowork.ai/preview-version.json) 记录实际源码提交和构建版本。带 `packages` 的记录可与 npm 配套版本核对；标记 `publication: "source-preview"` 的构建只代表源码预览。GitHub Release/tag、源码基线和 npm 版本是不同记录，不以其中一个代替另一个。
 
 ## English
 

@@ -43,7 +43,8 @@
 - 稳定版使用 `latest`；PR 候选使用 `preview` / `pr-N`。具体版本规则见 [PUBLISHING.md](../PUBLISHING.md)。
 - 稳定预览不重复展示成熟度标签；PR 和历史 Alpha 构建保留相应提示。
 - 后续发布继续核对 npm、官网 `preview-version.json` 和源码；[正式入口](../RELEASES.md)提供安装与版本查询，GitHub Release 记录已核对的版本组合。
-- 已从 Community 复制到发布者的个人草稿，验证 Button 实例修改文字、切换尺寸和浅深色主题。抽查 Start Here、Foundations、Button、Input、ChatComposer、ChatThread 和 ChatShell，未发现缺失字体。独立外部账号仍待复核。
+- 独立账号已从 Community 复制到个人草稿。修改 Button 实例文字并切换尺寸后，文字和主组件关联均保留。示例画板可以在 Light 和 Dark 间切换。
+- 在另一份副本中验证了 ChatComposer 的 Empty 和 Ready 状态，以及 ChatSession 从桌面到 390 px 移动端的切换。部分文字样式引用 SF Pro，首次打开时可能出现字体提示，详见[设计文件使用说明](../FIGMA.md)。
 
 ## 后续维护
 

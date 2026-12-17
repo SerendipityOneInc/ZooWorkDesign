@@ -1,8 +1,8 @@
 # Component preview / 组件预览
 
-[Official website / 正式官网](https://serendipityoneinc.github.io/ZooWorkDesign/) · [Source](https://github.com/SerendipityOneInc/ZooWorkDesign) · [Release links / 发布入口](RELEASES.md) · [Integration](CONSUMING.md) · [Figma Community](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui)
+[Official website / 正式官网](https://design.zoowork.ai/) · [Source](https://github.com/SerendipityOneInc/ZooWorkDesign) · [Release links / 发布入口](RELEASES.md) · [Integration](CONSUMING.md) · [Figma Community](https://www.figma.com/community/file/1714195269611998107/zooworkdesign-react-web-chat-ui)
 
-The official website above serves verified builds from `main`. Check its [version metadata](https://serendipityoneinc.github.io/ZooWorkDesign/preview-version.json) for the actual source commit and build versions. For exact-source review, build this checkout or use its matching Verify artifact. This page is the shared preview entry point for the README, quick start and Figma kit.
+The official website above serves verified builds from `main`. Check its [version metadata](https://design.zoowork.ai/preview-version.json) for the actual source commit and build versions. For exact-source review, build this checkout or use its matching Verify artifact. This page is the shared preview entry point for the README, quick start and Figma kit.
 
 The earlier [preview site](https://lynn-srp.github.io/zoowork-design-system-preview/) is retained as a historical preview and may show older code. Use the official site for current releases.
 
