@@ -56,7 +56,9 @@ test('website workflow has no npm credentials and serializes with package delive
   const readWorkflow = name => parse(readFileSync(new URL(`../.github/workflows/${name}.yml`, import.meta.url), 'utf8'));
   const website = readWorkflow('publish-website');
   const npm = readWorkflow('publish-npm');
-  assert.deepEqual(website.on.workflow_run.branches, ['main']);
+  assert.match(website.jobs.website.if, /workflow_run.head_branch == 'main'/);
+  assert.match(website.jobs.website.if, /workflow_run.event == 'push'/);
+  assert.match(website.jobs.website.if, /workflow_run.name == 'Verify packages and preview'/);
   assert.equal(website.concurrency.group, npm.concurrency.group);
   assert.equal(website.concurrency['cancel-in-progress'], false);
   assert.equal(website.permissions.contents, 'read');

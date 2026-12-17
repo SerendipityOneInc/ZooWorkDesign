@@ -13,7 +13,9 @@ function fixture(t) {
   const dir = join(root, 'site');
   const file = path => join(dir, path);
   const stamp = { run: '456', attempt: '1' };
-  const close = closed => composePages({ dir, stamp, closed });
+  const closed = new Set();
+  const readPull = name => ({ number: Number(name), state: closed.has(name) ? 'closed' : 'open' });
+  const cleanup = (read = readPull) => composePages({ dir, stamp, cleanup: true, readPull: read });
   const deploy = (pullRequest, runId, alter) => {
     const source = { event: pullRequest ? 'pull_request' : 'push', pullRequest, runId, runAttempt: 1, headCommit: 'a'.repeat(40) };
     const candidate = join(root, 'build-' + runId);
@@ -24,14 +26,14 @@ function fixture(t) {
     const page = { ...pagesTarget(source), delivery: source, sourceCommit: source.headCommit };
     alter?.(page, candidate);
     writeFileSync(join(candidate, 'preview-version.json'), JSON.stringify(page));
-    return composePages({ dir, stamp, candidate, source });
+    return composePages({ dir, stamp, candidate, source, readPull });
   };
-  return { deploy, close, file, read: path => readFileSync(file(path), 'utf8') };
+  return { deploy, cleanup, closed, file, read: path => readFileSync(file(path), 'utf8') };
 }
 
 test('main and two PRs survive updates and targeted cleanup in any run order', t => {
-  const { deploy, close, file, read } = fixture(t);
-  assert.equal(close('51'), false);
+  const { deploy, cleanup, closed, file, read } = fixture(t);
+  assert.equal(cleanup(), false);
   assert.throws(() => deploy(51, 1), /main/);
   deploy(null, 2);
   const main = read('preview-version.json');
@@ -47,21 +49,39 @@ test('main and two PRs survive updates and targeted cleanup in any run order', t
   assert.equal(read('index.html'), 'build-3');
   assert.ok(!existsSync(file('assets/2.js')));
   assert.equal(read('pr/51/index.html'), 'build-6');
-  assert.equal(close('51'), true);
-  assert.equal(close('51'), false);
+  assert.equal(cleanup(), false);
+  closed.add('51');
+  assert.equal(cleanup(), true);
+  assert.equal(cleanup(), false);
   assert.ok(!existsSync(file('pr/51')));
   assert.equal(read('pr/52/index.html'), 'build-5');
   assert.equal(read('index.html'), 'build-3');
 });
 
 test('untrusted artifacts cannot select a different PR, the site root, or write snapshot state', t => {
-  const { deploy, close, read } = fixture(t);
+  const { deploy, read } = fixture(t);
   deploy(null, 10);
   assert.throws(() => deploy(12, 11, page => { page.basePath = '/ZooWorkDesign/'; }));
   assert.throws(() => deploy(12, 12, page => { page.site = pagesTarget({ event: 'pull_request', pullRequest: 14 }).site; }));
   assert.throws(() => deploy(12, 13, (_, path) => mkdirSync(join(path, 'pr'))), /Unexpected/);
-  assert.throws(() => close('../'));
+  assert.throws(() => deploy('../', 14));
   assert.equal(read('index.html'), 'build-10');
+});
+
+test('reopened PRs survive, a missed close is reconciled on main, and bad API data cannot remove files', t => {
+  const { deploy, closed, cleanup, file, read } = fixture(t);
+  deploy(null, 10);
+  deploy(8, 11);
+  deploy(9, 12);
+  closed.add('8');
+  closed.add('9');
+  closed.delete('9');
+  assert.throws(() => cleanup(() => ({ number: 123, state: 'closed' })));
+  assert.equal(read('pr/8/index.html'), 'build-11');
+  deploy(null, 13);
+  assert.ok(!existsSync(file('pr/8')));
+  assert.equal(read('pr/9/index.html'), 'build-12');
+  assert.equal(read('index.html'), 'build-13');
 });
 
 test('only main publishers can provide the previous snapshot', () => {
@@ -83,7 +103,17 @@ test('PR verification runs read-only and only reviewed publishers deploy the com
   assert.deepEqual(pr.permissions, { contents: 'read' });
   assert.equal(pr.jobs.preview.uses, './.github/workflows/verify.yml');
   assert.ok(npm.on.workflow_run.workflows.includes(pr.name));
-  assert.deepEqual(website.on.pull_request_target, { types: ['closed'], branches: ['main'] });
+  const close = workflow('workflows/close-preview');
+  assert.equal(website.on.pull_request_target, undefined);
+  assert.deepEqual(close.on, { pull_request: { types: ['closed'], branches: ['main'] } });
+  assert.deepEqual(close.permissions, {});
+  assert.equal(close.jobs.notify.steps.length, 1);
+  assert.match(close.jobs.notify.steps[0].run, /^echo '[a-zA-Z ]+'$/);
+  assert.ok(website.on.workflow_run.workflows.includes(close.name));
+  const cleanup = website.jobs.cleanup;
+  assert.match(cleanup.if, /workflow_run.name == 'PR preview closed'/);
+  assert.match(cleanup.if, /workflow_run.head_repository.full_name == github.repository/);
+  assert.equal(cleanup.env.CLEANUP_PREVIEWS, 'true');
   for (const job of [website.jobs.cleanup, website.jobs.website, npm.jobs.deliver]) {
     assert.equal(job.steps[0].with.ref, '$' + '{{ github.event.repository.default_branch }}');
     assert.ok(job.steps.some(step => step.uses === './.github/actions/deploy-site'));

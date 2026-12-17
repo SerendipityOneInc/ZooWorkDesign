@@ -8,7 +8,7 @@ The earlier [preview site](https://lynn-srp.github.io/zoowork-design-system-prev
 
 ## Reviewing a pull request
 
-Open **Delivery / npm + preview → Details** on the latest successful commit of a same-repository PR targeting `main`. The delivery summary also links to the preview. The address stays at `pr/<number>/` under the active Pages URL across updates. Check its own `preview-version.json` for the PR number and head SHA. A failed build leaves the previous successful build in place. Closing or merging the PR removes its directory.
+Open **Delivery / npm + preview → Details** on the latest successful commit of a same-repository PR targeting `main`. The delivery summary also links to the preview. The address stays at `pr/<number>/` under the active Pages URL across updates. Check its own `preview-version.json` for the PR number and head SHA. A failed build leaves the previous successful build in place. Closing or merging the PR triggers a permissionless signal. The publisher on main checks each preview against the current PR state on GitHub and removes only closed previews. A subsequent main deployment repeats the check in case a close event was missed. Reopened PRs keep their previews.
 
 在 PR 的检查列表中点击 **Delivery / npm + preview → Details** 即可预览。每个 PR 的地址固定，更新后可刷新同一链接。预览可公开访问，请勿放入敏感数据。外部 fork 仅运行验证。
 
