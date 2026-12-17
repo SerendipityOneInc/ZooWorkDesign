@@ -3,7 +3,7 @@ import { lstatSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Keep this boundary compatible with the trusted main-branch publisher.
-export const allowedStatic = ['.nojekyll', 'assets', 'index.html', 'preview-version.json', 'product-source', 'videos', 'zooclaw-logo.png'];
+export const allowedStatic = ['.nojekyll', 'assets', 'components', 'get-started', 'index.html', 'preview-version.json', 'product-source', 'videos', 'zooclaw-logo.png'];
 
 export function inspectStatic(directory, top = true) {
   for (const name of readdirSync(directory)) {

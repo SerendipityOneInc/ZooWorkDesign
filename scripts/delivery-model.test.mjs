@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { deliveryVersions, validateDelivery, currentSource, assertCurrentSource, pagesTarget, promotionTags, safeArchive, superseded } from './delivery-model.mjs';
+import { deliveryVersions, validateDelivery, currentSource, assertCurrentSource, pagesRoot, customSite, officialSite, pagesTarget, validatePageTarget, promotionTags, safeArchive, superseded } from './delivery-model.mjs';
 
 const bases = { design: '2.2.0', chat: '0.1.0-alpha.1' };
 const context = { event: 'pull_request', pullRequest: 7, runId: 123456, runNumber: 17, runAttempt: 1, headCommit: 'a'.repeat(40) };
@@ -104,4 +104,20 @@ test('package archives reject path traversal, credential files and links before 
   safeArchive(['package/package.json', 'package/dist/index.js'], ['-rw-r--r-- file', 'drwxr-xr-x directory']);
   for (const path of ['../outside', '/absolute', 'package/../../outside', 'package/.npmrc', 'package/.git/config']) assert.throws(() => safeArchive([path], []));
   assert.throws(() => safeArchive(['package/dist/link'], ['lrwxr-xr-x link']));
+});
+
+test('Pages settings choose the reviewed HTTPS domain and keep PRs under pr/N/', () => {
+  const defaults = { html_url: 'http://serendipityoneinc.github.io/ZooWorkDesign/', build_type: 'workflow', cname: null };
+  assert.equal(pagesRoot(defaults), officialSite);
+  const custom = { ...defaults, html_url: 'http://design.zoowork.ai', cname: 'design.zoowork.ai' };
+  const root = pagesRoot(custom);
+  assert.equal(root, customSite);
+  assert.deepEqual(pagesTarget({ event: 'push' }, root), { site: 'https://design.zoowork.ai/', basePath: '/' });
+  assert.deepEqual(pagesTarget(context, root), { site: 'https://design.zoowork.ai/pr/7/', basePath: '/pr/7/' });
+  for (const host of [root, officialSite]) validatePageTarget(pagesTarget(context, host), context);
+  assert.throws(() => validatePageTarget({ site: root, basePath: '/' }, context));
+  assert.throws(() => validatePageTarget({ site: root + 'pr/7/', basePath: '/ZooWorkDesign/pr/7/' }, context));
+  for (const invalid of [{ cname: 'untrusted.example' }, { html_url: 'https://design.zoowork.ai.example/' }, { html_url: customSite + 'other/' }, { build_type: 'legacy' }]) {
+    assert.throws(() => pagesRoot({ ...custom, ...invalid }));
+  }
 });

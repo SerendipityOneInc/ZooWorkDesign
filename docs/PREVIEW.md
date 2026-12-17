@@ -8,7 +8,7 @@ The earlier [preview site](https://lynn-srp.github.io/zoowork-design-system-prev
 
 ## Reviewing a pull request
 
-Open **Delivery / npm + preview → Details** on the latest successful commit of a same-repository PR targeting `main`. The delivery summary also links to the preview. The address stays at `https://serendipityoneinc.github.io/ZooWorkDesign/pr/<number>/` across updates. Check its own `preview-version.json` for the PR number and head SHA. A failed build leaves the previous successful build in place. Closing or merging the PR removes its directory.
+Open **Delivery / npm + preview → Details** on the latest successful commit of a same-repository PR targeting `main`. The delivery summary also links to the preview. The address stays at `pr/<number>/` under the active Pages URL across updates. Check its own `preview-version.json` for the PR number and head SHA. A failed build leaves the previous successful build in place. Closing or merging the PR removes its directory.
 
 在 PR 的检查列表中点击 **Delivery / npm + preview → Details** 即可预览。每个 PR 的地址固定，更新后可刷新同一链接。预览可公开访问，请勿放入敏感数据。外部 fork 仅运行验证。
 
@@ -22,7 +22,11 @@ Website and npm delivery share a deployment queue. Build order is checked separa
 
 The publisher restores the complete site from the trusted Actions snapshot identified by `pr/state.json`, changes only the requested path, and checks the public marker and main metadata after deployment. Snapshots are retained for up to 90 days. Only a verified main build can initialize the site or recover an expired snapshot. After expiry, deploy a new verified main build and re-run **Verify PR preview** for affected open PRs.
 
-The optional [main-domain route](../deploy/website/README.md) serves the public site at clean paths after the domain owner enables it. PRs stay on GitHub Pages.
+### GitHub Pages custom domain
+
+The default project site and the custom domain use the same portable static build. The publisher reads the repository’s Pages settings and accepts only the default project URL and `https://design.zoowork.ai/`. The domain owner can bind the subdomain in [Settings → Pages](https://github.com/SerendipityOneInc/ZooWorkDesign/settings/pages) and set the DNS CNAME for `design` to `serendipityoneinc.github.io` following [GitHub’s guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Wait for HTTPS before verifying delivery.
+
+After binding, check `/get-started/`, `/components/` and `/pr/<number>/` on the subdomain. Each entry has its own static index. Existing query and hash links remain supported. Changing the domain does not require a proxy on the product site.
 
 To recover a deployment, run **Publish website** from the default branch with the current main's successful Verify `run_id`. Inspect the workflow summary and live `preview-version.json`, then check the homepage, `#chat-session`, Chinese/dark mode, Figma/documentation links and `assets/licenses/index.html`. A successful build alone does not establish a live deployment.
 
@@ -39,7 +43,7 @@ pnpm dev
 
 Use Node 24 / pnpm 10.26.2 and open the actual URL printed by Vite. After changing package source, rebuild the packages; the catalog imports compiled entrypoints.
 
-`pnpm build:preview` produces root-path static output. `pnpm build:preview:pages` uses `/ZooWorkDesign/` for main and `/ZooWorkDesign/pr/<number>/` for PR builds, and writes version metadata. Serve output over HTTP, not by double-clicking index.html.
+`pnpm build:preview` produces root-path static output. `pnpm build:preview:pages` builds with relative paths. Verification uses the project URL and simulates the custom domain. Delivery records the active Pages URL in the version metadata. Serve output over HTTP, not by double-clicking index.html.
 
 Once enabled by the publishing maintainer, the delivery workflow deploys only verified static output with GitHub's Pages actions. Package channels move after the live preview matches; see [publishing](PUBLISHING.md). CI artifacts require GitHub access, while the deployed site is publicly accessible.
 

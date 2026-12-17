@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectStatic } from './static-preview.mjs';
-import { serveDesign } from '../deploy/website/worker.mjs';
-import { officialSite } from './delivery-model.mjs';
+import { customSite } from './delivery-model.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = resolve(root, 'web/apps/preview/dist');
@@ -19,8 +18,8 @@ const types = { '.html': 'text/html', '.js': 'application/javascript', '.css': '
 const server = createServer((request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
   const relative = pathname.startsWith(base) ? pathname.slice(base.length) : '../outside';
-  const file = resolve(dist, relative || 'index.html');
-  if (!file.startsWith(`${dist}${sep}`) || !existsSync(file)) { response.writeHead(404); response.end(); return; }
+  const file = resolve(dist, relative === '' || relative.endsWith('/') ? relative + 'index.html' : relative);
+  if (!file.startsWith(`${dist}${sep}`) || !existsSync(file) || !statSync(file).isFile()) { response.writeHead(404); response.end(); return; }
   response.setHeader('Content-Type', types[file.slice(file.lastIndexOf('.'))] ?? 'application/octet-stream');
   response.end(readFileSync(file));
 });
@@ -76,7 +75,8 @@ try {
   await page.getByRole('button', { name: 'Switch to dark mode' }).click();
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.getByRole('link', { name: 'Explore components', exact: true }).click();
-  await page.waitForURL(new URL('?view=components&lang=en#purpose', url).href, { waitUntil: 'networkidle' });
+  const catalogPath = url.startsWith(customSite) ? 'components/' : '?view=components&lang=en#purpose';
+  await page.waitForURL(new URL(catalogPath, url).href, { waitUntil: 'networkidle' });
   await expect(page.locator('.pv-side a[href="#purpose"]')).toHaveAttribute('aria-current', 'location');
   assert.equal(await page.evaluate(() => window.scrollY), 0, 'Explore components must open the catalog at the top');
   assert.equal(await page.locator('.pv-side').evaluate(el => el.scrollTop), 0, 'Explore components must show the start of the sidebar');
@@ -253,26 +253,26 @@ try {
   assert.equal(await overview.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, 'Overview must fit a mobile viewport');
   await overview.close();
 
-  if (!externalUrl && base === new URL(officialSite).pathname) {
-    // Exercise the production route without requests to the real product or GitHub.
-    const origin = 'https://zoowork.ai' + base;
+  if (!externalUrl && existsSync(metadataPath)) {
+    // Serve the same files on the new origin without contacting public DNS.
+    const origin = customSite + (base.match(/pr\/\d+\/$/)?.[0] ?? '');
     const short = await browser.newPage({ locale: 'en-US', reducedMotion: 'reduce' });
     short.on('pageerror', error => errors.push(error.message));
     await short.route('**/*', async route => {
-      const response = await serveDesign(new Request(route.request().url()), (upstream, init) => {
-        assert.ok(upstream.startsWith(officialSite));
-        return fetch(url + upstream.slice(officialSite.length), init);
-      });
-      await route.fulfill({ status: response.status, headers: Object.fromEntries(response.headers), body: Buffer.from(await response.arrayBuffer()) });
+      const target = route.request().url();
+      if (!target.startsWith(origin)) return route.abort();
+      const response = await fetch(url + target.slice(origin.length));
+      await route.fulfill({ status: response.status, contentType: response.headers.get('content-type') ?? 'text/plain', body: Buffer.from(await response.arrayBuffer()) });
     });
     await short.goto(origin, { waitUntil: 'networkidle' });
-    await expect(short.getByRole('link', { name: 'Start building' })).toHaveAttribute('href', base + 'get-started');
+    await expect(short.getByRole('link', { name: 'Start building' })).toHaveAttribute('href', new URL(origin).pathname + 'get-started/');
     await short.getByRole('link', { name: 'Explore components' }).click();
-    await expect(short).toHaveURL(origin + 'components');
+    await expect(short).toHaveURL(origin + 'components/');
     await short.reload({ waitUntil: 'networkidle' });
     await expect(short.locator('.pv-side a[href="#purpose"]')).toHaveAttribute('aria-current', 'location');
     assert.equal(await short.evaluate(() => scrollY), 0);
-    for (const path of ['get-started', '#get-started']) {
+    await expect(short.locator('.pv-logo')).toHaveAttribute('href', new URL(origin).pathname + '?lang=en');
+    for (const path of ['get-started/', '#get-started']) {
       await short.goto(origin + path, { waitUntil: 'networkidle' });
       await expect(short.locator('#home-start-title')).toBeInViewport();
       await expect(short).toHaveURL(origin + path);

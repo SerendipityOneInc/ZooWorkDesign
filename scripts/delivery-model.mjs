@@ -31,11 +31,26 @@ export function deliveryVersions(bases, context) {
 
 export const officialSite = 'https://serendipityoneinc.github.io/ZooWorkDesign/';
 
-export function pagesTarget(source) {
+export const customSite = 'https://design.zoowork.ai/';
+
+// Pages can report http while HTTPS enforcement is off. Always use HTTPS.
+export function pagesRoot({ html_url, cname, build_type }) {
+  assert.equal(build_type, 'workflow', 'Enable GitHub Actions as the Pages source');
+  const url = new URL(html_url);
+  assert.ok(['http:', 'https:'].includes(url.protocol));
+  url.protocol = 'https:';
+  const expected = cname ? customSite : officialSite;
+  if (cname) assert.equal(cname, new URL(customSite).hostname);
+  assert.equal(url.href, expected, 'Unexpected GitHub Pages address');
+  return expected;
+}
+
+export function pagesTarget(source, root = officialSite) {
+  assert.ok([officialSite, customSite].includes(root));
   const isPR = source.event === 'pull_request';
   if (!isPR) assert.ok(source.event === 'push' && source.pullRequest == null, 'Only main can own the website root');
   const path = isPR ? 'pr/' + positive(source.pullRequest) + '/' : '';
-  const url = new URL(path, officialSite);
+  const url = new URL(path, root);
   return { site: url.href, basePath: url.pathname };
 }
 
@@ -51,10 +66,15 @@ export function assertCurrentSource(state, source) {
   }
 }
 
-export function validateDelivery({ delivery, source, packages, page }) {
-  const { site, basePath } = pagesTarget(source);
+// Builds use portable URLs. Only the trusted publisher selects the live host.
+export function validatePageTarget(page, source) {
+  const { site, basePath } = pagesTarget(source, page.site?.startsWith(customSite) ? customSite : officialSite);
   assert.equal(page.site, site, 'Wrong site for this delivery');
   assert.equal(page.basePath, basePath, 'Wrong build path for this delivery');
+}
+
+export function validateDelivery({ delivery, source, packages, page }) {
+  validatePageTarget(page, source);
   for (const key of ['event', 'pullRequest', 'runId', 'runNumber', 'runAttempt', 'headCommit']) assert.equal(delivery[key], source[key], `Wrong delivery ${key}`);
   assert.match(delivery.sourceCommit, /^[a-f0-9]{40}$/);
   if (source.event === 'push') assert.equal(delivery.sourceCommit, source.headCommit);
@@ -99,8 +119,8 @@ export function promotionTags(item, source) {
   }
   return [item.tag, 'preview'];
 }
-export function matchesLivePreview(page, { delivery, packages }) {
-  const target = pagesTarget(delivery);
+export function matchesLivePreview(page, { delivery, packages, source }) {
+  const target = pagesTarget(delivery, source?.siteRoot);
   return Boolean(page && page.site === target.site && page.basePath === target.basePath &&
     page.delivery?.event === delivery.event && page.delivery?.pullRequest === delivery.pullRequest &&
     page.version === packages[0].version && page.chatUiVersion === packages[1].version &&

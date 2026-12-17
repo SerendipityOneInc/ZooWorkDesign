@@ -1,3 +1,4 @@
+import { previewBase } from '../preview-assets'
 import { useId, useState } from 'react'
 import { ArrowUpRightIcon, CheckIcon, CursorArrowRaysIcon, PlusIcon } from '@heroicons/react/24/outline'
 import { Badge, Button, Checkbox, Label, Switch } from '@zoowork/design-system'
@@ -11,7 +12,7 @@ export function HeroScene() {
   const [done, setDone] = useState(false)
   return <div className={`home-hero-scene home-palette-${accent}`} aria-label={c('Interactive component composition', '可交互组件组合')} role="region">
     <div className="home-scene-grid" aria-hidden="true" />
-    <img className="home-sculpture" src={`${import.meta.env.BASE_URL}assets/home/building-blocks.webp`} width="1280" height="1280" alt="" fetchPriority="high" />
+    <img className="home-sculpture" src={`${previewBase()}assets/home/building-blocks.webp`} width="1280" height="1280" alt="" fetchPriority="high" />
     <span className="home-scene-label" aria-hidden="true"><span />{c('A little structure. Endless possibilities.', '一点秩序，无限可能。')}</span>
     <div className="home-scene-note" aria-hidden="true"><span className="home-note-icon"><CursorArrowRaysIcon /></span><span>{c('Your idea belongs here.', '这里，留给你的想法。')}</span><span className="home-note-cursor">↖</span></div>
     <div className="home-floating-card">

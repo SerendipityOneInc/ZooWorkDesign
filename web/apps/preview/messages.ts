@@ -3,7 +3,7 @@ import { patternMessages } from './pattern-messages'
 /** English and Simplified Chinese copy for the Design System preview. */
 export const previewMessages: Record<string, readonly [string, string]> = {
   '从首页浏览组件时，默认打开组件目录顶部的介绍': ['Open the catalog at the introduction when browsing components from the homepage', '从首页浏览组件时，默认打开组件目录顶部的介绍'],
-  '官网展示 main 正式版，每个 PR 使用独立的组件预览链接': ['The website shows the main release, with a separate component preview link for each PR', '官网展示 main 正式版，每个 PR 使用独立的组件预览链接'],
+  '官网支持独立域名，正式版来自 main，每个 PR 使用独立预览链接': ['The site supports a custom domain, with releases from main and separate previews for each PR', '官网支持独立域名，正式版来自 main，每个 PR 使用独立预览链接'],
   '官网和文档可直接打开 ZooWorkDesign 的 Figma Community 文件': ['Open the ZooWorkDesign kit on Figma Community directly from the website and documentation', '官网和文档可直接打开 ZooWorkDesign 的 Figma Community 文件'],
   '官网与接入文档改用正式 npm 安装，汇总发布入口并说明配套版本与 Figma 独立发布状态': ['Use public npm installation on the website and in integration docs; collect release links and explain paired versions and separate Figma publication', '官网与接入文档改用正式 npm 安装，汇总发布入口并说明配套版本与 Figma 独立发布状态'],
   '修复窄屏目录、连接卡片与 Chat 提示条溢出，并在官网页面之间保留主题选择': ['Fix narrow catalog, connector card and Chat notice overflow; retain the chosen theme across website pages', '修复窄屏目录、连接卡片与 Chat 提示条溢出，并在官网页面之间保留主题选择'],

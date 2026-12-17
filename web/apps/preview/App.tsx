@@ -1,3 +1,4 @@
+import { previewBase } from './preview-assets'
 import { ScrollableDialogExample } from './ScrollableDialogExample'
 import { AppearanceSelectorExample, CreditAmountSelectorExample, ScrollableTableExample } from './PlatformComponentExamples'
 import { ChatStarterExamples } from './chat-ui/StarterExamples'
@@ -649,7 +650,7 @@ function PreviewApp() {
         <div className="pv-bg" />
 
         <div className="pv-topbar">
-          <a className="pv-logo" href={`${import.meta.env.BASE_URL}?lang=${locale}`} aria-label={t('ZooWorkDesign home')}>
+          <a className="pv-logo" href={`${previewBase()}?lang=${locale}`} aria-label={t('ZooWorkDesign home')}>
             <SiteBrand />
           </a>
           <span className="pv-platform-label">React · Web</span>
@@ -707,7 +708,7 @@ function PreviewApp() {
                 ))}
               </div>
             ))}
-            <a className="pv-na" href={`${import.meta.env.BASE_URL}assets/licenses/index.html`}>
+            <a className="pv-na" href={`${previewBase()}assets/licenses/index.html`}>
               <span className="pv-na-label">{t('Credits & licenses')}</span>
             </a>
           </aside>
@@ -723,7 +724,7 @@ function PreviewApp() {
                 )}
               </p>
               <Button asChild variant="outline" size="sm">
-                <a href={import.meta.env.BASE_URL + '?view=patterns&lang=' + locale}>{t('组件组合示例')}</a>
+                <a href={previewBase() + '?view=patterns&lang=' + locale}>{t('组件组合示例')}</a>
               </Button>
               <ComponentPhysicsHero />
             </section>),

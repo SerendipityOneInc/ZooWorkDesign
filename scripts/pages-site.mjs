@@ -4,7 +4,7 @@ import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSyn
 import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { isDeepStrictEqual } from 'node:util';
-import { officialSite, pagesTarget, superseded } from './delivery-model.mjs';
+import { pagesRoot, superseded, validatePageTarget } from './delivery-model.mjs';
 import { allowedStatic, inspectStatic } from './static-preview.mjs';
 
 const repository = 'SerendipityOneInc/ZooWorkDesign';
@@ -18,9 +18,7 @@ const api = path => JSON.parse(gh('api', 'repos/' + repository + '/' + path));
 function checkBuild(dir, source) {
   assert.ok(existsSync(join(dir, 'index.html')) && existsSync(join(dir, '.nojekyll')));
   const page = json(join(dir, metadata));
-  const target = pagesTarget(source);
-  assert.equal(page.site, target.site);
-  assert.equal(page.basePath, target.basePath);
+  validatePageTarget(page, source);
   for (const key of ['event', 'pullRequest', 'runId', 'runAttempt', 'headCommit']) {
     assert.equal(page.delivery[key], source[key]);
   }
@@ -78,8 +76,8 @@ export function composePages({ dir, candidate, source, closed, stamp }) {
   return true;
 }
 
-async function live(path) {
-  const response = await fetch(new URL(path + '?check=' + Date.now(), officialSite), { cache: 'no-store', redirect: 'error' });
+async function live(site, path) {
+  const response = await fetch(new URL(path + '?check=' + Date.now(), site), { cache: 'no-store', redirect: 'error' });
   if (response.status === 404) return null;
   assert.ok(response.ok, 'Cannot check live Pages state: ' + response.status);
   return response.json();
@@ -95,14 +93,15 @@ export function validatePublisher(run, stamp) {
   assert.match(run.path, /^\.github\/workflows\/publish-(website|npm)\.yml$/);
 }
 
-async function prepare(stamp) {
+async function prepare(stamp, site) {
   const closed = process.env.CLOSED_PR;
   if (closed) {
     assert.match(closed, /^[1-9]\d*$/);
     if (api('pulls/' + closed).state !== 'closed') return false;
   }
   const source = closed ? null : json('.delivery/source.json');
-  const [previous, root] = await Promise.all([live(marker), live(metadata)]);
+  if (source) assert.equal(site, source.siteRoot, 'Pages domain changed while preparing deployment');
+  const [previous, root] = await Promise.all([live(site, marker), live(site, metadata)]);
   if (previous) {
     assert.match(previous.run, /^[1-9]\d*$/);
     const run = api('actions/runs/' + previous.run);
@@ -124,10 +123,10 @@ async function prepare(stamp) {
   return composePages({ dir: output, candidate: 'preview-output', source, closed, stamp });
 }
 
-async function verify(stamp) {
+async function verify(stamp, site) {
   const root = json(join(output, metadata));
   for (let i = 0; i < 30; i++) {
-    const [deployed, homepage] = await Promise.all([live(marker), live(metadata)]);
+    const [deployed, homepage] = await Promise.all([live(site, marker), live(site, metadata)]);
     if (isDeepStrictEqual(deployed, stamp) && isDeepStrictEqual(homepage, root)) return;
     await delay(10000);
   }
@@ -135,10 +134,11 @@ async function verify(stamp) {
 }
 
 if (import.meta.main) {
+  const site = pagesRoot(api('pages'));
   const stamp = { run: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT };
-  if (process.argv[2] === 'prepare') appendFileSync(process.env.GITHUB_OUTPUT, 'deploy=' + await prepare(stamp) + '\n');
+  if (process.argv[2] === 'prepare') appendFileSync(process.env.GITHUB_OUTPUT, 'deploy=' + await prepare(stamp, site) + '\n');
   else {
     assert.equal(process.argv[2], 'verify');
-    await verify(stamp);
+    await verify(stamp, site);
   }
 }

@@ -1,5 +1,6 @@
+import { previewBase } from './preview-assets'
 /** The homepage and catalog share one static entry, including on GitHub Pages. */
-export function previewEntry(pathname: string, base = import.meta.env.BASE_URL) {
+export function previewEntry(pathname: string, base = previewBase()) {
   return pathname.startsWith(base) ? pathname.slice(base.length).replace(/\/$/, '') : ''
 }
 

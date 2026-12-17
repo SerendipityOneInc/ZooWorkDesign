@@ -3,14 +3,13 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { currentSource, assertCurrentSource, officialSite, pagesTarget, superseded, promotionTags, matchesLivePreview, websitePlan, matchesWebsitePreview, safeArchive, validateDelivery } from './delivery-model.mjs';
+import { currentSource, assertCurrentSource, pagesRoot, pagesTarget, superseded, promotionTags, matchesLivePreview, websitePlan, matchesWebsitePreview, safeArchive, validateDelivery } from './delivery-model.mjs';
 import { integrity, registry, validatePackage } from './release-utils.mjs';
 import { inspectStatic } from './static-preview.mjs';
 import { verifyRegistryTag, waitForPublishedVersion } from './registry-verification.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const repository = 'SerendipityOneInc/ZooWorkDesign';
-const site = officialSite;
 const privateDir = resolve(root, '.delivery');
 const artifacts = resolve(root, 'artifacts');
 const preview = resolve(root, 'preview-output');
@@ -43,7 +42,7 @@ async function status(source, state, description) {
   const review = state === 'success' && source.event === 'pull_request';
   await github(`repos/${repository}/statuses/${source.headCommit}`, process.env.GH_TOKEN, {
     state, context: 'Delivery / npm + preview', description: description.slice(0, 140),
-    target_url: review ? pagesTarget(source).site : `https://github.com/${repository}/actions/runs/${process.env.GITHUB_RUN_ID}`,
+    target_url: review ? pagesTarget(source, source.siteRoot).site : `https://github.com/${repository}/actions/runs/${process.env.GITHUB_RUN_ID}`,
   });
 }
 async function resolveSource(websiteOnly = false) {
@@ -53,8 +52,9 @@ async function resolveSource(websiteOnly = false) {
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `eligible=${eligible}\nrun_id=${state.run.id}\n`);
   if (!eligible) { console.log('Skipping failed, foreign, closed or superseded source run.'); return; }
   const { run, pr } = state;
-  const source = { event: run.event, pullRequest: pr?.number ?? null, runId: run.id, runNumber: run.run_number, runAttempt: run.run_attempt, headCommit: run.head_sha };
-  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `url=${pagesTarget(source).site}\n`);
+  const siteRoot = pagesRoot(await github(`repos/${repository}/pages`));
+  const source = { siteRoot, event: run.event, pullRequest: pr?.number ?? null, runId: run.id, runNumber: run.run_number, runAttempt: run.run_attempt, headCommit: run.head_sha };
+  if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `url=${pagesTarget(source, source.siteRoot).site}\n`);
   mkdirSync(privateDir, { recursive: true });
   writeJson(resolve(privateDir, 'source.json'), source);
   if (!websiteOnly && process.env.DELIVERY_EXECUTE === 'true') await status(source, 'pending', 'Checking packages and the matching Pages deployment');
@@ -98,10 +98,9 @@ async function registryPackage(item) {
 }
 async function stageWebsite(bundle) {
   const { source, delivery, page } = bundle;
+  const site = source.siteRoot;
   assert.equal(source.event, 'push', 'Website deployment requires a verified main push');
-  const pages = await github(`repos/${repository}/pages`);
-  assert.equal(new URL(pages.html_url).href, site);
-  assert.equal(pages.build_type, 'workflow', 'Enable GitHub Pages with GitHub Actions as its source');
+  assert.equal(pagesRoot(await github(`repos/${repository}/pages`)), source.siteRoot, 'Pages domain changed during delivery');
   const response = await fetch(`${site}preview-version.json?website=${source.runId}`, { cache: 'no-store' });
   assert.ok(response.ok || response.status === 404, `Cannot inspect current public preview: HTTP ${response.status}`);
   const plan = websitePlan(response.ok ? await response.json() : null, delivery);
@@ -110,7 +109,7 @@ async function stageWebsite(bundle) {
   if (plan.replacePreview) {
     // These versions identify the tested build, not an npm registry publication.
     const { packages: _packages, ...sourcePage } = page;
-    writeJson(resolve(preview, 'preview-version.json'), { ...sourcePage, publication: 'source-preview' });
+    writeJson(resolve(preview, 'preview-version.json'), { ...sourcePage, ...pagesTarget(source, site), publication: 'source-preview' });
   }
   assertCurrentSource(await sourceState(source.runId), source);
   console.log(plan.reason);
@@ -118,6 +117,7 @@ async function stageWebsite(bundle) {
 async function finalizeWebsite(bundle) {
   const { source, delivery } = bundle;
   assert.equal(source.event, 'push');
+  const site = source.siteRoot;
   const plan = readJson(resolve(privateDir, 'website-plan.json'));
   if (plan.replacePreview) {
     let matched = false;
@@ -142,10 +142,8 @@ async function finalizeWebsite(bundle) {
 async function stage(bundle) {
   const { source, delivery, packages, page } = bundle;
   await checkProvenance(bundle);
-  const pages = await github(`repos/${repository}/pages`);
-  assert.equal(new URL(pages.html_url).href, site);
-  assert.equal(pages.build_type, 'workflow', 'Enable GitHub Pages with GitHub Actions as its source');
-  const target = pagesTarget(source);
+  assert.equal(pagesRoot(await github(`repos/${repository}/pages`)), source.siteRoot, 'Pages domain changed during delivery');
+  const target = pagesTarget(source, source.siteRoot);
   const response = await fetch(`${target.site}preview-version.json?plan=${source.runId}`, { cache: 'no-store' });
   assert.ok(response.ok || response.status === 404, `Cannot inspect current public preview: HTTP ${response.status}`);
   const previous = response.ok ? await response.json() : {};
@@ -154,14 +152,14 @@ async function stage(bundle) {
   // Anonymous reads prove these are public packages, not merely readable with our token.
   for (const item of packages) await registryPackage(item);
   assertCurrentSource(await sourceState(source.runId), source);
-  writeJson(resolve(preview, 'preview-version.json'), { ...page, packages: packages.map(({ name, version, tag }) => ({ name, version, tag })) });
+  writeJson(resolve(preview, 'preview-version.json'), { ...page, ...target, packages: packages.map(({ name, version, tag }) => ({ name, version, tag })) });
   console.log('Public package staging verified; channels await matching Pages deployment.');
 }
 
 async function finalize(bundle) {
   const { source, delivery, packages } = bundle;
   await checkProvenance(bundle);
-  const target = pagesTarget(source);
+  const target = pagesTarget(source, source.siteRoot);
   let matched = false;
   for (let attempt = 0; attempt < 40; attempt++) {
     const response = await fetch(`${target.site}preview-version.json?delivery=${source.runId}-${source.runAttempt}-${attempt}`, { cache: 'no-store' });

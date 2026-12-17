@@ -39,7 +39,7 @@ jobs:
     timeout-minutes: 20
     environment:
       name: github-pages
-      url: https://serendipityoneinc.github.io/ZooWorkDesign/
+      url: ${{ steps.source.outputs.url }}
     env:
       GH_TOKEN: ${{ github.token }}
       DELIVERY_RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}

@@ -1,3 +1,4 @@
+import { previewBase } from '../preview-assets'
 import { chatReleaseCopy } from '../chat-release'
 import { useEffect, useId, useRef, useState } from 'react'
 import { ArrowDownIcon, ArrowRightIcon, ArrowUpRightIcon, CheckIcon, CodeBracketIcon, Square2StackIcon } from '@heroicons/react/24/outline'
@@ -130,6 +131,6 @@ function HomeContent() {
       </section>
       </HomeReveal>
     </main>
-    <footer className="home-footer home-container"><div><SiteBrand /><span>{c('A little less setup. A little more making.', '少一点重复搭建，多一点创造。')}</span></div><nav aria-label={c('Footer', '页脚')}><a href={`${repository}/blob/main/docs/RELEASES.md`} target="_blank" rel="noopener noreferrer">{c('Release links', '发布入口')}</a><a href={`${repository}/blob/main/docs/CONSUMING.md`} target="_blank" rel="noopener noreferrer">{c('Documentation', '接入文档')}</a><a href={figmaCommunityUrl} target="_blank" rel="noopener noreferrer">Figma Community</a><a href={catalogHref(locale, 'changelog')}>{c('Changelog', '更新记录')}</a><a href={`${import.meta.env.BASE_URL}assets/licenses/index.html`}>{c('Credits & licenses', '署名与许可')}</a><a href={repository} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRightIcon /></a></nav></footer>
+    <footer className="home-footer home-container"><div><SiteBrand /><span>{c('A little less setup. A little more making.', '少一点重复搭建，多一点创造。')}</span></div><nav aria-label={c('Footer', '页脚')}><a href={`${repository}/blob/main/docs/RELEASES.md`} target="_blank" rel="noopener noreferrer">{c('Release links', '发布入口')}</a><a href={`${repository}/blob/main/docs/CONSUMING.md`} target="_blank" rel="noopener noreferrer">{c('Documentation', '接入文档')}</a><a href={figmaCommunityUrl} target="_blank" rel="noopener noreferrer">Figma Community</a><a href={catalogHref(locale, 'changelog')}>{c('Changelog', '更新记录')}</a><a href={`${previewBase()}assets/licenses/index.html`}>{c('Credits & licenses', '署名与许可')}</a><a href={repository} target="_blank" rel="noopener noreferrer">GitHub<ArrowUpRightIcon /></a></nav></footer>
   </div>
 }

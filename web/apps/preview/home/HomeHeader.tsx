@@ -1,3 +1,4 @@
+import { previewBase } from '../preview-assets'
 import { chatReleaseCopy } from '../chat-release'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRightIcon, ArrowUpRightIcon, Bars3Icon, ChatBubbleLeftRightIcon, MoonIcon, Squares2X2Icon, SunIcon, SwatchIcon, XMarkIcon } from '@heroicons/react/24/outline'
@@ -43,7 +44,7 @@ export function HomeHeader() {
   ]
   return <header className="home-header">
     <div className="home-header-inner">
-      <a className="home-brand" href={`${import.meta.env.BASE_URL}?lang=${locale}`} aria-label={c('ZooWorkDesign home', 'ZooWorkDesign 首页')}><SiteBrand /></a>
+      <a className="home-brand" href={`${previewBase()}?lang=${locale}`} aria-label={c('ZooWorkDesign home', 'ZooWorkDesign 首页')}><SiteBrand /></a>
       <NavigationMenu className="home-nav" viewport={false} aria-label={c('Main navigation', '主导航')}>
         <NavigationMenuList>{groups.map(group => <NavigationMenuItem key={group.title}>
           <NavigationMenuTrigger>{group.title}</NavigationMenuTrigger>
