@@ -17,6 +17,17 @@ export interface ChangelogEntry {
 
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
   {
+    version: 'Unreleased',
+    date: '2027-01-01',
+    pr: null,
+    revision: null,
+    changes: {
+      changed: [
+        '首页新增全屏短片和三段随滚动播放的分镜，点击画面即可暂停。重新排版组件入口、对话演示、设计资源和页脚，在接入指南中集中展示安装命令和代码示例',
+      ],
+    },
+  },
+  {
     version: '3.0.110',
     date: '2026-12-17',
     pr: null,

@@ -7,6 +7,9 @@ describe('public preview entry', () => {
     expect(resolvePreviewView('', '')).toBe('home')
     expect(resolvePreviewView('?lang=zh', '#get-started')).toBe('home')
     expect(resolvePreviewView('', '#home-main')).toBe('home')
+    for (const hash of ['#story-radius', '#story-button', '#story-index']) {
+      expect(resolvePreviewView('', hash)).toBe('home')
+    }
     expect(resolvePreviewView('', '#chat-session')).toBe('components')
     expect(resolvePreviewView('', '#purpose')).toBe('components')
     expect(resolvePreviewView('?view=components', '')).toBe('components')

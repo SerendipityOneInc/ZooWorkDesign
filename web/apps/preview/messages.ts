@@ -2,6 +2,10 @@ import { patternMessages } from './pattern-messages'
 
 /** English and Simplified Chinese copy for the Design System preview. */
 export const previewMessages: Record<string, readonly [string, string]> = {
+  '首页新增全屏短片和三段随滚动播放的分镜，点击画面即可暂停。重新排版组件入口、对话演示、设计资源和页脚，在接入指南中集中展示安装命令和代码示例': [
+    'Scroll from the full-screen film through three clips and click any video to pause. The homepage has new layouts for component links, the chat demo, design resources and the footer. The setup guide brings installation and code examples together.',
+    '首页新增全屏短片和三段随滚动播放的分镜，点击画面即可暂停。重新排版组件入口、对话演示、设计资源和页脚，在接入指南中集中展示安装命令和代码示例',
+  ],
   '从首页浏览组件时，默认打开组件目录顶部的介绍': ['Open the catalog at the introduction when browsing components from the homepage', '从首页浏览组件时，默认打开组件目录顶部的介绍'],
   '官网支持独立域名，正式版来自 main，每个 PR 使用独立预览链接': ['The site supports a custom domain, with releases from main and separate previews for each PR', '官网支持独立域名，正式版来自 main，每个 PR 使用独立预览链接'],
   '官网和文档可直接打开 ZooWorkDesign 的 Figma Community 文件': ['Open the ZooWorkDesign kit on Figma Community directly from the website and documentation', '官网和文档可直接打开 ZooWorkDesign 的 Figma Community 文件'],

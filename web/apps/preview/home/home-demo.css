@@ -1,0 +1,123 @@
+/* A full-width stage behind the live product components. Keep the transcript
+   in the document flow so the same scroll gesture works over every message. */
+.home-showcase {
+  position: relative;
+  z-index: 49;
+  background: var(--home-soft);
+}
+.home-showcase::before {
+  content: '';
+  display: block;
+  position: sticky;
+  top: 0;
+  height: var(--home-header-height);
+  z-index: 2;
+  background: inherit;
+}
+.home-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.25fr);
+  column-gap: 6%;
+  align-items: center;
+  min-height: calc(100svh - var(--home-header-height));
+  padding-block: clamp(36px, 5.5vh, 88px) clamp(56px, 8vh, 112px);
+}
+.home-demo-intro { align-self: start; }
+.home-showcase h2 { font-size: clamp(54px, 6.42vw, 114px); text-wrap: balance; }
+.home-showcase h2:lang(zh) { font-size: clamp(42px, 5.25vw, 92px); }
+.home-demo-intro > p { max-width: 21em; }
+.home-demo-scenarios {
+  margin-block: clamp(32px, 5.4vh, 64px) 24px;
+  border-top: 1px solid var(--home-rule);
+}
+.home-demo-scenarios button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: clamp(56px, 4.6vw, 78px);
+  border: 0;
+  border-bottom: 1px solid var(--home-rule);
+  border-radius: 0;
+  background: transparent;
+  font: 450 clamp(20px, 1.85vw, 34px)/1.2 var(--font-sans);
+  letter-spacing: -.04em;
+  color: inherit;
+  cursor: pointer;
+}
+.home-demo-scenarios svg { width: 1.15em; height: 1.15em; opacity: 0; }
+.home-demo-scenarios button:is([aria-pressed="true"], :hover, :focus-visible) { color: var(--home-accent); }
+.home-demo-scenarios button:is([aria-pressed="true"], :hover, :focus-visible) svg { opacity: 1; }
+.home-demo-scenarios button:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 2px; }
+.home-showcase-footer { display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.15vw, 40px); font-size: clamp(14px, 1.13vw, 18px); }
+.home-demo-conversation {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 clamp(16px, 2vw, 36px);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 20px 60px -22px #25175926;
+}
+.home-demo-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 62px;
+  border-bottom: 1px solid var(--separator);
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: -.02em;
+}
+.home-demo-top button { margin-left: auto; margin-right: -6px; }
+/* Leave room for the last message's action tooltip above the composer. */
+.home-demo-transcript { flex: none; padding-block: 22px 2rem; overflow-wrap: anywhere; }
+.home-demo-transcript > * + * { margin-top: 14px; }
+.home-task-list {
+  max-width: 440px;
+  margin-top: 10px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  background: var(--background);
+}
+.home-task-list-title { display: flex; justify-content: space-between; margin-bottom: 7px; font-size: 12px; color: var(--home-copy); }
+.home-task-row { display: flex; align-items: center; gap: 10px; padding-block: 6px; font-size: 14px; cursor: pointer; }
+.home-task-done { color: var(--home-copy); text-decoration: line-through; }
+.home-demo-composer { flex: none; margin-inline: -16px; }
+.home-demo-model, .home-demo-stopped { color: var(--home-copy); font-size: 12px; }
+.home-demo-footnote { padding: 0 0 18px; font-size: 12px; line-height: 1.5; color: var(--home-copy); text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .home-demo-scenarios button, .home-demo-scenarios svg { transition: opacity 180ms, color 180ms, transform 180ms; }
+  .home-demo-scenarios button:hover svg { transform: translateX(-4px); }
+}
+@media (min-width: 851px) and (min-height: 700px) {
+  .home-demo-intro { position: sticky; top: calc(var(--home-header-height) + 4vh); }
+}
+@media (max-width: 1100px) {
+  .home-workspace { column-gap: 4%; grid-template-columns: minmax(0, .82fr) minmax(0, 1.3fr); }
+  .home-task-row { font-size: 13px; }
+}
+@media (max-width: 850px) {
+  .home-workspace { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-block: 34px 50px; }
+  .home-demo-intro { display: contents; }
+  .home-showcase h2 { font-size: clamp(42px, 9.9vw, 72px); }
+  .home-showcase h2:lang(zh) { font-size: clamp(30px, 8.3vw, 60px); }
+  .home-demo-intro > p { max-width: 28em; }
+  .home-demo-scenarios { display: flex; margin-block: 24px 16px; border: 0; }
+  .home-demo-scenarios button { justify-content: center; flex: 1; min-height: 48px; font-size: clamp(13px, 2.6vw, 19px); padding: 5px; text-wrap: balance; }
+  .home-demo-scenarios button[aria-pressed="true"] { box-shadow: inset 0 -2px currentColor; border-color: currentColor; }
+  .home-demo-scenarios svg { display: none; }
+  .home-showcase-footer { order: 1; justify-content: space-between; margin-top: 12px; }
+}
+@media (max-width: 550px) {
+  .home-demo-conversation { border-radius: 14px; margin-inline: -8px; padding-inline: 12px; }
+  .home-demo-top { min-height: 50px; font-size: 14px; }
+  .home-demo-transcript { padding-top: 16px; }
+  .home-demo-composer { margin-inline: -10px; }
+  .home-task-list { padding: 12px; }
+  .home-task-row { font-size: 12px; gap: 6px; }
+  .home-demo-footnote { font-size: 11px; }
+  .home-showcase-footer { font-size: 13px; gap: 8px; }
+}
