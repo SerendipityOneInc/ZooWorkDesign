@@ -1,0 +1,89 @@
+.home-resources {
+  padding-block: calc(var(--home-header-height) + clamp(32px, 5.2vh, 74px)) clamp(42px, 7vh, 90px);
+}
+.home-resources h2 { font-size: clamp(62px, 7.5vw, 136px); }
+.home-resource-list { margin-top: clamp(38px, 4.4vw, 84px); border-top: 1px solid var(--home-rule); }
+.home-resource-list a {
+  display: grid;
+  grid-template-columns: 13% 42% 1fr auto;
+  align-items: center;
+  border-bottom: 1px solid var(--home-rule);
+  padding-block: clamp(26px, 2.4vw, 45px);
+  color: inherit;
+}
+.home-resource-list h3 { margin: 0; font: 500 clamp(28px, 3.34vw, 60px)/1.1 var(--font-sans); letter-spacing: -.058em; }
+.home-resource-list p { max-width: 22em; padding-right: 1em; color: var(--home-copy); font-size: clamp(16px, 1.3vw, 22px); line-height: 1.45; letter-spacing: -.015em; text-wrap: balance; }
+.resource-mark { width: min(9vw, 120px); height: auto; }
+.home-resource-list a > svg:last-child { width: clamp(32px, 3.7vw, 68px); stroke-width: 1.35; }
+.home-resource-list a:is(:hover, :focus-visible) :is(h3, svg:last-child) { color: var(--home-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .home-resource-list a > svg:last-child, .home-resource-list h3, .resource-mark > * { transition: transform 260ms ease, color 180ms; }
+  .home-resource-list a:hover > svg:last-child { transform: translate(5%, -10%); }
+  .home-resource-list a:hover .resource-mark > :first-child { transform: translateX(-5px); }
+  .home-resource-list a:hover .resource-mark > :last-child { transform: translateX(5px); }
+}
+.home-footer {
+  color: #fbfaff;
+  background: var(--home-ink);
+  padding: 0 0 clamp(36px, 4.2vw, 84px);
+}
+.home-footer-tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding-block: clamp(36px, 4vw, 75px) clamp(50px, 6vw, 115px);
+  border-top: 1px solid rgb(239 233 255 / 22%);
+  font-size: clamp(16px, 1.35vw, 25px);
+  letter-spacing: -.03em;
+}
+.home-footer nav { display: flex; gap: clamp(32px, 6vw, 125px); }
+.home-footer nav > div { display: grid; justify-items: start; }
+.home-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  min-height: 44px;
+  width: fit-content;
+  color: inherit;
+}
+.home-footer a svg { width: 1em; height: 1em; }
+.home-footer a:hover { text-decoration: underline; text-underline-offset: .25em; color: #c4baff; }
+.home-footer :is(a, button):focus-visible { outline: 2px solid #c4baff; outline-offset: 2px; }
+.home-preferences { display: flex; gap: 6px; align-items: center; }
+.home-preferences button { width: 44px; height: 44px; color: #fbfaff; background: transparent; }
+.home-preferences button svg { width: 21px; height: 21px; }
+.home-preferences button:hover { color: #fff; background: #ffffff1a; }
+.home-preferences a { margin-left: clamp(20px, 3.1vw, 60px); }
+.home-footer .home-container { container-type: inline-size; }
+.home-footer .site-brand {
+  display: flex;
+  justify-content: space-between;
+  gap: 0;
+  font-size: 11.6cqw;
+  line-height: 1;
+  letter-spacing: -.07em;
+}
+.home-footer .site-brand img { width: 1.5em; height: 1.5em; margin-block: -.25em; filter: brightness(0) invert(1); }
+@media (max-width: 1000px) {
+  .home-footer nav { gap: 28px; }
+}
+@media (max-width: 850px) {
+  .home-resources { padding-block: calc(var(--home-header-height) + 32px) 56px; }
+  .home-resources h2 { font-size: clamp(42px, 11.6vw, 72px); }
+  .home-resource-list a { grid-template-columns: 18% minmax(0, 1fr) auto; gap: 7px 10px; padding-block: 24px; }
+  .home-resource-list h3 { font-size: clamp(22px, 4.5vw, 34px); }
+  .home-resource-list p { grid-row: 2; grid-column: 2 / 4; padding: 0; font-size: 15px; }
+  .resource-mark { width: 95%; max-width: 86px; }
+  .home-resource-list a > svg:last-child { width: 1.6em; }
+  .home-footer-tools { flex-direction: column; gap: 32px; padding-block: 30px 42px; }
+  .home-footer nav, .home-preferences { width: 100%; justify-content: space-between; }
+  .home-preferences a { margin-left: auto; }
+}
+@media (max-width: 550px) {
+  .home-resource-list { margin-top: 28px; }
+  .home-resource-list p { font-size: 14px; }
+  .home-footer nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; font-size: clamp(14px, 3.75vw, 17px); }
+  .home-footer nav > div { display: contents; }
+  .home-footer-tools { gap: 18px; }
+  .home-preferences { border-top: 1px solid #ffffff38; padding-top: 16px; }
+}

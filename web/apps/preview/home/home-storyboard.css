@@ -1,0 +1,150 @@
+/* Only the film and the storyboard frames snap. The rest of the page is one
+   oversized snap area, including the footer, so the browser scrolls it freely. */
+html:has(.home-storyboard) { scroll-snap-type: y mandatory; }
+.home-film, .home-frame { scroll-snap-align: start; }
+/* Align the whole document at its end. With start alignment, a jump past
+   the last scroll position can snap back to the intro on fractional heights. */
+.home-document { scroll-snap-align: end; }
+.home-film, .home-frame {
+  scroll-snap-stop: always;
+  view-timeline-name: --frame;
+}
+.home-frame {
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100dvh;
+  overflow: clip;
+  background: #0f0922;
+}
+.home-frame-art, .home-film-screen {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+.home-frame-art { background: #f9f9fd; }
+.home-frame-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#story-radius .home-frame-art { background: #110925; }
+#story-radius img { object-position: 18% center; }
+#story-index .home-frame-art {
+  display: grid;
+  place-items: center;
+  padding: var(--home-header-height) var(--home-gutter);
+  background: #fff;
+}
+#story-index img { object-fit: contain; min-height: 0; }
+.home-index-grid { display: none; }
+.home-clip {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: #0f0922;
+  opacity: 0;
+}
+.home-clip[data-started='true'] { opacity: 1; }
+.home-storyboard video { cursor: pointer; }
+.home-storyboard video:focus { outline: none; }
+/* A clip can be transparent while the still is shown. Draw the keyboard
+   focus ring on its visible screen so it also works with reduced motion. */
+:is(.home-film-screen, .home-frame-art):has(video:focus-visible)::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  border: 2px solid white;
+  outline: 2px solid #110925;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-clip { transition: opacity 220ms ease; }
+}
+@media (max-aspect-ratio: 3/2), (min-aspect-ratio: 2/1) {
+  .home-frame .home-clip canvas { filter: blur(5px); transform: scale(1.12); }
+  #story-index .home-clip canvas { filter: blur(48px); transform: scale(1.4); opacity: .37; }
+}
+
+/* Move the art more slowly than the frame edge. Each image is at native
+   scale when its section has settled. Unsupported browsers use plain paging. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-frame-art, .home-film-screen {
+      animation: story-pass linear both;
+      animation-timeline: --frame;
+    }
+    @keyframes story-pass {
+      0% { transform: translateY(-80%) scale(.84); }
+      50% { transform: none; }
+      100% { transform: translateY(80%) scale(.84); }
+    }
+  }
+}
+.home-film figcaption, .home-frame-caption {
+  position: absolute;
+  inset-inline: max(var(--home-gutter), env(safe-area-inset-left)) max(var(--home-gutter), env(safe-area-inset-right));
+  bottom: max(12px, calc(var(--home-gutter) - 10px), env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+.home-frame-caption { justify-content: flex-end; }
+.home-frame-link, .home-story-start {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  pointer-events: auto;
+  color: inherit;
+}
+.home-story-start { justify-content: center; width: 44px; margin-left: -10px; }
+.home-story-start svg { width: 24px; height: 24px; }
+.home-frame-link { gap: .35em; font: 500 var(--home-nav-size)/1.2 var(--font-sans); letter-spacing: -.025em; }
+.home-frame-link svg { width: 1em; height: 1em; }
+.home-frame-link:hover { text-decoration: underline; text-underline-offset: .23em; }
+.home-page :is(.home-frame-caption, .home-film figcaption) a:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .home-story-start svg { transition: transform 180ms ease; }
+  .home-story-start:hover svg { transform: translateY(4px); }
+}
+@media (max-aspect-ratio: 6/5) {
+  #story-radius img { object-position: 62% center; }
+  #story-button .home-frame-art { background: linear-gradient(135deg, #f6f5fc, #fff 45%, #fff9f7 85%); }
+  #story-button img {
+    object-fit: contain;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) scale(1.45);
+    mask-image: linear-gradient(transparent, black 13%, black 87%, transparent);
+  }
+}
+@media (max-aspect-ratio: 9/10) {
+  #story-index .home-frame-art { padding-inline: 0; }
+  #story-index img { position: absolute; opacity: 0; pointer-events: none; }
+  .home-index-grid {
+    display: grid;
+    width: min(96%, calc((100dvh - 2 * var(--home-header-height)) * .62));
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(4px, 1.15vw, 10px);
+  }
+  .home-index-grid span {
+    aspect-ratio: 368 / 348;
+    background-image: var(--sheet);
+    background-size: calc(100% * 1920 / 368) calc(100% * 1080 / 348);
+  }
+}
+@media (max-width: 420px) {
+  .home-frame-link { font-size: 16px; }
+}
+@media (max-width: 360px) {
+  .home-frame-link { font-size: 14px; }
+}
+
+@media (min-aspect-ratio: 3/2) {
+  #story-index .home-clip {
+    background: #fff;
+    inset: var(--home-header-height) 0;
+  }
+  #story-index .home-clip video { object-fit: contain; }
+  #story-index .home-clip canvas { display: none; }
+}

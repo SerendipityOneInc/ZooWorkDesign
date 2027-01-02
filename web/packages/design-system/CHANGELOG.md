@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- 首页新增全屏短片和三段随滚动播放的分镜，点击画面即可暂停。重新排版组件入口、对话演示、设计资源和页脚，在接入指南中集中展示安装命令和代码示例。
+
 ## [3.0.110](https://github.com/SerendipityOneInc/ZooWorkDesign/releases/tag/v3.0.110) · 2026-12-17
 
 - 基础组件 3.0.110 与 Chat UI 1.0.49 已配套发布，可通过 npm 一起安装。以下汇总截至本次 GitHub Release 的公开变更。
